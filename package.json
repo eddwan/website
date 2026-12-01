@@ -19,6 +19,7 @@
     "cf:deploy-www": "wrangler deploy -c cloudflare/www-redirect/wrangler.jsonc",
     "post-do-video": "node scripts/post-do-video.mjs",
     "exportar-catalogo": "node scripts/exportar-catalogo.mjs",
+    "exportar-votos": "node scripts/exportar-votos.mjs",
     "banner": "node scripts/banner.mjs"
   },
   "dependencies": {
