@@ -89,7 +89,7 @@ test('GET /api/admin/sugestoes lista as pendentes, sem dados de quem sugeriu', a
   assert.deepEqual(Object.keys(corpo.sugestoes[0]).sort(), ['criado_em', 'estrelas', 'licenca', 'motivo', 'nome', 'ultimo_commit']);
 });
 
-// Aprovar uma pendente: vira candidato da rodada aberta, com nome e url montados do repo.
+// Aprovar uma pendente: vira candidato da rodada aberta, com repo em minúsculas e nome e url na grafia do GitHub.
 test('aprovar uma pendente: aparece em /api/votacao', async () => {
   const { status, corpo } = await pedir('/api/admin/sugestoes/Dono/Aprovado/aprovar', {
     metodo: 'POST',
@@ -97,10 +97,11 @@ test('aprovar uma pendente: aparece em /api/votacao', async () => {
   });
   assert.equal(status, 200);
   assert.equal(corpo.candidato, true);
+  assert.equal(corpo.aguardando, false);
   const placar = await pedir('/api/votacao', { token: null });
-  const candidato = placar.corpo.candidatos.find((c: { repo: string }) => c.repo === 'Dono/Aprovado');
+  const candidato = placar.corpo.candidatos.find((c: { repo: string }) => c.repo === 'dono/aprovado');
   assert.deepEqual(candidato, {
-    repo: 'Dono/Aprovado',
+    repo: 'dono/aprovado',
     nome: 'Aprovado',
     url: 'https://github.com/Dono/Aprovado',
     resumo: 'Um resumo curto do repositório.',
@@ -112,7 +113,7 @@ test('aprovar uma pendente: aparece em /api/votacao', async () => {
 test('aprovar de novo dá 409', async () => {
   const { status } = await pedir('/api/admin/sugestoes/dono/aprovado/aprovar', { metodo: 'POST', corpo: { resumo: 'outro' } });
   assert.equal(status, 409);
-  const linhas = await env.DB.prepare("SELECT COUNT(*) AS n FROM repositorios WHERE repo = 'Dono/Aprovado'").first<{ n: number }>();
+  const linhas = await env.DB.prepare("SELECT COUNT(*) AS n FROM repositorios WHERE repo = 'dono/aprovado'").first<{ n: number }>();
   assert.equal(linhas?.n, 1);
 });
 
@@ -220,13 +221,17 @@ test('POST com Origin de outro site dá 403', async () => {
   assert.equal(corpo.erro, 'Origem não permitida');
 });
 
-// Sem rodada aberta: 409, e a sugestão continua pendente (o UPDATE nem mudou a linha).
-test('aprovar sem rodada aberta dá 409 e não muda nada', async () => {
+// Sem rodada aberta: aprova e guarda o resumo, mas não vira candidato ainda (aguardando: entra quando
+// a próxima rodada abrir; isso é testado em rodadas.test.ts).
+test('aprovar sem rodada aberta aprova e fica aguardando', async () => {
   await env.DB.prepare('UPDATE rodadas SET aberta = 0').run();
-  const { status, corpo } = await pedir('/api/admin/sugestoes/Dono/Outro/aprovar', { metodo: 'POST', corpo: { resumo: 'x' } });
+  const { status, corpo } = await pedir('/api/admin/sugestoes/Dono/Outro/aprovar', { metodo: 'POST', corpo: { resumo: 'Resumo guardado.' } });
   await env.DB.prepare('UPDATE rodadas SET aberta = 1 WHERE id = 1').run();
-  assert.equal(status, 409);
-  assert.match(corpo.erro, /rodada aberta/);
-  const linha = await env.DB.prepare("SELECT status FROM sugestoes WHERE repo = 'dono/outro'").first<{ status: string }>();
-  assert.equal(linha?.status, 'pendente');
+  assert.equal(status, 200);
+  assert.equal(corpo.candidato, false);
+  assert.equal(corpo.aguardando, true);
+  const linha = await env.DB.prepare("SELECT status, resumo FROM sugestoes WHERE repo = 'dono/outro'").first<{ status: string; resumo: string }>();
+  assert.deepEqual({ ...linha }, { status: 'aprovada', resumo: 'Resumo guardado.' });
+  const candidato = await env.DB.prepare("SELECT COUNT(*) AS n FROM repositorios WHERE repo = 'dono/outro'").first<{ n: number }>();
+  assert.equal(candidato?.n, 0);
 });

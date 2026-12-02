@@ -2,11 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import CabecalhoPagina from '../../components/CabecalhoPagina.astro';
 
-// Moderação das sugestões (Live 8, issue #22). Fora do menu, do sitemap (astro.config.mjs) e dos buscadores
+// Moderação das sugestões (Live 8, issue #22) e rodadas da votação (Live 9, issue #23). Fora do menu, do sitemap (astro.config.mjs) e dos buscadores
 // (semIndice). No ar, o Cloudflare Access protege /admin e /api/admin: só o Eddwan chega aqui, e o Worker
 // confere o token do Access de novo em cada pedido a /api/admin/*. No local não há Access: a API responde
 // 403 e a página mostra "Acesso negado".
-// Prévia: em localhost, /admin?previa mostra cartões de exemplo e simula aprovar e recusar, sem chamar a API.
+// Prévia: em localhost, /admin?previa mostra cartões e rodadas de exemplo e simula aprovar, recusar e fechar,
+// sem chamar a API.
 // Todo texto vindo da API (nome, motivo, mensagens) entra com textContent, nunca innerHTML.
 const MAX_RESUMO = 200; // igual ao do worker (MAX_RESUMO)
 const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
@@ -16,7 +17,7 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
   <CabecalhoPagina
     eyebrow="Administração"
     titulo="Moderação"
-    lead="Sugestões pendentes, da mais velha para a mais nova. Aprovada, vira candidato da votação aberta; recusada, quem sugeriu vê o motivo."
+    lead="Sugestões pendentes, da mais velha para a mais nova. Aprovada, vira candidato da votação aberta (ou da próxima rodada, se nenhuma estiver aberta); recusada, quem sugeriu vê o motivo."
   />
 
   <section class="container admin">
@@ -39,11 +40,21 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
       <p class="muted">As novas aparecem aqui assim que alguém sugerir.</p>
     </div>
 
+    <!-- Rodadas: lista (mais nova primeiro) e o botão de fechar na rodada aberta -->
+    <section class="rodadas" aria-labelledby="tit-rodadas" data-rodadas hidden>
+      <div class="topo">
+        <h2 class="fila-tit" id="tit-rodadas" tabindex="-1" data-rodadas-tit>Rodadas</h2>
+        <span class="total" data-aguardando hidden></span>
+      </div>
+      <p class="aviso" role="status" aria-live="polite" data-aviso-rodadas hidden></p>
+      <ul class="lista-rodadas" data-lista-rodadas></ul>
+    </section>
+
     <!-- Aprovar: <dialog> nativo (prende o foco, fecha com Esc, devolve o foco ao fechar) -->
     <dialog class="modal" aria-labelledby="tit-aprovar" data-modal="aprovar">
       <form class="modal-corpo" novalidate>
         <h2 class="modal-tit" id="tit-aprovar">Aprovar <span data-modal-nome></span></h2>
-        <p>Ele entra como candidato na votação aberta, com este resumo no cartão.</p>
+        <p>Ele entra como candidato na votação aberta, com este resumo no cartão. Sem rodada aberta, entra quando a próxima abrir.</p>
         <label class="campo">
           <span class="rotulo-linha">
             <span class="rotulo">Resumo</span>
@@ -74,6 +85,21 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
         <div class="modal-acoes">
           <button class="btn btn-ghost" type="button" data-cancelar>Cancelar</button>
           <button class="btn recusar-confirmar" type="submit" data-confirmar>Recusar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Confirmação de fechar a rodada -->
+    <dialog class="modal" aria-labelledby="tit-fechar" aria-describedby="desc-fechar" data-modal-fechar>
+      <form method="dialog" class="modal-corpo">
+        <h2 class="modal-tit" id="tit-fechar">Fechar <span data-fechar-titulo></span>?</h2>
+        <p id="desc-fechar">
+          A votação para na hora: ninguém mais vota nesta rodada, e a /votacao passa a mostrar o placar final.
+        </p>
+        <p class="aviso erro" role="alert" data-fechar-erro hidden></p>
+        <div class="modal-acoes">
+          <button class="btn btn-ghost" type="submit" value="cancelar" autofocus>Cancelar</button>
+          <button class="btn recusar-confirmar" type="button" data-fechar-confirmar>Fechar rodada</button>
         </div>
       </form>
     </dialog>
@@ -267,7 +293,93 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
     font-size: 0.88rem;
   }
 
-  /* Modais de aprovar e recusar (mesmo visual do modal da /votacao) */
+  /* Rodadas: uma linha por rodada (título e totais à esquerda, estado e ação à direita) */
+  .rodadas {
+    margin-top: clamp(3rem, 7vw, 4.5rem);
+    padding-top: clamp(2rem, 5vw, 3rem);
+    border-top: 1px solid var(--line);
+  }
+  .rodadas[hidden],
+  .rodadas .total[hidden] {
+    display: none;
+  }
+  .lista-rodadas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 48rem;
+  }
+  .lista-rodadas :global(li) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .lista-rodadas :global(li:last-child) {
+    border-bottom: 0;
+  }
+  .lista-rodadas :global(.rodada-info) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+  .lista-rodadas :global(.rodada-tit) {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .lista-rodadas :global(.rodada-fatos) {
+    font-family: var(--f-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .lista-rodadas :global(.estado) {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-2);
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+  .lista-rodadas :global(.estado.aberta) {
+    color: #3ddc84;
+    border-color: rgb(61 220 132 / 0.35);
+  }
+  .lista-rodadas :global(.estado.preparada) {
+    color: var(--o1);
+    border-color: rgb(255 195 1 / 0.35);
+  }
+  .lista-rodadas :global(.acao) {
+    min-width: 8.5rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .lista-rodadas :global(.fechar) {
+    padding: 0.35rem 0.9rem;
+    min-height: 2.2rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .lista-rodadas :global(.fechar:hover) {
+    border-color: #ff7b72;
+    color: #ff7b72;
+  }
+  @media (max-width: 30rem) {
+    .lista-rodadas :global(li) {
+      grid-template-columns: auto 1fr;
+    }
+    .lista-rodadas :global(.rodada-info) {
+      grid-column: 1 / -1;
+    }
+    .lista-rodadas :global(.acao) {
+      min-width: 0;
+    }
+  }
+
+  /* Modais de aprovar, recusar e fechar rodada (mesmo visual do modal da /votacao) */
   .modal {
     width: min(100% - 2rem, 30rem);
     padding: 0;
@@ -363,6 +475,10 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
     background: #d1453b;
     border-color: transparent;
   }
+  .recusar-confirmar:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
 </style>
 
 <script>
@@ -381,7 +497,7 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
   const FORMATO_NOME = /^[A-Za-z0-9-]{1,39}\/[A-Za-z0-9._-]{1,100}$/;
 
   const carregando = document.querySelector<HTMLElement>('[data-carregando]')!;
-  const topo = document.querySelector<HTMLElement>('[data-topo]')!;
+  const topo = document.querySelector<HTMLElement>('.admin [data-topo]')!; // o cabeçalho do site também tem data-topo
   const filaTit = document.querySelector<HTMLElement>('[data-fila-tit]')!;
   const total = document.querySelector<HTMLElement>('[data-total]')!;
   const aviso = document.querySelector<HTMLElement>('[data-aviso]')!;
@@ -568,7 +684,7 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
     m.confirmar.textContent = PROCESSANDO[acao];
     try {
       let status: number;
-      let dados: { erro?: string; candidato?: boolean };
+      let dados: { erro?: string; candidato?: boolean; aguardando?: boolean };
       if (previa) {
         await new Promise((r) => setTimeout(r, 400));
         status = 200;
@@ -587,17 +703,18 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
         m.dialogo.close();
         tirarDaFila(cartao);
         avisar(
-          acao === 'aprovar'
-            ? `${nome} foi aprovado${dados.candidato === false ? ' (já era candidato)' : ' e já está na votação'}.`
-            : `${nome} foi recusado. Quem sugeriu vai ver o motivo.`,
+          acao === 'recusar'
+            ? `${nome} foi recusado. Quem sugeriu vai ver o motivo.`
+            : dados.aguardando
+              ? `${nome} foi aprovado e entra na votação quando a próxima rodada abrir.`
+              : `${nome} foi aprovado${dados.candidato === false ? ' (já era candidato)' : ' e já está na votação'}.`,
           'ok',
         );
+        if (acao === 'aprovar') carregarRodadas();
       } else if (status === 404 || status === 409) {
-        // Sumiu ou já foi decidida (outra aba, por exemplo): sai da fila do mesmo jeito.
-        // Sem rodada aberta também é 409, mas aí a sugestão continua pendente e o cartão fica.
-        const semRodada = status === 409 && /rodada aberta/i.test(dados.erro ?? '');
+        // Sumiu ou já foi decidida (outra aba, por exemplo): sai da fila do mesmo jeito
         m.dialogo.close();
-        if (!semRodada) tirarDaFila(cartao);
+        tirarDaFila(cartao);
         avisar(frase(dados.erro ?? 'Essa sugestão não está mais pendente'), 'erro');
       } else if (status === 400) {
         m.texto.setAttribute('aria-invalid', 'true');
@@ -615,6 +732,169 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
       if (!m.dialogo.open) alvo = null;
     }
   }
+
+  // ---- Rodadas ----
+
+  interface Rodada {
+    id: number;
+    titulo: string;
+    aberta: boolean;
+    fechada_em: number | null; // segundos Unix; null: nunca fechou (aberta ou preparada)
+    candidatos: number;
+    votos: number;
+  }
+  interface Vencedor {
+    repo: string;
+    nome: string;
+    votos: number;
+  }
+
+  const secaoRodadas = document.querySelector<HTMLElement>('[data-rodadas]')!;
+  const rodadasTit = document.querySelector<HTMLElement>('[data-rodadas-tit]')!;
+  const listaRodadas = document.querySelector<HTMLElement>('[data-lista-rodadas]')!;
+  const avisoRodadas = document.querySelector<HTMLElement>('[data-aviso-rodadas]')!;
+  const aguardando = document.querySelector<HTMLElement>('[data-aguardando]')!;
+  const modalFechar = document.querySelector<HTMLDialogElement>('[data-modal-fechar]')!;
+  const fecharTitulo = modalFechar.querySelector<HTMLElement>('[data-fechar-titulo]')!;
+  const fecharErro = modalFechar.querySelector<HTMLElement>('[data-fechar-erro]')!;
+  const fecharConfirmar = modalFechar.querySelector<HTMLButtonElement>('[data-fechar-confirmar]')!;
+  let aFechar: Rodada | null = null;
+  let rodadasPrevia: Rodada[] = [];
+
+  const plural = (n: number, um: string, varios: string) => `${numero.format(n)} ${n === 1 ? um : varios}`;
+
+  function avisarRodadas(texto: string, tipo: 'ok' | 'erro') {
+    avisoRodadas.textContent = texto;
+    avisoRodadas.className = `aviso ${tipo}`;
+    avisoRodadas.hidden = false;
+  }
+
+  // Aberta; encerrada (tem fechada_em); preparada (criada fechada, ainda não abriu)
+  function estadoDe(r: Rodada): [string, string] {
+    if (r.aberta) return ['aberta', 'Aberta'];
+    return r.fechada_em ? ['encerrada', 'Encerrada'] : ['preparada', 'Preparada'];
+  }
+
+  function montarRodada(r: Rodada): HTMLLIElement {
+    const item = document.createElement('li');
+    const info = document.createElement('div');
+    info.className = 'rodada-info';
+    const tit = document.createElement('span');
+    tit.className = 'rodada-tit';
+    tit.textContent = `#${r.id} · ${r.titulo}`;
+    const fatos = document.createElement('span');
+    fatos.className = 'rodada-fatos';
+    fatos.textContent = `${plural(r.candidatos, 'candidato', 'candidatos')} · ${plural(r.votos, 'voto', 'votos')}`;
+    info.append(tit, fatos);
+
+    const [classe, rotulo] = estadoDe(r);
+    const estado = document.createElement('span');
+    estado.className = `estado ${classe}`;
+    estado.textContent = rotulo;
+
+    const acao = document.createElement('div');
+    acao.className = 'acao';
+    if (r.aberta) {
+      const botao = document.createElement('button');
+      botao.type = 'button';
+      botao.className = 'btn btn-ghost fechar';
+      botaoComNome(botao, 'Fechar rodada', r.titulo);
+      botao.addEventListener('click', () => pedirFechamento(r));
+      acao.append(botao);
+    }
+    item.append(info, estado, acao);
+    return item;
+  }
+
+  function mostrarRodadas(rodadas: Rodada[], quantosAguardando: number) {
+    listaRodadas.replaceChildren(...rodadas.map(montarRodada));
+    aguardando.textContent = `${plural(quantosAguardando, 'aprovada', 'aprovadas')} aguardando a próxima rodada`;
+    aguardando.hidden = quantosAguardando === 0;
+    secaoRodadas.hidden = false;
+  }
+
+  async function carregarRodadas() {
+    if (previa) {
+      mostrarRodadas(rodadasPrevia, 1);
+      return;
+    }
+    try {
+      const resposta = await fetch('/api/admin/rodadas');
+      const dados = (await resposta.json().catch(() => ({}))) as { rodadas?: Rodada[]; aguardando?: number; erro?: string };
+      if (!resposta.ok || !Array.isArray(dados.rodadas)) {
+        secaoRodadas.hidden = false;
+        avisarRodadas(frase(dados.erro ?? 'Não foi possível carregar as rodadas. Recarregue a página em instantes'), 'erro');
+        return;
+      }
+      mostrarRodadas(dados.rodadas, dados.aguardando ?? 0);
+    } catch {
+      secaoRodadas.hidden = false;
+      avisarRodadas(FALHA_DE_REDE, 'erro');
+    }
+  }
+
+  function pedirFechamento(r: Rodada) {
+    aFechar = r;
+    fecharTitulo.textContent = r.titulo;
+    fecharErro.hidden = true;
+    fecharConfirmar.disabled = false;
+    fecharConfirmar.textContent = 'Fechar rodada';
+    modalFechar.showModal();
+  }
+
+  // Clique no fundo escurecido cancela; Esc e clique fora não fecham durante o envio
+  modalFechar.addEventListener('click', (evento) => {
+    if (evento.target === modalFechar && !fecharConfirmar.disabled) modalFechar.close();
+  });
+  modalFechar.addEventListener('cancel', (evento) => {
+    if (fecharConfirmar.disabled) evento.preventDefault();
+  });
+
+  // "Vencedor: X (3 votos)", "Empate: A e B (2 votos cada)" ou "sem votos"
+  function textoVencedores(v: Vencedor[]): string {
+    if (v.length === 0) return 'Ninguém votou, então não há vencedor.';
+    const votos = plural(v[0].votos, 'voto', 'votos');
+    if (v.length === 1) return `Vencedor: ${v[0].nome} (${votos}).`;
+    const nomes = v.map((x) => x.nome);
+    return `Empate: ${nomes.slice(0, -1).join(', ')} e ${nomes.at(-1)} (${votos} cada).`;
+  }
+
+  fecharConfirmar.addEventListener('click', async () => {
+    const r = aFechar;
+    if (!r) return;
+    fecharConfirmar.disabled = true;
+    fecharConfirmar.textContent = 'Fechando…';
+    try {
+      let status: number;
+      let dados: { vencedores?: Vencedor[]; erro?: string };
+      if (previa) {
+        await new Promise((resolver) => setTimeout(resolver, 400));
+        status = 200;
+        dados = { vencedores: [{ repo: 'exemplo/painel-de-casa', nome: 'painel-de-casa', votos: 7 }] };
+        rodadasPrevia = rodadasPrevia.map((x) => (x.id === r.id ? { ...x, aberta: false, fechada_em: Date.now() / 1000 } : x));
+      } else {
+        const resposta = await fetch(`/api/admin/rodadas/${r.id}/fechar`, { method: 'POST' });
+        status = resposta.status;
+        dados = (await resposta.json().catch(() => ({}))) as typeof dados;
+      }
+      if (status === 200) {
+        modalFechar.close();
+        avisarRodadas(`${r.titulo} foi fechada. ${textoVencedores(dados.vencedores ?? [])}`, 'ok');
+        await carregarRodadas();
+        rodadasTit.focus(); // o botão que abriu o modal sumiu com a lista nova
+      } else {
+        fecharErro.textContent = frase(dados.erro ?? 'Não foi possível fechar a rodada. Tente de novo em instantes');
+        fecharErro.hidden = false;
+      }
+    } catch {
+      fecharErro.textContent = FALHA_DE_REDE;
+      fecharErro.hidden = false;
+    } finally {
+      fecharConfirmar.disabled = false;
+      fecharConfirmar.textContent = 'Fechar rodada';
+      if (!modalFechar.open) aFechar = null;
+    }
+  });
 
   // ---- Carga da fila ----
 
@@ -648,11 +928,21 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
     ];
   }
 
+  function rodadasDeExemplo(): Rodada[] {
+    const agora = Math.floor(Date.now() / 1000);
+    return [
+      { id: 3, titulo: 'Rodada de dezembro', aberta: false, fechada_em: null, candidatos: 15, votos: 0 },
+      { id: 2, titulo: 'Rodada 2 (lives)', aberta: true, fechada_em: null, candidatos: 13, votos: 42 },
+      { id: 1, titulo: 'Rodada de teste (lives)', aberta: false, fechada_em: agora - 7 * 86_400, candidatos: 12, votos: 5 },
+    ];
+  }
+
   async function iniciar() {
     let sugestoes: Pendente[];
     if (previa) {
       document.querySelector<HTMLElement>('[data-previa]')!.hidden = false;
       sugestoes = exemplos();
+      rodadasPrevia = rodadasDeExemplo();
     } else {
       const resposta = await fetch('/api/admin/sugestoes');
       const dados = (await resposta.json().catch(() => ({}))) as { sugestoes?: Pendente[]; erro?: string };
@@ -673,6 +963,7 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
     topo.hidden = false;
     grade.replaceChildren(...sugestoes.map(montarCartao));
     atualizarTotal();
+    await carregarRodadas();
   }
 
   iniciar().catch(() => {
