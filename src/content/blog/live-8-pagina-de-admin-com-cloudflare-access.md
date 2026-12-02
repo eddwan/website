@@ -268,6 +268,6 @@ O que funcionou bem nesses pedidos:
 
 ## Próxima live
 
-A Live 9 é na terça, 01/12, às 20h: os votos e as sugestões aprovadas vão para a planilha do canal, e a primeira rodada fecha ([issue #23](https://github.com/eddwan/website/issues/23)). Quer ajudar antes disso? Tem issue aberta esperando por você, de acessibilidade e de testes. Mande um PR para a `develop` (veja o [CONTRIBUTING.md](https://github.com/eddwan/website/blob/main/CONTRIBUTING.md)).
+A [Live 9](/blog/live-9-votos-do-d1-na-planilha) foi na terça, 01/12: os votos foram para a planilha do canal, e a rodada de teste fechou ([issue #23](https://github.com/eddwan/website/issues/23)). Quer ajudar antes disso? Tem issue aberta esperando por você, de acessibilidade e de testes. Mande um PR para a `develop` (veja o [CONTRIBUTING.md](https://github.com/eddwan/website/blob/main/CONTRIBUTING.md)).
 
 O código foi escrito ao vivo com o Claude Code, com cada passo revisado por mim na tela antes do commit.
