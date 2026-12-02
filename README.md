@@ -60,7 +60,7 @@ O `npm run dev` do Astro (porta 4321) só serve as páginas: ele não roda o Wor
   rm -rf .wrangler/state/v3/d1
   npx wrangler d1 migrations apply eddwan-votos --local
   ```
-- **Administração (`/api/admin/*`):** fica atrás do Cloudflare Access, e o Worker confere o JWT do cabeçalho `Cf-Access-Jwt-Assertion` (`worker/access.ts`) com as vars `ACCESS_AUD` e `ACCESS_EQUIPE` do `wrangler.jsonc`. Sem as vars, responde 503; sem token válido, 403. Não há modo local que pule a conferência: no `cf:dev` essas rotas sempre recusam, e quem testa são os testes (abaixo). Rotas:
+- **Administração (`/api/admin/*`):** fica atrás do Cloudflare Access, e o Worker confere o JWT do cabeçalho `Cf-Access-Jwt-Assertion` (`worker/access.ts`) com os segredos `ACCESS_AUD` e `ACCESS_EQUIPE` (`npx wrangler secret put`, ou no painel como Secret; a lista fica em `secrets.required` no `wrangler.jsonc`, e o deploy falha se faltar algum). Sem eles, responde 503; sem token válido, 403. Não há modo local que pule a conferência: no `cf:dev` essas rotas sempre recusam, e quem testa são os testes (abaixo). Rotas:
   - `GET /api/admin/sugestoes`: as sugestões pendentes, da mais velha para a mais nova (sem dados de quem sugeriu).
   - `POST /api/admin/sugestoes/<dono>/<nome>/aprovar` com `{ "resumo": "..." }` (1 a 200 caracteres): a sugestão vira candidato da rodada aberta.
   - `POST /api/admin/sugestoes/<dono>/<nome>/recusar` com `{ "motivo": "..." }` (1 a 280): quem sugeriu vê o motivo em `GET /api/sugestoes` (`motivo_recusa`).

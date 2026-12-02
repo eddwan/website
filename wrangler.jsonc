@@ -54,16 +54,29 @@
 			}
 		}
 	],
-	// Cloudflare Access na frente de eddwan.com/admin e eddwan.com/api/admin (issue #22). O Worker confere
-	// o JWT do cabeçalho Cf-Access-Jwt-Assertion (worker/access.ts). Os dois valores são públicos (não são segredo):
-	// - ACCESS_AUD: o "Application Audience (AUD) Tag" do aplicativo, em Zero Trust → Access → Applications →
-	//   (o aplicativo do admin) → Overview.
-	// - ACCESS_EQUIPE: o nome da equipe do Zero Trust, a parte antes de .cloudflareaccess.com no "Team domain"
-	//   (Zero Trust → Settings → Custom Pages). Só o nome, sem https:// nem o domínio.
-	// Vazios, /api/admin/* responde 503.
-	"vars": {
-		"ACCESS_AUD": "",
-		"ACCESS_EQUIPE": ""
+	// Segredos do Worker (env.X). Ficam só na Cloudflare, nunca aqui: npx wrangler secret put <NOME>, ou no
+	// painel (Workers → eddwan-website → Settings → Variables and Secrets, tipo Secret). O deploy não mexe neles.
+	// Por que não "vars": o deploy troca as vars do painel pelas daqui, e as do Access voltavam vazias a cada deploy.
+	// required: o deploy falha (listando os que faltam) se algum não existir no ar, em vez de subir sem ele.
+	// Local: os mesmos nomes em .dev.vars (modelo em .dev.vars.example). Tipos: npm run cf:types lê esta lista.
+	// - ACCESS_AUD e ACCESS_EQUIPE: Cloudflare Access na frente de eddwan.com/admin e eddwan.com/api/admin
+	//   (issue #22); o Worker confere o JWT do cabeçalho Cf-Access-Jwt-Assertion (worker/access.ts).
+	//   ACCESS_AUD: o "Application Audience (AUD) Tag" do aplicativo, em Zero Trust → Access → Applications →
+	//   (o aplicativo do admin) → Overview. ACCESS_EQUIPE: o nome da equipe do Zero Trust, a parte antes de
+	//   .cloudflareaccess.com no "Team domain" (Zero Trust → Settings → Custom Pages), sem https:// nem o domínio.
+	//   Os dois não são sigilosos; viraram segredo para o valor do painel sobreviver aos deploys.
+	//   Vazios, /api/admin/* responde 503.
+	// - TURNSTILE_SECRET, EMAIL_PEPPER, RESEND_API_KEY e GITHUB_TOKEN: login, envio do código e sugestões.
+	// EMAIL_MODO fica de fora: só existe no local (EMAIL_MODO=console no .dev.vars).
+	"secrets": {
+		"required": [
+			"ACCESS_AUD",
+			"ACCESS_EQUIPE",
+			"TURNSTILE_SECRET",
+			"EMAIL_PEPPER",
+			"RESEND_API_KEY",
+			"GITHUB_TOKEN"
+		]
 	},
 	// Cron Trigger: todo dia às 06:00 UTC o handler scheduled do Worker apaga códigos e sessões vencidos.
 	// Teste local: npm run cf:dev -- --test-scheduled e

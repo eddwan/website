@@ -14,3 +14,8 @@ EMAIL_PEPPER=0000000000000000000000000000000000000000000000000000000000000000
 # Sugestões validadas no GitHub (issue #21): token fine-grained só de leitura de repositórios públicos.
 # Crie em https://github.com/settings/personal-access-tokens e cole aqui. No ar: npx wrangler secret put GITHUB_TOKEN
 GITHUB_TOKEN=
+
+# Cloudflare Access (issue #22): no local não há Access, então vazios mesmo (/api/admin/* responde 503;
+# use /admin?previa). No ar são segredos: npx wrangler secret put ACCESS_AUD e ACCESS_EQUIPE (ver wrangler.jsonc).
+ACCESS_AUD=
+ACCESS_EQUIPE=
