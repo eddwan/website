@@ -48,7 +48,7 @@ export const LIVES: Live[] = [
   { n: 6, data: '2026-11-25', titulo: 'Votos e placar', resumo: 'Votar nos candidatos do próximo volume, desfazer o voto e ver o placar.', issue: 20, video: 'XaWnU-gF8Ek', post: '/blog/live-6-votos-e-placar-da-votacao', concluida: true },
   { n: 7, data: '2026-11-26', titulo: 'Sugestões validadas', resumo: 'Sugerir um repositório pelo link do GitHub, com validação automática de licença, último commit e estrelas.', issue: 21, video: 'jnrvzi6fhCA', post: '/blog/live-7-sugestoes-validadas-no-github', concluida: true },
   { n: 8, data: '2026-11-27', titulo: 'A página de admin', resumo: 'Moderar as sugestões numa página protegida pelo Cloudflare Access, com o token conferido no Worker, e fechar o furo do limite de sugestões.', issue: 22, video: '69roVH-0ptQ', post: '/blog/live-8-pagina-de-admin-com-cloudflare-access', concluida: true },
-  { n: 9, data: '2026-12-01', titulo: 'Votos na planilha', resumo: 'Levar os votos e as sugestões aprovadas para a planilha do canal e fechar a primeira rodada.', issue: 23, concluida: false },
+  { n: 9, data: '2026-12-01', titulo: 'Votos na planilha', resumo: 'Levar os votos do D1 para a planilha do canal, com peso de 10% no ranking, e abrir e fechar rodadas pelo admin; a rodada de teste fechou empatada.', issue: 23, video: '1Pjb18mvGGE', post: '/blog/live-9-votos-do-d1-na-planilha', concluida: true },
   { n: 10, data: '2026-12-02', titulo: 'Votação aberta', resumo: 'E-mail de reserva, bloqueio de e-mails descartáveis, página de privacidade, revisão de segurança e abertura ao público.', issue: 24, concluida: false },
 ];
 
