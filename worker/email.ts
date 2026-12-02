@@ -37,7 +37,9 @@ function html(codigo: string): string {
 </html>`;
 }
 
-export async function enviarCodigo(email: string, codigo: string, refLog: string, env: Env): Promise<void> {
+// EMAIL_MODO não está no Env: só existe no .dev.vars (fora da lista de segredos do wrangler.jsonc, que
+// gera os tipos); no ar vem undefined e o envio vai pelo Resend.
+export async function enviarCodigo(email: string, codigo: string, refLog: string, env: Env & { EMAIL_MODO?: string }): Promise<void> {
   if (env.EMAIL_MODO === 'console') {
     console.log(`[EMAIL_MODO=console] Código ${codigo} (email_hmac ${refLog}…)`);
     return;

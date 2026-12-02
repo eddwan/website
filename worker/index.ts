@@ -4,7 +4,7 @@
 // env.DB é o banco D1 eddwan-votos (migrações em migrations/).
 // env.TURNSTILE_SECRET: no ar via wrangler secret put; no local, em .dev.vars (modelo em .dev.vars.example).
 // env.EMAIL_PEPPER, env.EMAIL_MODO, env.RESEND_API_KEY e env.GITHUB_TOKEN: idem. env.LIMITE_IP: Rate Limiting dos Workers (wrangler.jsonc).
-// env.ACCESS_AUD e env.ACCESS_EQUIPE: vars do wrangler.jsonc (Cloudflare Access, rotas /api/admin/*).
+// env.ACCESS_AUD e env.ACCESS_EQUIPE: segredos (lista em secrets.required do wrangler.jsonc; Cloudflare Access, rotas /api/admin/*).
 
 import { verificarAccess } from './access.ts';
 import { gerarCodigo, gerarToken, hmac, normalizarEmail, sha256 } from './cripto.ts';
