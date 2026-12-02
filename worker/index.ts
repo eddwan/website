@@ -29,7 +29,11 @@ const PREFIXO_VOTO = '/api/votos/';
 const PREFIXO_SUGESTAO = '/api/sugestoes/';
 const PREFIXO_ADMIN = '/api/admin/'; // protegido pelo Cloudflare Access (worker/access.ts)
 const PREFIXO_ADMIN_SUGESTAO = '/api/admin/sugestoes/'; // + <dono>/<nome>/aprovar ou /recusar
+const PREFIXO_ADMIN_RODADA = '/api/admin/rodadas/'; // + <id>/abrir ou /fechar
 const MAX_RESUMO = 200; // caracteres do resumo de um candidato aprovado
+const MAX_TITULO = 100; // caracteres do título de uma rodada
+const MAX_NOME = 100; // caracteres do nome de um candidato (o nome de repositório do GitHub vai até 100)
+const MAX_CANDIDATOS = 50; // por rodada criada no POST /api/admin/rodadas
 const MAX_MOTIVO = 280; // caracteres, igual ao CHECK da tabela sugestoes
 const SUGESTOES_POR_DIA = 3; // por pessoa, numa janela de 24 horas
 const JANELA_SUGESTOES = 86_400; // 24 horas, em segundos
@@ -243,6 +247,41 @@ async function usuarioDaSessao(request: Request, env: Env): Promise<{ usuarioId:
 
 // Rodada aberta: a de maior id com aberta = 1
 const SQL_RODADA_ABERTA = 'SELECT id FROM rodadas WHERE aberta = 1 ORDER BY id DESC LIMIT 1';
+
+// Sugestão aprovada que ainda não virou candidato desde a aprovação (aprovada sem rodada aberta):
+// entra quando a próxima rodada abrir. Condição sobre a sugestão de alias s. criado_em >= revisado_em
+// separa "já entrou depois de aprovada" de "foi candidato numa rodada antiga, antes desta sugestão".
+const SQL_AGUARDANDO = `s.status = 'aprovada' AND NOT EXISTS (
+    SELECT 1 FROM repositorios c WHERE lower(c.repo) = s.repo AND c.criado_em >= s.revisado_em)`;
+
+// Placar de uma rodada (?1 = id): todos os candidatos, inclusive os sem voto (LEFT JOIN), do mais
+// votado para o menos; no empate, pelo nome. Só contagens: nada de usuario_id na saída.
+const SQL_PLACAR_DA_RODADA = `SELECT r.repo, r.nome, r.url, r.resumo, COUNT(v.usuario_id) AS votos
+  FROM repositorios r
+  LEFT JOIN votos v ON v.rodada_id = r.rodada_id AND v.repo = r.repo
+  WHERE r.rodada_id = ?1
+  GROUP BY r.repo
+  ORDER BY votos DESC, r.nome COLLATE NOCASE, r.repo`;
+
+interface CandidatoPlacar {
+  repo: string;
+  nome: string;
+  url: string;
+  resumo: string;
+  votos: number;
+}
+
+// Vencedores: os candidatos com o maior número de votos (empate: todos). Sem nenhum voto, ninguém venceu.
+function vencedores(candidatos: CandidatoPlacar[]): { repo: string; nome: string; votos: number }[] {
+  const maior = Math.max(0, ...candidatos.map((c) => c.votos));
+  if (maior === 0) return [];
+  return candidatos.filter((c) => c.votos === maior).map(({ repo, nome, votos }) => ({ repo, nome, votos }));
+}
+
+// Apaga a cópia em cache do placar público neste local da Cloudflare (nos outros, some em até 60 s)
+async function limparCachePlacar(request: Request): Promise<void> {
+  await caches.default.delete(new Request(`${new URL(request.url).origin}/api/votacao`)).catch(() => false);
+}
 
 // POST /api/votos { repo } (votado = true) e DELETE /api/votos/<dono>/<nome> (votado = false):
 // marca ou desmarca o voto da pessoa num candidato da rodada aberta. Repetir dá a mesma resposta,
@@ -481,6 +520,7 @@ async function removerSugestao(request: Request, env: Env): Promise<Response> {
 
 // GET /api/sugestoes: as sugestões da pessoa, da mais nova para a mais velha (criado_em em segundos Unix).
 // motivo_recusa vem preenchido só nas recusadas (null nas outras): quem sugeriu sabe por quê.
+// aguardando: 1 na aprovada que ainda espera a próxima rodada abrir para virar candidato.
 // restantes: quantas ainda cabem hoje, contadas em envios_sugestao como no POST (uma sugestão
 // removida continua contando, então a página não pode calcular isso pela lista).
 async function minhasSugestoes(request: Request, env: Env): Promise<Response> {
@@ -489,7 +529,8 @@ async function minhasSugestoes(request: Request, env: Env): Promise<Response> {
     if (!sessao) return json({ conectado: false });
     const [lista, envios] = await env.DB.batch([
       env.DB.prepare(
-        'SELECT nome, status, motivo_recusa, criado_em FROM sugestoes WHERE usuario_id = ? ORDER BY criado_em DESC, id DESC',
+        `SELECT s.nome, s.status, s.motivo_recusa, s.criado_em, (${SQL_AGUARDANDO}) AS aguardando
+         FROM sugestoes s WHERE s.usuario_id = ? ORDER BY s.criado_em DESC, s.id DESC`,
       ).bind(sessao.usuarioId),
       env.DB.prepare('SELECT COUNT(*) AS total FROM envios_sugestao WHERE usuario_id = ? AND criado_em > ?').bind(
         sessao.usuarioId,
@@ -547,14 +588,27 @@ async function placar(request: Request, env: Env, ctx: ExecutionContext): Promis
     }>();
 
     const primeira = results[0];
-    const corpo = primeira
-      ? {
-          rodada: { id: primeira.id, titulo: primeira.titulo },
-          candidatos: results
-            .filter((linha) => linha.repo !== null)
-            .map(({ repo, nome, url, resumo, votos }) => ({ repo, nome, url, resumo, votos })),
-        }
-      : { rodada: null, candidatos: [] };
+    let corpo: Record<string, unknown>;
+    if (primeira) {
+      corpo = {
+        rodada: { id: primeira.id, titulo: primeira.titulo },
+        candidatos: results
+          .filter((linha) => linha.repo !== null)
+          .map(({ repo, nome, url, resumo, votos }) => ({ repo, nome, url, resumo, votos })),
+      };
+    } else {
+      // Sem rodada aberta: o placar final da última rodada encerrada (fechada_em preenchido; uma
+      // rodada só preparada, que nunca abriu, não conta). Nenhuma encerrada: ultima = null.
+      const ultima = await env.DB.prepare(
+        'SELECT id, titulo, fechada_em FROM rodadas WHERE aberta = 0 AND fechada_em IS NOT NULL ORDER BY fechada_em DESC, id DESC LIMIT 1',
+      ).first<{ id: number; titulo: string; fechada_em: number }>();
+      let final = null;
+      if (ultima) {
+        const { results: candidatos } = await env.DB.prepare(SQL_PLACAR_DA_RODADA).bind(ultima.id).all<CandidatoPlacar>();
+        final = { ...ultima, candidatos, vencedores: vencedores(candidatos) };
+      }
+      corpo = { rodada: null, candidatos: [], ultima: final };
+    }
 
     const resposta = json(corpo, 200, { 'Cache-Control': `public, max-age=${CACHE_PLACAR}` });
     // Guarda sem segurar a resposta; o cache respeita o max-age e descarta depois de 60 s
@@ -622,8 +676,7 @@ async function lerTextoDoCorpo(request: Request, campo: string, max: number, err
   return texto;
 }
 
-// Nada mudou no UPDATE: diz por quê. Inexistente, 404; já decidida, 409. null: ainda pendente
-// (no aprovar, quer dizer que faltou a rodada aberta).
+// Nada mudou no UPDATE: diz por quê. Inexistente, 404; já decidida, 409. null: ainda pendente.
 async function sugestaoNaoPendente(env: Env, repo: string): Promise<Response | null> {
   const sugestao = await env.DB.prepare('SELECT status FROM sugestoes WHERE repo = ?').bind(repo).first<{ status: string }>();
   if (!sugestao) return json({ ok: false, erro: 'Sugestão não encontrada' }, 404);
@@ -648,44 +701,56 @@ async function filaDeSugestoes(env: Env): Promise<Response> {
   }
 }
 
-// POST /api/admin/sugestoes/<dono>/<nome>/aprovar { resumo }: a sugestão vira candidato da rodada aberta.
-// Atômico: as duas instruções vão num env.DB.batch, que o D1 roda numa transação só (tudo ou nada,
-// em sequência, sem outra escrita no meio). O UPDATE só muda a linha se ela ainda estiver pendente
-// e houver rodada aberta. O INSERT só acontece se o UPDATE mudou exatamente uma linha:
-// changes() = 1 lê o resultado da instrução anterior, e status = 'aprovada' AND revisado_em = ?2
-// pega justamente a linha que ele acabou de aprovar. Duas aprovações ao mesmo tempo: a segunda
-// encontra status 'aprovada', o UPDATE dela muda 0 linhas e o INSERT dela não roda (409).
-// repositorios.repo leva a grafia do GitHub (sugestoes.nome), como os outros candidatos.
+// INSERT dos candidatos que vêm de sugestões aprovadas: rodada é a expressão SQL do id da rodada, onde
+// escolhe as sugestões (alias s); ?2 = agora. repo em minúsculas (sugestoes.repo), como nas rodadas
+// criadas pelo admin; nome e url com a grafia do GitHub (sugestoes.nome). ON CONFLICT: se o repo já é
+// candidato da rodada por outro caminho, não duplica (o WHERE é obrigatório antes do ON CONFLICT num
+// INSERT ... SELECT do SQLite, e sempre existe aqui).
+function sqlCandidatosDeSugestoes(rodada: string, onde: string): string {
+  return `INSERT INTO repositorios (rodada_id, repo, nome, url, resumo, criado_em)
+    SELECT ${rodada}, s.repo, substr(s.nome, instr(s.nome, '/') + 1), 'https://github.com/' || s.nome, s.resumo, ?2
+    FROM sugestoes s
+    WHERE ${onde}
+    ON CONFLICT (rodada_id, repo) DO NOTHING`;
+}
+
+// POST /api/admin/sugestoes/<dono>/<nome>/aprovar { resumo }: aprova e guarda o resumo do cartão.
+// Com rodada aberta, vira candidato dela na hora; sem rodada aberta, fica aprovada e aguardando, e
+// entra quando a próxima rodada abrir (abrirRodada). Resposta: candidato (entrou agora) e aguardando.
+// Atômico: as instruções vão num env.DB.batch, que o D1 roda numa transação só (tudo ou nada, em
+// sequência, sem outra escrita no meio). O UPDATE só muda a linha se ela ainda estiver pendente. O
+// INSERT só acontece se o UPDATE mudou exatamente uma linha (changes() = 1 lê o resultado da instrução
+// anterior) e houver rodada aberta; status = 'aprovada' AND revisado_em = ?2 pega justamente a linha que
+// ele acabou de aprovar. Duas aprovações ao mesmo tempo: a segunda encontra status 'aprovada', o UPDATE
+// dela muda 0 linhas e o INSERT dela não roda (409).
 async function aprovarSugestao(request: Request, env: Env, repo: string): Promise<Response> {
   const resumo = await lerTextoDoCorpo(request, 'resumo', MAX_RESUMO, `Escreva um resumo de 1 a ${MAX_RESUMO} caracteres`);
   if (resumo instanceof Response) return resumo;
   try {
     const agora = Math.floor(Date.now() / 1000);
-    const [aprovada, candidato] = await env.DB.batch([
+    const [aprovada, candidato, aberta] = await env.DB.batch([
       env.DB.prepare(
-        `UPDATE sugestoes SET status = 'aprovada', revisado_em = ?2
-         WHERE repo = ?1 AND status = 'pendente' AND EXISTS (${SQL_RODADA_ABERTA})`,
-      ).bind(repo, agora),
-      // ON CONFLICT: se o repo já virou candidato por outro caminho, aprova sem duplicar
-      env.DB.prepare(
-        `INSERT INTO repositorios (rodada_id, repo, nome, url, resumo, criado_em)
-         SELECT (${SQL_RODADA_ABERTA}), s.nome, substr(s.nome, instr(s.nome, '/') + 1), 'https://github.com/' || s.nome, ?3, ?2
-         FROM sugestoes s
-         WHERE changes() = 1 AND s.repo = ?1 AND s.status = 'aprovada' AND s.revisado_em = ?2
-         ON CONFLICT (rodada_id, repo) DO NOTHING`,
+        `UPDATE sugestoes SET status = 'aprovada', revisado_em = ?2, resumo = ?3
+         WHERE repo = ?1 AND status = 'pendente'`,
       ).bind(repo, agora, resumo),
+      env.DB.prepare(
+        sqlCandidatosDeSugestoes(
+          `(${SQL_RODADA_ABERTA})`,
+          `changes() = 1 AND s.repo = ?1 AND s.status = 'aprovada' AND s.revisado_em = ?2 AND EXISTS (${SQL_RODADA_ABERTA})`,
+        ),
+      ).bind(repo, agora),
+      env.DB.prepare(`SELECT EXISTS (${SQL_RODADA_ABERTA}) AS aberta`),
     ]);
     if (aprovada.meta.changes === 0) {
-      return (
-        (await sugestaoNaoPendente(env, repo)) ??
-        json({ ok: false, erro: 'Não há rodada aberta para receber o candidato.' }, 409)
-      );
+      return (await sugestaoNaoPendente(env, repo)) ?? json({ ok: false, erro: 'Erro interno' }, 500);
     }
-    // O placar fica 60 s em cache: apaga a cópia deste local para o candidato aparecer já
-    // (nos outros locais da Cloudflare aparece em até 60 s)
-    await caches.default.delete(new Request(`${new URL(request.url).origin}/api/votacao`)).catch(() => false);
-    console.log(`POST /api/admin: ${repo} aprovado${candidato.meta.changes === 0 ? ' (já era candidato)' : ''}`);
-    return json({ ok: true, repo, status: 'aprovada', candidato: candidato.meta.changes === 1 });
+    const haRodada = (aberta.results[0] as { aberta: number } | undefined)?.aberta === 1;
+    if (haRodada) await limparCachePlacar(request);
+    console.log(
+      `POST /api/admin: ${repo} aprovado` +
+        (!haRodada ? ' (aguardando a próxima rodada)' : candidato.meta.changes === 0 ? ' (já era candidato)' : ''),
+    );
+    return json({ ok: true, repo, status: 'aprovada', candidato: candidato.meta.changes === 1, aguardando: !haRodada });
   } catch (erro) {
     console.error('POST /api/admin aprovar: falha no banco', erro);
     return json({ ok: false, erro: 'Erro interno' }, 500);
@@ -716,8 +781,198 @@ async function recusarSugestao(request: Request, env: Env, repo: string): Promis
   }
 }
 
+// --- Rodadas (Live 9, issue #23). Só uma aberta por vez; rodada nova nasce fechada ("preparada"). ---
+
+// GET /api/admin/rodadas: todas as rodadas, da mais nova para a mais velha, com o total de candidatos
+// e de votos (só contagens). aguardando: sugestões aprovadas que entram quando a próxima rodada abrir.
+async function listarRodadas(env: Env): Promise<Response> {
+  try {
+    const [rodadas, aguardando] = await env.DB.batch([
+      env.DB.prepare(
+        `SELECT r.id, r.titulo, r.aberta, r.fechada_em,
+                (SELECT COUNT(*) FROM repositorios WHERE rodada_id = r.id) AS candidatos,
+                (SELECT COUNT(*) FROM votos WHERE rodada_id = r.id) AS votos
+         FROM rodadas r ORDER BY r.id DESC`,
+      ),
+      env.DB.prepare(`SELECT COUNT(*) AS n FROM sugestoes s WHERE ${SQL_AGUARDANDO}`),
+    ]);
+    return json({
+      ok: true,
+      rodadas: (rodadas.results as { aberta: number }[]).map((r) => ({ ...r, aberta: r.aberta === 1 })),
+      aguardando: (aguardando.results[0] as { n: number } | undefined)?.n ?? 0,
+    });
+  } catch (erro) {
+    console.error('GET /api/admin/rodadas: falha no banco', erro);
+    return json({ ok: false, erro: 'Erro interno' }, 500);
+  }
+}
+
+// Texto obrigatório de 1 a max caracteres (depois do trim, contados como o length() do SQLite), ou null
+function textoValido(valor: unknown, max: number): string | null {
+  if (typeof valor !== 'string') return null;
+  const texto = valor.trim();
+  const tamanho = [...texto].length;
+  return tamanho > 0 && tamanho <= max ? texto : null;
+}
+
+// Candidato do POST /api/admin/rodadas conferido: repo dono/nome em minúsculas e url https://github.com/
+// do mesmo repo (grafia da url preservada, sem / no fim). Devolve o candidato ou a mensagem de erro.
+function lerCandidato(bruto: unknown): { repo: string; nome: string; url: string; resumo: string } | string {
+  const { repo, nome, url, resumo } = (bruto && typeof bruto === 'object' ? bruto : {}) as Record<string, unknown>;
+  if (typeof repo !== 'string' || !FORMATO_REPO.test(repo)) return 'repo precisa ser dono/nome';
+  const chave = repo.toLowerCase();
+  let endereco: URL;
+  try {
+    endereco = new URL(typeof url === 'string' ? url : '');
+  } catch {
+    return 'url inválida';
+  }
+  const caminho = endereco.pathname.replace(/\/+$/, '');
+  if (
+    endereco.protocol !== 'https:' ||
+    endereco.hostname !== 'github.com' ||
+    endereco.search ||
+    endereco.hash ||
+    caminho.slice(1).toLowerCase() !== chave
+  ) {
+    return `url precisa ser https://github.com/${chave}`;
+  }
+  const nomeOk = textoValido(nome, MAX_NOME);
+  if (!nomeOk) return `nome precisa ter de 1 a ${MAX_NOME} caracteres`;
+  const resumoOk = textoValido(resumo, MAX_RESUMO);
+  if (!resumoOk) return `resumo precisa ter de 1 a ${MAX_RESUMO} caracteres`;
+  return { repo: chave, nome: nomeOk, url: `https://github.com${caminho}`, resumo: resumoOk };
+}
+
+// POST /api/admin/rodadas { titulo, candidatos: [{ repo, nome, url, resumo }] }: cria a rodada FECHADA
+// (abre depois, no /abrir). Tudo conferido antes de gravar; rodada e candidatos num env.DB.batch (uma
+// transação: ou entra tudo, ou nada). O id da rodada nova é o MAX(id), lido dentro da mesma transação.
+// Lista vazia é aceita: as sugestões aprovadas que aguardam entram quando ela abrir.
+async function criarRodada(request: Request, env: Env): Promise<Response> {
+  let corpo: unknown;
+  try {
+    corpo = await request.json();
+  } catch {
+    return json({ ok: false, erro: 'Pedido inválido' }, 400);
+  }
+  const { titulo: tituloBruto, candidatos: lista } = (corpo ?? {}) as Record<string, unknown>;
+  const titulo = textoValido(tituloBruto, MAX_TITULO);
+  if (!titulo) return json({ ok: false, erro: `O título precisa ter de 1 a ${MAX_TITULO} caracteres` }, 400);
+  if (!Array.isArray(lista) || lista.length > MAX_CANDIDATOS) {
+    return json({ ok: false, erro: `candidatos precisa ser uma lista de até ${MAX_CANDIDATOS}` }, 400);
+  }
+  const candidatos = [];
+  const vistos = new Set<string>();
+  for (const [i, bruto] of lista.entries()) {
+    const candidato = lerCandidato(bruto);
+    if (typeof candidato === 'string') return json({ ok: false, erro: `Candidato ${i + 1}: ${candidato}` }, 400);
+    if (vistos.has(candidato.repo)) {
+      return json({ ok: false, erro: `Candidato ${i + 1}: ${candidato.repo} está repetido` }, 400);
+    }
+    vistos.add(candidato.repo);
+    candidatos.push(candidato);
+  }
+
+  try {
+    const agora = Math.floor(Date.now() / 1000);
+    const [rodada] = await env.DB.batch<{ id: number }>([
+      env.DB.prepare('INSERT INTO rodadas (titulo, aberta, criado_em) VALUES (?, 0, ?) RETURNING id').bind(titulo, agora),
+      ...candidatos.map((c) =>
+        env.DB.prepare(
+          `INSERT INTO repositorios (rodada_id, repo, nome, url, resumo, criado_em)
+           VALUES ((SELECT MAX(id) FROM rodadas), ?, ?, ?, ?, ?)`,
+        ).bind(c.repo, c.nome, c.url, c.resumo, agora),
+      ),
+    ]);
+    const id = rodada.results[0]?.id;
+    console.log(`POST /api/admin/rodadas: rodada ${id} criada (fechada) com ${candidatos.length} candidato(s)`);
+    return json({ ok: true, rodada: { id, titulo, aberta: false, candidatos: candidatos.length } }, 201);
+  } catch (erro) {
+    console.error('POST /api/admin/rodadas: falha no banco', erro);
+    return json({ ok: false, erro: 'Erro interno' }, 500);
+  }
+}
+
+// POST /api/admin/rodadas/<id>/abrir: abre a rodada, se nenhuma outra estiver aberta (409 se houver).
+// Já aberta: 200, sem mudar nada. Reaberta depois de fechada: fechada_em volta a NULL.
+// No mesmo batch, as sugestões aprovadas que aguardavam viram candidatos dela (entraram: quantas).
+// O UPDATE confere "nenhuma outra aberta" no próprio comando: duas aberturas ao mesmo tempo não passam juntas.
+async function abrirRodada(request: Request, env: Env, id: number): Promise<Response> {
+  try {
+    const agora = Math.floor(Date.now() / 1000);
+    const [, entraram, estado] = await env.DB.batch<{ id: number; titulo: string; aberta: number; candidatos: number; outra: number | null }>([
+      env.DB.prepare(
+        `UPDATE rodadas SET aberta = 1, fechada_em = NULL
+         WHERE id = ?1 AND aberta = 0 AND NOT EXISTS (SELECT 1 FROM rodadas WHERE aberta = 1)`,
+      ).bind(id),
+      env.DB.prepare(
+        sqlCandidatosDeSugestoes('?1', `${SQL_AGUARDANDO} AND s.resumo IS NOT NULL AND EXISTS (SELECT 1 FROM rodadas WHERE id = ?1 AND aberta = 1)`),
+      ).bind(id, agora),
+      env.DB.prepare(
+        `SELECT id, titulo, aberta,
+                (SELECT COUNT(*) FROM repositorios WHERE rodada_id = ?1) AS candidatos,
+                (SELECT id FROM rodadas WHERE aberta = 1 AND id <> ?1 LIMIT 1) AS outra
+         FROM rodadas WHERE id = ?1`,
+      ).bind(id),
+    ]);
+    const rodada = estado.results[0];
+    if (!rodada) return json({ ok: false, erro: 'Rodada não encontrada' }, 404);
+    if (rodada.aberta !== 1) {
+      return json({ ok: false, erro: `A rodada ${rodada.outra} está aberta. Feche ela antes de abrir outra.` }, 409);
+    }
+    await limparCachePlacar(request);
+    console.log(`POST /api/admin/rodadas: rodada ${id} aberta (${entraram.meta.changes} sugestão(ões) aprovada(s) entraram)`);
+    return json({
+      ok: true,
+      rodada: { id: rodada.id, titulo: rodada.titulo, aberta: true, candidatos: rodada.candidatos },
+      entraram: entraram.meta.changes,
+    });
+  } catch (erro) {
+    console.error('POST /api/admin/rodadas abrir: falha no banco', erro);
+    return json({ ok: false, erro: 'Erro interno' }, 500);
+  }
+}
+
+// POST /api/admin/rodadas/<id>/fechar: aberta = 0 e o placar final, com os vencedores (empate: todos;
+// sem nenhum voto, nenhum). Idempotente: fechar de novo devolve a mesma resposta (fechada_em só é
+// gravado quando a rodada estava aberta, então também não muda). UPDATE e placar no mesmo batch.
+async function fecharRodada(request: Request, env: Env, id: number): Promise<Response> {
+  try {
+    const [, info, placarFinal] = await env.DB.batch([
+      env.DB.prepare(
+        'UPDATE rodadas SET aberta = 0, fechada_em = CASE WHEN aberta = 1 THEN ?2 ELSE fechada_em END WHERE id = ?1',
+      ).bind(id, Math.floor(Date.now() / 1000)),
+      env.DB.prepare('SELECT id, titulo, fechada_em FROM rodadas WHERE id = ?1').bind(id),
+      env.DB.prepare(SQL_PLACAR_DA_RODADA).bind(id),
+    ]);
+    const rodada = info.results[0] as { id: number; titulo: string; fechada_em: number | null } | undefined;
+    if (!rodada) return json({ ok: false, erro: 'Rodada não encontrada' }, 404);
+    await limparCachePlacar(request);
+    const candidatos = placarFinal.results as unknown as CandidatoPlacar[];
+    const ganhadores = vencedores(candidatos);
+    console.log(`POST /api/admin/rodadas: rodada ${id} fechada (${ganhadores.length} vencedor(es))`);
+    return json({ ok: true, rodada: { ...rodada, aberta: false }, candidatos, vencedores: ganhadores });
+  } catch (erro) {
+    console.error('POST /api/admin/rodadas fechar: falha no banco', erro);
+    return json({ ok: false, erro: 'Erro interno' }, 500);
+  }
+}
+
 // Roteador do /api/admin/*. Caminho conhecido com método errado: 405; caminho desconhecido: 404.
 async function rotasAdmin(request: Request, env: Env, pathname: string): Promise<Response> {
+  if (pathname === '/api/admin/rodadas') {
+    if (request.method === 'GET' || request.method === 'HEAD') return listarRodadas(env);
+    if (request.method === 'POST') return criarRodada(request, env);
+    return json({ erro: 'Método não permitido' }, 405, { Allow: 'GET, HEAD, POST' });
+  }
+  if (pathname.startsWith(PREFIXO_ADMIN_RODADA)) {
+    const acao = /^(\d{1,9})\/(abrir|fechar)$/.exec(pathname.slice(PREFIXO_ADMIN_RODADA.length));
+    if (acao) {
+      if (request.method !== 'POST') return json({ erro: 'Método não permitido' }, 405, { Allow: 'POST' });
+      const id = Number(acao[1]);
+      return acao[2] === 'abrir' ? abrirRodada(request, env, id) : fecharRodada(request, env, id);
+    }
+  }
   if (pathname === '/api/admin/sugestoes') {
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return json({ erro: 'Método não permitido' }, 405, { Allow: 'GET, HEAD' });

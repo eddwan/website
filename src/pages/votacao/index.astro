@@ -9,9 +9,13 @@ import CabecalhoPagina from '../../components/CabecalhoPagina.astro';
 // e o total do cartão vem da resposta da API, sem esperar o cache do placar.
 // Sugestões (Live 7, issue #21): POST /api/sugestoes { link, motivo } e GET /api/sugestoes (as da pessoa).
 // O GET /api/votos já diz se há sessão; sem ela, a seção só mostra o link para entrar.
+// Sem rodada aberta (Live 9, issue #23): o /api/votacao manda o placar final da última rodada encerrada
+// (ultima), que aparece com os vencedores em destaque e o aviso de quando abre a próxima.
 // Todo texto vindo da API ou da pessoa entra com textContent, nunca innerHTML.
 const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
 const SUGESTOES_POR_DIA = 3; // igual ao do worker (só para mostrar quantas faltam; quem limita é a API)
+// Aparece quando não há rodada aberta. Trocar a cada rodada (ou esvaziar para esconder).
+const PROXIMA_RODADA = 'A próxima rodada abre na quarta, 02/12, às 20h.';
 ---
 
 <Base titulo="Votação" descricao="Vote nos repositórios open source do próximo vídeo do canal." semIndice>
@@ -29,8 +33,10 @@ const SUGESTOES_POR_DIA = 3; // igual ao do worker (só para mostrar quantas fal
     <div class="topo" data-topo hidden>
       <h2 class="rodada" data-rodada></h2>
       <p class="muted sessao" data-sessao></p>
-      <p class="muted nota">O placar atualiza a cada minuto; o seu voto conta na hora.</p>
+      <p class="muted nota" data-nota>O placar atualiza a cada minuto; o seu voto conta na hora.</p>
     </div>
+
+    <p class="proxima" data-proxima hidden>{PROXIMA_RODADA}</p>
 
     <div class="grade" data-grade></div>
 
@@ -127,6 +133,7 @@ const SUGESTOES_POR_DIA = 3; // igual ao do worker (só para mostrar quantas fal
     <!-- Modelo de cartão: clonado pelo script para cada candidato -->
     <template data-modelo>
       <article class="card candidato">
+        <p class="selo" data-selo hidden>Vencedor</p>
         <h3><a data-nome rel="noopener"></a></h3>
         <p class="dono" data-repo></p>
         <p class="desc" data-resumo></p>
@@ -167,6 +174,43 @@ const SUGESTOES_POR_DIA = 3; // igual ao do worker (só para mostrar quantas fal
   }
   .nota {
     font-size: 0.85rem;
+  }
+  .proxima {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 1.75rem;
+    padding: 0.7rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid rgb(255 195 1 / 0.35);
+    color: var(--o1);
+    font-weight: 600;
+  }
+  .proxima::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .proxima[hidden],
+  .nota[hidden],
+  .selo[hidden] {
+    display: none;
+  }
+  /* Placar final: o vencedor (ou os empatados) com borda e selo */
+  .candidato.venceu {
+    border-color: var(--o1);
+  }
+  .selo {
+    align-self: flex-start;
+    margin: 0;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #120800;
+    background: var(--g-o);
   }
   .grade {
     display: grid;
@@ -641,18 +685,22 @@ const SUGESTOES_POR_DIA = 3; // igual ao do worker (só para mostrar quantas fal
   interface Placar {
     rodada: { id: number; titulo: string } | null;
     candidatos: Candidato[];
+    // Só sem rodada aberta: placar final da última encerrada (null se nenhuma encerrou ainda)
+    ultima?: { id: number; titulo: string; candidatos: Candidato[]; vencedores: { repo: string }[] } | null;
   }
 
   const ENTRAR = '/entrar?volta=/votacao';
   const FALHA_DE_REDE = 'Sem conexão com o site. Confira a internet e tente de novo.';
 
   const carregando = document.querySelector<HTMLElement>('[data-carregando]')!;
-  const topo = document.querySelector<HTMLElement>('[data-topo]')!;
+  const topo = document.querySelector<HTMLElement>('.votacao [data-topo]')!; // o cabeçalho do site também tem data-topo
   const rodada = document.querySelector<HTMLElement>('[data-rodada]')!;
   const sessao = document.querySelector<HTMLElement>('[data-sessao]')!;
   const grade = document.querySelector<HTMLElement>('[data-grade]')!;
   const aviso = document.querySelector<HTMLElement>('[data-aviso]')!;
   const modelo = document.querySelector<HTMLTemplateElement>('[data-modelo]')!;
+  const nota = document.querySelector<HTMLElement>('[data-nota]')!;
+  const proxima = document.querySelector<HTMLElement>('[data-proxima]')!;
 
   let conectado = false;
 
@@ -694,6 +742,17 @@ const SUGESTOES_POR_DIA = 3; // igual ao do worker (só para mostrar quantas fal
     const botao = cartao.querySelector<HTMLButtonElement>('[data-votar]')!;
     mostrarBotao(botao, c.nome, votado);
     botao.addEventListener('click', () => alternarVoto(cartao, botao, c));
+    return cartao;
+  }
+
+  // Cartão do placar final: sem botão de votar; vencedor com selo e destaque
+  function montarCartaoFinal(c: Candidato, venceu: boolean): HTMLElement {
+    const cartao = montarCartao(c, false);
+    cartao.querySelector('[data-votar]')!.remove();
+    if (venceu) {
+      cartao.classList.add('venceu');
+      cartao.querySelector<HTMLElement>('[data-selo]')!.hidden = false;
+    }
     return cartao;
   }
 
@@ -756,6 +815,7 @@ const SUGESTOES_POR_DIA = 3; // igual ao do worker (só para mostrar quantas fal
     nome: string;
     status: string;
     motivo_recusa: string | null; // só nas recusadas (moderação, Live 8)
+    aguardando?: number; // 1: aprovada, entra quando a próxima rodada abrir (Live 9)
     criado_em: number;
   }
   type Tom = 'ok' | 'erro' | 'neutro';
@@ -845,10 +905,15 @@ const SUGESTOES_POR_DIA = 3; // igual ao do worker (só para mostrar quantas fal
     info.append(nome, quando);
     // Resultado da curadoria: aprovada já é candidato; recusada mostra o motivo (texto da API, com textContent)
     if (s.status === 'aprovada' || (s.status === 'recusada' && s.motivo_recusa)) {
-      const nota = document.createElement('p');
-      nota.className = `item-nota ${s.status}`;
-      nota.textContent = s.status === 'aprovada' ? 'Aprovada: já está na votação.' : `Motivo: ${s.motivo_recusa}`;
-      info.append(nota);
+      const texto = document.createElement('p');
+      texto.className = `item-nota ${s.status}`;
+      texto.textContent =
+        s.status === 'recusada'
+          ? `Motivo: ${s.motivo_recusa}`
+          : s.aguardando
+            ? 'Aprovada: entra na votação quando a próxima rodada abrir.'
+            : 'Aprovada: já está na votação.';
+      info.append(texto);
     }
 
     const status = document.createElement('span');
@@ -1048,7 +1113,24 @@ const SUGESTOES_POR_DIA = 3; // igual ao do worker (só para mostrar quantas fal
     }
     const placar = placarRes.value;
     if (!placar.rodada) {
-      avisar('Nenhuma votação aberta agora. Volte na próxima live.', 'ok');
+      proxima.hidden = !proxima.textContent?.trim();
+      const ultima = placar.ultima;
+      if (!ultima) {
+        avisar('Nenhuma votação aberta agora. Volte na próxima live.', 'ok');
+        return;
+      }
+      // Placar final da última rodada encerrada, com os vencedores em destaque
+      const venceram = new Set(ultima.vencedores.map((v) => v.repo));
+      rodada.textContent = `${ultima.titulo}: placar final`;
+      sessao.textContent =
+        venceram.size === 0
+          ? 'A votação desta rodada terminou sem votos.'
+          : venceram.size === 1
+            ? 'A votação desta rodada terminou. Em destaque, o mais votado.'
+            : 'A votação desta rodada terminou empatada. Em destaque, os mais votados.';
+      nota.hidden = true;
+      topo.hidden = false;
+      grade.replaceChildren(...ultima.candidatos.map((c) => montarCartaoFinal(c, venceram.has(c.repo))));
       return;
     }
 
