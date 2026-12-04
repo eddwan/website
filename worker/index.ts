@@ -9,6 +9,7 @@
 import { verificarAccess } from './access.ts';
 import { gerarCodigo, gerarToken, hmac, normalizarEmail, sha256 } from './cripto.ts';
 import { enviarCodigo } from './email.ts';
+import { eDescartavel } from './descartaveis.ts';
 import { conferirRepo, lerRepo } from './github.ts';
 import { verificarTurnstile } from './turnstile.ts';
 
@@ -102,7 +103,13 @@ async function entrar(request: Request, env: Env): Promise<Response> {
     return json({ ok: false, erro: 'E-mail inválido' }, 400);
   }
 
-  // 4. Turnstile
+  // 4. E-mail descartável (também antes do Turnstile). O log não leva o e-mail nem o domínio.
+  if (eDescartavel(email)) {
+    console.log('/api/entrar: e-mail descartável recusado');
+    return json({ ok: false, erro: 'Use um e-mail permanente. E-mails temporários não podem votar.' }, 400);
+  }
+
+  // 5. Turnstile
   if (!(await verificarTurnstile(turnstile, ip, env.TURNSTILE_SECRET))) {
     return json({ ok: false, erro: 'Verificação falhou' }, 403);
   }
@@ -113,7 +120,7 @@ async function entrar(request: Request, env: Env): Promise<Response> {
   }
 
   try {
-    // 5. Grava o código, respeitando o limite por e-mail. Contagem e INSERT no mesmo comando:
+    // 6. Grava o código, respeitando o limite por e-mail. Contagem e INSERT no mesmo comando:
     // dois pedidos ao mesmo tempo não conseguem passar juntos do terceiro código.
     const agora = Math.floor(Date.now() / 1000);
     const emailHmac = await hmac(env.EMAIL_PEPPER, email);
@@ -131,7 +138,7 @@ async function entrar(request: Request, env: Env): Promise<Response> {
       return json({ ok: false, erro: 'Muitos pedidos. Tente de novo mais tarde.' }, 429, { 'Retry-After': '3600' });
     }
 
-    // 6. Envio. Falhou: apaga o código, para um erro nosso não gastar um dos 3 da pessoa.
+    // 7. Envio. Falhou: apaga o código, para um erro nosso não gastar um dos 3 da pessoa.
     try {
       await enviarCodigo(email, codigo, emailHmac.slice(0, 12), env);
     } catch (erro) {
