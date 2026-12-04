@@ -66,7 +66,8 @@
 	//   .cloudflareaccess.com no "Team domain" (Zero Trust → Settings → Custom Pages), sem https:// nem o domínio.
 	//   Os dois não são sigilosos; viraram segredo para o valor do painel sobreviver aos deploys.
 	//   Vazios, /api/admin/* responde 503.
-	// - TURNSTILE_SECRET, EMAIL_PEPPER, RESEND_API_KEY e GITHUB_TOKEN: login, envio do código e sugestões.
+	// - TURNSTILE_SECRET, EMAIL_PEPPER, RESEND_API_KEY, BREVO_API_KEY e GITHUB_TOKEN: login, envio do código
+	//   (Brevo é a reserva do Resend quando a cota acaba) e sugestões.
 	// EMAIL_MODO fica de fora: só existe no local (EMAIL_MODO=console no .dev.vars).
 	"secrets": {
 		"required": [
@@ -75,6 +76,7 @@
 			"TURNSTILE_SECRET",
 			"EMAIL_PEPPER",
 			"RESEND_API_KEY",
+			"BREVO_API_KEY",
 			"GITHUB_TOKEN"
 		]
 	},
