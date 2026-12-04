@@ -23,7 +23,7 @@ const noticias = posts.filter((p) => p.data.tipo === 'noticia');
 // Na home, só três projetos: um produto com download, o produto que está no ar e o canal
 const DESTAQUES_PORTFOLIO = ['estudio', 'vivahq', 'canal-eddwan'];
 const todosProjetos = await getCollection('portfolio');
-// LIVES-VOTACAO: aviso temporário no topo do hero (some sozinho depois de 02/12/2026)
+// LIVES-VOTACAO: aviso temporário no topo do hero (some sozinho depois de 04/12/2026)
 const lives = avisoLives();
 const projetos = DESTAQUES_PORTFOLIO.map((id) => todosProjetos.find((p) => p.id === id)).filter((p) => p !== undefined);
 const terminal = posts.slice(0, 3).map((p) => ({
@@ -126,12 +126,12 @@ const terminal = posts.slice(0, 3).map((p) => ({
           as notícias de segurança que importam. Ative o sininho para não perder nenhum.
         </p>
         {
-          /* LIVES-VOTACAO: linha temporária sobre as lives (some sozinha depois de 02/12/2026) */
+          /* LIVES-VOTACAO: linha temporária sobre as lives (some sozinha depois de 04/12/2026) */
           lives && (
             <p class="inscrever-lives">
               <span class="pulso pulso-live" aria-hidden="true" />
               <span>
-                De <strong>17/11 a 02/12</strong>, lives de <strong>terça a sexta, das 20h às 21h30</strong>,
+                De <strong>17/11 a 04/12</strong>, lives de <strong>terça a sexta, das 20h às 21h30</strong>,
                 construindo ao vivo a votação open source do eddwan.com com inteligência artificial (Claude Code).
                 <a href="/votacao/progresso">Veja o que já foi feito em cada live</a>.
               </span>
