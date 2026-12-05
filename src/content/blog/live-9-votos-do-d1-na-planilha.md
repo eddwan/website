@@ -251,6 +251,6 @@ O que funcionou bem nesses pedidos:
 
 ## Próxima live
 
-A Live 10, a última, é **amanhã, quarta, 02/12, às 20h**: e-mail de reserva, bloqueio de e-mails descartáveis, página de privacidade, uma revisão de segurança e a abertura da votação de verdade, com a rodada 2 ([issue #24](https://github.com/eddwan/website/issues/24)). O mais votado entra na pauta do próximo vídeo. Quer ajudar antes disso? Tem issue aberta esperando por você, de acessibilidade e de testes. Mande um PR para a `develop` (veja o [CONTRIBUTING.md](https://github.com/eddwan/website/blob/main/CONTRIBUTING.md)).
+A Live 10, a última, ficou para a sexta, 04/12, e abriu a votação ao público. O que saiu dela, com os prompts, está no [post da Live 10](/blog/live-10-votacao-aberta-ao-publico).
 
 O código foi escrito ao vivo com o Claude Code, com cada passo revisado por mim na tela antes do commit.
