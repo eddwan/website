@@ -6,7 +6,6 @@ import YouTube from '../components/YouTube.astro';
 import Icone from '../components/Icone.astro';
 import { getPosts, formataDataCurta } from '../lib/posts';
 import { LINKS } from '../consts';
-import { avisoLives } from '../data/lives'; // LIVES-VOTACAO (temporário)
 import { VIDEOS, SERIES, NUMEROS, REPOS_NO_CANAL, thumb } from '../data/canal';
 
 const posts = await getPosts();
@@ -23,8 +22,6 @@ const noticias = posts.filter((p) => p.data.tipo === 'noticia');
 // Na home, só três projetos: um produto com download, o produto que está no ar e o canal
 const DESTAQUES_PORTFOLIO = ['estudio', 'vivahq', 'canal-eddwan'];
 const todosProjetos = await getCollection('portfolio');
-// LIVES-VOTACAO: aviso temporário no topo do hero (some sozinho depois de 04/12/2026)
-const lives = avisoLives();
 const projetos = DESTAQUES_PORTFOLIO.map((id) => todosProjetos.find((p) => p.id === id)).filter((p) => p !== undefined);
 const terminal = posts.slice(0, 3).map((p) => ({
   hash: (p.data.youtube?.id ?? p.id).replace(/[^a-zA-Z0-9]/g, '').slice(0, 7).toLowerCase(),
@@ -38,23 +35,13 @@ const terminal = posts.slice(0, 3).map((p) => ({
     <div class="grid-bg"></div>
     <div class="container hero-grade">
       <div class="hero-texto">
-        {/* LIVES-VOTACAO: enquanto houver lives, a pílula do topo anuncia as lives no lugar do post novo */}
-        {lives ? (
-          <a class="hero-status hero-status-live" href="/votacao/progresso">
-            <span class="pulso pulso-live" aria-hidden="true" />
-            <span class="hero-status-rot">{lives.rotulo}</span>
-            <span class="hero-status-tit">{lives.texto}</span>
+        {principal && (
+          <a class="hero-status" href={`/blog/${principal.id}`}>
+            <span class="pulso" aria-hidden="true" />
+            <span class="hero-status-rot">Novo</span>
+            <span class="hero-status-tit">{principal.data.titulo.split(':')[0]}</span>
             <Icone nome="seta" />
           </a>
-        ) : (
-          principal && (
-            <a class="hero-status" href={`/blog/${principal.id}`}>
-              <span class="pulso" aria-hidden="true" />
-              <span class="hero-status-rot">Novo</span>
-              <span class="hero-status-tit">{principal.data.titulo.split(':')[0]}</span>
-              <Icone nome="seta" />
-            </a>
-          )
         )}
         <h1>
           Open source, Git e segurança, <span class="t-grad-ob">sem enrolação.</span>
@@ -125,31 +112,11 @@ const terminal = posts.slice(0, 3).map((p) => ({
           Vídeo novo quase todo dia: listas de projetos open source do GitHub, Git e inteligência artificial do zero e
           as notícias de segurança que importam. Ative o sininho para não perder nenhum.
         </p>
-        {
-          /* LIVES-VOTACAO: linha temporária sobre as lives (some sozinha depois de 04/12/2026) */
-          lives && (
-            <p class="inscrever-lives">
-              <span class="pulso pulso-live" aria-hidden="true" />
-              <span>
-                De <strong>17/11 a 04/12</strong>, lives de <strong>terça a sexta, das 20h às 21h30</strong>,
-                construindo ao vivo a votação open source do eddwan.com com inteligência artificial (Claude Code).
-                <a href="/votacao/progresso">Veja o que já foi feito em cada live</a>.
-              </span>
-            </p>
-          )
-        }
       </div>
       <div class="inscrever-acoes">
         <a class="btn btn-grande" href={LINKS.inscrever} rel="noopener">
           <Icone nome="youtube" /> Inscreva-se no canal
         </a>
-        {
-          lives && (
-            <a class="btn btn-ghost" href={lives.link} rel="noopener">
-              Ver as lives <Icone nome="seta" />
-            </a>
-          )
-        }
         <span class="inscrever-url">youtube.com/@eddwan</span>
       </div>
     </div>
@@ -635,27 +602,6 @@ const terminal = posts.slice(0, 3).map((p) => ({
     }
   }
 
-  /* LIVES-VOTACAO: pílula das lives (o texto pode quebrar linha no celular) */
-  .hero-status-live {
-    border-color: rgba(3, 231, 252, 0.45);
-    background: rgba(3, 231, 252, 0.06);
-    border-radius: 18px;
-  }
-  .hero-status-live:hover {
-    border-color: rgba(3, 231, 252, 0.8);
-  }
-  .hero-status-live .hero-status-rot {
-    white-space: nowrap;
-  }
-  .hero-status-live .hero-status-tit {
-    white-space: normal;
-    line-height: 1.35;
-  }
-  .pulso-live,
-  .pulso-live::after {
-    background: #ff3d3d;
-  }
-
   /* ── Inscrição no canal ── */
   .secao-inscrever {
     margin-top: clamp(3rem, 7vw, 5rem);
@@ -690,27 +636,6 @@ const terminal = posts.slice(0, 3).map((p) => ({
     margin: 1rem 0 0;
     max-width: 38rem;
     color: var(--text-2);
-  }
-  .inscrever-lives {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.8rem;
-    padding: 0.85rem 1rem;
-    border-radius: var(--r-sm);
-    border: 1px solid rgba(3, 231, 252, 0.3);
-    background: rgba(3, 231, 252, 0.05);
-    font-size: 0.95rem;
-  }
-  .inscrever-lives .pulso {
-    margin: 0.5rem 0 0 0.2rem;
-  }
-  .inscrever-lives strong {
-    color: var(--text);
-    font-weight: 600;
-  }
-  .inscrever-lives a {
-    color: var(--b1);
-    font-weight: 600;
   }
   .inscrever-acoes {
     flex: 0 1 auto;
