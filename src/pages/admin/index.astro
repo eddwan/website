@@ -6,8 +6,10 @@ import CabecalhoPagina from '../../components/CabecalhoPagina.astro';
 // (semIndice). No ar, o Cloudflare Access protege /admin e /api/admin: só o Eddwan chega aqui, e o Worker
 // confere o token do Access de novo em cada pedido a /api/admin/*. No local não há Access: a API responde
 // 403 e a página mostra "Acesso negado".
-// Prévia: em localhost, /admin?previa mostra cartões e rodadas de exemplo e simula aprovar, recusar e fechar,
+// Prévia: em localhost, /admin?previa mostra cartões, rodadas e uso de exemplo e simula aprovar, recusar, abrir e fechar,
 // sem chamar a API.
+// Uso hoje (Live 10, issue #24): GET /api/admin/uso, com barras do Resend (dia e mês) e da Brevo (dia):
+// amarelo a partir de 80% do limite, vermelho a partir de 95%.
 // Todo texto vindo da API (nome, motivo, mensagens) entra com textContent, nunca innerHTML.
 const MAX_RESUMO = 200; // igual ao do worker (MAX_RESUMO)
 const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
@@ -24,6 +26,21 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
     <noscript><p class="aviso erro">A moderação precisa do JavaScript ativado.</p></noscript>
 
     <p class="previa" data-previa hidden>Prévia com dados de exemplo: nada é enviado para a API.</p>
+    <!-- Uso dos planos grátis: primeiro da página -->
+    <section class="card uso" aria-labelledby="tit-uso" data-uso hidden>
+      <div class="uso-topo">
+        <h2 class="uso-tit" id="tit-uso">Uso hoje</h2>
+        <span class="uso-quando" data-uso-quando></span>
+      </div>
+      <ul class="barras" data-barras></ul>
+      <dl class="numeros">
+        <div><dt>Contas</dt><dd data-uso-contas></dd></div>
+        <div><dt data-uso-rodada-tit>Votos na rodada aberta</dt><dd data-uso-votos></dd></div>
+        <div><dt>Sugestões pendentes</dt><dd data-uso-pendentes></dd></div>
+      </dl>
+      <p class="aviso erro" role="status" data-uso-erro hidden></p>
+    </section>
+
     <p class="carregando" data-carregando>Carregando a fila…</p>
 
     <div class="topo" data-topo hidden>
@@ -85,6 +102,19 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
         <div class="modal-acoes">
           <button class="btn btn-ghost" type="button" data-cancelar>Cancelar</button>
           <button class="btn recusar-confirmar" type="submit" data-confirmar>Recusar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Confirmação de abrir uma rodada preparada -->
+    <dialog class="modal" aria-labelledby="tit-abrir" aria-describedby="desc-abrir" data-modal-abrir>
+      <form method="dialog" class="modal-corpo">
+        <h2 class="modal-tit" id="tit-abrir">Abrir <span data-abrir-titulo></span>?</h2>
+        <p id="desc-abrir" data-abrir-desc></p>
+        <p class="aviso erro" role="alert" data-abrir-erro hidden></p>
+        <div class="modal-acoes">
+          <button class="btn btn-ghost" type="submit" value="cancelar" autofocus>Cancelar</button>
+          <button class="btn" type="button" data-abrir-confirmar>Abrir rodada</button>
         </div>
       </form>
     </dialog>
@@ -156,6 +186,98 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
     align-items: center;
     gap: 0.5rem 1rem;
     margin-bottom: 1.5rem;
+  }
+
+  /* Uso hoje */
+  .uso {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 48rem;
+    margin-bottom: clamp(2.5rem, 6vw, 3.5rem);
+    padding: 1.5rem;
+  }
+  .uso:hover {
+    transform: none; /* não é um cartão clicável */
+  }
+  .uso[hidden],
+  .uso .aviso[hidden] {
+    display: none;
+  }
+  .uso-topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+  .uso-tit {
+    font-size: 1.2rem;
+    margin: 0;
+  }
+  .uso-quando {
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  .barras {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .barras :global(.barra-linha) {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+  }
+  .barras :global(.barra-valor) {
+    font-family: var(--f-mono);
+    font-size: 0.82rem;
+    color: var(--text-2);
+  }
+  .barras :global(.barra) {
+    height: 0.55rem;
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .barras :global(.barra-cheia) {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--b2);
+  }
+  .barras :global(.alerta .barra-cheia) {
+    background: var(--o1);
+  }
+  .barras :global(.critico .barra-cheia) {
+    background: #ff5f56;
+  }
+  .barras :global(.alerta .barra-valor) {
+    color: var(--o1);
+  }
+  .barras :global(.critico .barra-valor) {
+    color: #ff7b72;
+  }
+  .numeros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .numeros dt {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .numeros dd {
+    margin: 0.15rem 0 0;
+    font-family: var(--f-mono);
+    font-size: 1.25rem;
   }
   .fila-tit {
     font-size: 1.35rem;
@@ -366,6 +488,27 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
   .lista-rodadas :global(.fechar:hover) {
     border-color: #ff7b72;
     color: #ff7b72;
+  }
+  .lista-rodadas :global(.abrir) {
+    padding: 0.35rem 0.9rem;
+    min-height: 2.2rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .lista-rodadas :global(.abrir:disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .lista-rodadas :global(.acao.com-motivo) {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.3rem;
+  }
+  .lista-rodadas :global(.motivo-desabilitado) {
+    max-width: 12rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-align: right;
   }
   @media (max-width: 30rem) {
     .lista-rodadas :global(li) {
@@ -760,6 +903,8 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
   const fecharConfirmar = modalFechar.querySelector<HTMLButtonElement>('[data-fechar-confirmar]')!;
   let aFechar: Rodada | null = null;
   let rodadasPrevia: Rodada[] = [];
+  let aguardandoPrevia = 1; // sugestões aprovadas esperando a próxima rodada, na prévia
+  let aguardandoAgora = 0; // o mesmo número, da última lista carregada (para o texto do modal de abrir)
 
   const plural = (n: number, um: string, varios: string) => `${numero.format(n)} ${n === 1 ? um : varios}`;
 
@@ -775,7 +920,8 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
     return r.fechada_em ? ['encerrada', 'Encerrada'] : ['preparada', 'Preparada'];
   }
 
-  function montarRodada(r: Rodada): HTMLLIElement {
+  // aberta: a rodada aberta agora (se houver), para desabilitar o "Abrir" das preparadas com o motivo
+  function montarRodada(r: Rodada, aberta: Rodada | undefined): HTMLLIElement {
     const item = document.createElement('li');
     const info = document.createElement('div');
     info.className = 'rodada-info';
@@ -801,13 +947,34 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
       botaoComNome(botao, 'Fechar rodada', r.titulo);
       botao.addEventListener('click', () => pedirFechamento(r));
       acao.append(botao);
+    } else if (classe === 'preparada') {
+      const botao = document.createElement('button');
+      botao.type = 'button';
+      botao.className = 'btn abrir';
+      botaoComNome(botao, 'Abrir', r.titulo);
+      if (aberta) {
+        // Só uma rodada aberta por vez (a API também recusa com 409)
+        botao.disabled = true;
+        const motivo = document.createElement('span');
+        motivo.className = 'motivo-desabilitado';
+        motivo.id = `motivo-abrir-${r.id}`;
+        motivo.textContent = `Feche a #${aberta.id} antes de abrir esta.`;
+        botao.setAttribute('aria-describedby', motivo.id);
+        acao.classList.add('com-motivo');
+        acao.append(botao, motivo);
+      } else {
+        botao.addEventListener('click', () => pedirAbertura(r));
+        acao.append(botao);
+      }
     }
     item.append(info, estado, acao);
     return item;
   }
 
   function mostrarRodadas(rodadas: Rodada[], quantosAguardando: number) {
-    listaRodadas.replaceChildren(...rodadas.map(montarRodada));
+    const aberta = rodadas.find((r) => r.aberta);
+    aguardandoAgora = quantosAguardando;
+    listaRodadas.replaceChildren(...rodadas.map((r) => montarRodada(r, aberta)));
     aguardando.textContent = `${plural(quantosAguardando, 'aprovada', 'aprovadas')} aguardando a próxima rodada`;
     aguardando.hidden = quantosAguardando === 0;
     secaoRodadas.hidden = false;
@@ -815,7 +982,7 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
 
   async function carregarRodadas() {
     if (previa) {
-      mostrarRodadas(rodadasPrevia, 1);
+      mostrarRodadas(rodadasPrevia, aguardandoPrevia);
       return;
     }
     try {
@@ -896,6 +1063,82 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
     }
   });
 
+  // ---- Abrir rodada preparada ----
+
+  const modalAbrir = document.querySelector<HTMLDialogElement>('[data-modal-abrir]')!;
+  const abrirTitulo = modalAbrir.querySelector<HTMLElement>('[data-abrir-titulo]')!;
+  const abrirDesc = modalAbrir.querySelector<HTMLElement>('[data-abrir-desc]')!;
+  const abrirErro = modalAbrir.querySelector<HTMLElement>('[data-abrir-erro]')!;
+  const abrirConfirmar = modalAbrir.querySelector<HTMLButtonElement>('[data-abrir-confirmar]')!;
+  let aAbrir: Rodada | null = null;
+
+  function pedirAbertura(r: Rodada) {
+    aAbrir = r;
+    abrirTitulo.textContent = r.titulo;
+    const esperando =
+      aguardandoAgora > 0
+        ? ` ${aguardandoAgora === 1 ? 'A sugestão aprovada que aguardava entra' : `As ${aguardandoAgora} sugestões aprovadas que aguardavam entram`} junto.`
+        : '';
+    abrirDesc.textContent = `A votação começa na hora: a /votacao passa a mostrar ${r.candidatos === 1 ? 'o único candidato' : `os ${numero.format(r.candidatos)} candidatos`} desta rodada e todo mundo já pode votar.${esperando}`;
+    abrirErro.hidden = true;
+    abrirConfirmar.disabled = false;
+    abrirConfirmar.textContent = 'Abrir rodada';
+    modalAbrir.showModal();
+  }
+
+  modalAbrir.addEventListener('click', (evento) => {
+    if (evento.target === modalAbrir && !abrirConfirmar.disabled) modalAbrir.close();
+  });
+  modalAbrir.addEventListener('cancel', (evento) => {
+    if (abrirConfirmar.disabled) evento.preventDefault();
+  });
+
+  abrirConfirmar.addEventListener('click', async () => {
+    const r = aAbrir;
+    if (!r) return;
+    abrirConfirmar.disabled = true;
+    abrirConfirmar.textContent = 'Abrindo…';
+    try {
+      let status: number;
+      let dados: { rodada?: { candidatos: number }; entraram?: number; erro?: string };
+      if (previa) {
+        await new Promise((resolver) => setTimeout(resolver, 400));
+        status = 200;
+        dados = { rodada: { candidatos: r.candidatos + aguardandoPrevia }, entraram: aguardandoPrevia };
+        rodadasPrevia = rodadasPrevia.map((x) =>
+          x.id === r.id ? { ...x, aberta: true, fechada_em: null, candidatos: x.candidatos + aguardandoPrevia } : x,
+        );
+        aguardandoPrevia = 0;
+      } else {
+        const resposta = await fetch(`/api/admin/rodadas/${r.id}/abrir`, { method: 'POST' });
+        status = resposta.status;
+        dados = (await resposta.json().catch(() => ({}))) as typeof dados;
+      }
+      if (status === 200) {
+        modalAbrir.close();
+        const total = dados.rodada?.candidatos ?? r.candidatos;
+        const entraram = dados.entraram ?? 0;
+        const deSugestoes =
+          entraram > 0
+            ? `, ${entraram === 1 ? '1 deles veio de uma sugestão aprovada que esperava' : `${entraram} deles vieram de sugestões aprovadas que esperavam`}`
+            : '';
+        avisarRodadas(`${r.titulo} foi aberta com ${plural(total, 'candidato', 'candidatos')}${deSugestoes}.`, 'ok');
+        await carregarRodadas();
+        rodadasTit.focus(); // o botão que abriu o modal sumiu com a lista nova
+      } else {
+        abrirErro.textContent = frase(dados.erro ?? 'Não foi possível abrir a rodada. Tente de novo em instantes');
+        abrirErro.hidden = false;
+      }
+    } catch {
+      abrirErro.textContent = FALHA_DE_REDE;
+      abrirErro.hidden = false;
+    } finally {
+      abrirConfirmar.disabled = false;
+      abrirConfirmar.textContent = 'Abrir rodada';
+      if (!modalAbrir.open) aAbrir = null;
+    }
+  });
+
   // ---- Carga da fila ----
 
   function exemplos(): Pendente[] {
@@ -937,7 +1180,97 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
     ];
   }
 
+  // ---- Uso hoje ----
+
+  interface Uso {
+    resend: { dia: number; mes: number; limite_dia: number; limite_mes: number; atualizado_em: string | null };
+    brevo: { dia: number; limite_dia: number };
+    contas: number;
+    rodada: { id: number; titulo: string; votos: number } | null;
+    sugestoes_pendentes: number;
+  }
+
+  const secaoUso = document.querySelector<HTMLElement>('[data-uso]')!;
+  const barras = secaoUso.querySelector<HTMLElement>('[data-barras]')!;
+  const usoErro = secaoUso.querySelector<HTMLElement>('[data-uso-erro]')!;
+
+  function montarBarra(rotulo: string, usado: number, limite: number): HTMLLIElement {
+    const pct = limite > 0 ? Math.round((usado / limite) * 100) : 0;
+    const li = document.createElement('li');
+    if (pct >= 95) li.className = 'critico';
+    else if (pct >= 80) li.className = 'alerta';
+    const linha = document.createElement('div');
+    linha.className = 'barra-linha';
+    const nome = document.createElement('span');
+    nome.textContent = rotulo;
+    const valor = document.createElement('span');
+    valor.className = 'barra-valor';
+    valor.textContent = `${numero.format(usado)} de ${numero.format(limite)} (${pct}%)`;
+    linha.append(nome, valor);
+    // A barra é só desenho: o texto ao lado já diz o número
+    const barra = document.createElement('div');
+    barra.className = 'barra';
+    barra.setAttribute('aria-hidden', 'true');
+    const cheia = document.createElement('div');
+    cheia.className = 'barra-cheia';
+    cheia.style.width = `${Math.min(100, pct)}%`;
+    barra.append(cheia);
+    li.append(linha, barra);
+    return li;
+  }
+
+  function mostrarUso(u: Uso) {
+    barras.replaceChildren(
+      montarBarra('Resend hoje', u.resend.dia, u.resend.limite_dia),
+      montarBarra('Resend no mês', u.resend.mes, u.resend.limite_mes),
+      montarBarra('Brevo hoje (reserva)', u.brevo.dia, u.brevo.limite_dia),
+    );
+    const quando = secaoUso.querySelector<HTMLElement>('[data-uso-quando]')!;
+    quando.textContent = u.resend.atualizado_em
+      ? `Resend lido ${haQuanto(Date.parse(u.resend.atualizado_em) / 1000)}`
+      : 'Nenhum envio registrado ainda';
+    secaoUso.querySelector('[data-uso-contas]')!.textContent = numero.format(u.contas);
+    secaoUso.querySelector('[data-uso-votos]')!.textContent = u.rodada ? numero.format(u.rodada.votos) : '—';
+    secaoUso.querySelector('[data-uso-rodada-tit]')!.textContent = u.rodada
+      ? `Votos em ${u.rodada.titulo}`
+      : 'Votos (nenhuma rodada aberta)';
+    secaoUso.querySelector('[data-uso-pendentes]')!.textContent = numero.format(u.sugestoes_pendentes);
+    secaoUso.hidden = false;
+  }
+
+  function usoDeExemplo(): Uso {
+    return {
+      resend: { dia: 83, mes: 2870, limite_dia: 100, limite_mes: 3000, atualizado_em: new Date(Date.now() - 12 * 60_000).toISOString() },
+      brevo: { dia: 12, limite_dia: 300 },
+      contas: 214,
+      rodada: { id: 2, titulo: 'Rodada 2 (lives)', votos: 42 },
+      sugestoes_pendentes: 3,
+    };
+  }
+
+  async function carregarUso() {
+    if (previa) {
+      mostrarUso(usoDeExemplo());
+      return;
+    }
+    try {
+      const resposta = await fetch('/api/admin/uso');
+      if (resposta.status === 403) return; // a fila já avisa do acesso negado
+      const dados = (await resposta.json().catch(() => ({}))) as Partial<Uso> & { erro?: string };
+      if (!resposta.ok || !dados.resend) {
+        usoErro.textContent = frase(dados.erro ?? 'Não foi possível carregar o uso');
+        usoErro.hidden = false;
+        secaoUso.hidden = false;
+        return;
+      }
+      mostrarUso(dados as Uso);
+    } catch {
+      // Sem rede: a fila mostra o aviso
+    }
+  }
+
   async function iniciar() {
+    carregarUso(); // em paralelo com a fila
     let sugestoes: Pendente[];
     if (previa) {
       document.querySelector<HTMLElement>('[data-previa]')!.hidden = false;

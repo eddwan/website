@@ -20,7 +20,8 @@
     "post-do-video": "node scripts/post-do-video.mjs",
     "exportar-catalogo": "node scripts/exportar-catalogo.mjs",
     "exportar-votos": "node scripts/exportar-votos.mjs",
-    "banner": "node scripts/banner.mjs"
+    "banner": "node scripts/banner.mjs",
+    "atualizar-descartaveis": "node scripts/atualizar-descartaveis.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
