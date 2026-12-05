@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import CabecalhoPagina from '../components/CabecalhoPagina.astro';
+
+// Política de privacidade da votação (Live 10, issue #25). Ao mudar o que o site guarda ou quem processa,
+// atualize o texto e a data. Link no rodapé (Base.astro) e na tela de entrar.
+const ATUALIZADO_EM = '2026-12-04';
+const CONTATO = 'suporte@eddwan.com';
+const dataLonga = new Date(`${ATUALIZADO_EM}T12:00:00Z`).toLocaleDateString('pt-BR', { dateStyle: 'long', timeZone: 'UTC' });
+---
+
+<Base titulo="Privacidade" descricao="O que o eddwan.com guarda, quem processa os dados e como apagar a sua conta da votação.">
+  <CabecalhoPagina
+    eyebrow="Votação · privacidade"
+    titulo="Privacidade"
+    lead="Este site guarda o mínimo para a votação funcionar. Aqui está tudo, em português simples."
+  >
+    <p class="atualizado">Última atualização: <time datetime={ATUALIZADO_EM}>{dataLonga}</time></p>
+  </CabecalhoPagina>
+
+  <section class="container privacidade">
+    <div class="prosa">
+      <h2>O que guardamos</h2>
+      <ul>
+        <li>
+          <strong>Seu e-mail, não.</strong> Guardamos só um código tirado dele (um hash com chave secreta). Com ele dá
+          para reconhecer você no próximo login, mas não dá para descobrir o e-mail de volta.
+        </li>
+        <li>
+          <strong>Seus votos:</strong> em quais repositórios você votou. O placar público mostra só os totais, nunca quem
+          votou.
+        </li>
+        <li>
+          <strong>Suas sugestões:</strong> o repositório, o motivo que você escreveu e a data. Para o limite de 3 por dia,
+          também anotamos quando você sugeriu; essa anotação some em 2 dias.
+        </li>
+        <li>
+          <strong>Sessões:</strong> quando você entra, o navegador recebe um cookie que vale 30 dias. No banco fica só um
+          hash dele.
+        </li>
+        <li>
+          <strong>Códigos de login:</strong> valem 10 minutos. No banco fica só um hash do código, e a limpeza diária apaga
+          os vencidos.
+        </li>
+      </ul>
+      <p>Seu endereço IP serve só para limitar pedidos repetidos e não é gravado no banco.</p>
+
+      <h2>Quem processa os dados</h2>
+      <ul>
+        <li>
+          <strong>Cloudflare:</strong> hospeda o site, o banco de dados e a verificação anti-robô (Turnstile) da tela de
+          entrar.
+        </li>
+        <li>
+          <strong>Resend e Brevo:</strong> só para mandar o código de login para o seu e-mail. A Brevo só entra se o Resend
+          estiver fora da cota do dia. Os dois mantêm o registro do envio pelo prazo deles.
+        </li>
+        <li>
+          <strong>PostHog:</strong> conta visitas e cliques de forma anônima, sem cookie. O identificador fica na aba e some
+          quando você a fecha. Não grava a tela nem o que você digita, e respeita o “Não rastrear” do navegador.
+        </li>
+      </ul>
+
+      <h2>Cookies</h2>
+      <p>
+        Só um: o da sessão, para você continuar conectado. Nenhum cookie de rastreamento ou de anúncio. Os vídeos do
+        YouTube só carregam quando você clica em assistir, pelo endereço youtube-nocookie.
+      </p>
+
+      <h2>Como apagar tudo</h2>
+      <p>
+        Na <a href="/votacao">página da votação</a>, com a sessão aberta, clique em <strong>Apagar minha conta</strong> e
+        confirme. Somem na hora seus votos, sugestões, sessões e códigos. Repositórios que você sugeriu e que já entraram
+        na votação continuam lá, sem o seu nome.
+      </p>
+
+      <h2>Dúvidas</h2>
+      <p>Escreva para <a href={`mailto:${CONTATO}`}>{CONTATO}</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .atualizado {
+    margin: 1rem 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .privacidade {
+    padding-block: 1rem 5rem;
+  }
+</style>

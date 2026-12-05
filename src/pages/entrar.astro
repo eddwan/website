@@ -67,6 +67,10 @@ import CabecalhoPagina from '../components/CabecalhoPagina.astro';
 
     <!-- Mensagens (erros e confirmações): lidas pelos leitores de tela sem mover o foco -->
     <p class="aviso" role="status" aria-live="polite" data-aviso hidden></p>
+
+    <p class="privacidade muted">
+      Guardamos só um hash do seu e-mail, nunca o endereço. <a href="/privacidade">Veja o que guardamos e como apagar</a>.
+    </p>
   </section>
 </Base>
 
@@ -155,6 +159,11 @@ import CabecalhoPagina from '../components/CabecalhoPagina.astro';
   }
   .aviso.erro {
     border-color: #ff7b72;
+  }
+  .privacidade {
+    max-width: 28rem;
+    margin: 2rem 0 0;
+    font-size: 0.88rem;
   }
 </style>
 
