@@ -11,11 +11,13 @@ import CabecalhoPagina from '../../components/CabecalhoPagina.astro';
 // O GET /api/votos já diz se há sessão; sem ela, a seção só mostra o link para entrar.
 // Sem rodada aberta (Live 9, issue #23): o /api/votacao manda o placar final da última rodada encerrada
 // (ultima), que aparece com os vencedores em destaque e o aviso de quando abre a próxima.
+// Conta (Live 10, issue #25): com sessão, "Sair" (POST /api/sair) e "Apagar minha conta" (DELETE /api/eu,
+// confirmado num <dialog> digitando APAGAR); depois de apagar, vai para /entrar?conta=apagada.
 // Todo texto vindo da API ou da pessoa entra com textContent, nunca innerHTML.
 const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
 const SUGESTOES_POR_DIA = 3; // igual ao do worker (só para mostrar quantas faltam; quem limita é a API)
 // Aparece quando não há rodada aberta. Trocar a cada rodada (ou esvaziar para esconder).
-const PROXIMA_RODADA = 'A próxima rodada abre na sexta, 04/12, às 20h, ao vivo.';
+const PROXIMA_RODADA = 'A próxima rodada abre em breve. Acompanhe pelo canal.';
 ---
 
 <Base titulo="Votação" descricao="Vote nos repositórios open source do próximo vídeo do canal." semIndice>
@@ -37,6 +39,12 @@ const PROXIMA_RODADA = 'A próxima rodada abre na sexta, 04/12, às 20h, ao vivo
     </div>
 
     <p class="proxima" data-proxima hidden>{PROXIMA_RODADA}</p>
+
+    <!-- Conta: só aparece com sessão -->
+    <div class="conta" data-conta hidden>
+      <button class="btn btn-ghost" type="button" data-sair>Sair</button>
+      <button class="link-apagar" type="button" data-apagar>Apagar minha conta</button>
+    </div>
 
     <div class="grade" data-grade></div>
 
@@ -126,6 +134,31 @@ const PROXIMA_RODADA = 'A próxima rodada abre na sexta, 04/12, às 20h, ao vivo
         <div class="modal-acoes">
           <button class="btn btn-ghost" type="submit" value="cancelar" autofocus>Cancelar</button>
           <button class="btn remover-confirmar" type="button" data-modal-confirmar>Remover</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Apagar a conta: confirma digitando APAGAR -->
+    <dialog class="modal" aria-labelledby="tit-apagar" aria-describedby="desc-apagar" data-modal-apagar>
+      <form method="dialog" class="modal-corpo" novalidate>
+        <h2 class="modal-tit" id="tit-apagar">Apagar sua conta?</h2>
+        <div id="desc-apagar" class="modal-texto">
+          <p>Isto apaga de vez, sem como desfazer:</p>
+          <ul>
+            <li>seus votos (eles saem do placar);</li>
+            <li>suas sugestões, inclusive as que ainda esperam a curadoria;</li>
+            <li>suas sessões, em todos os aparelhos.</li>
+          </ul>
+          <p>Repositórios que você sugeriu e que já entraram na votação continuam lá, sem o seu nome. Você pode criar uma conta nova depois com o mesmo e-mail.</p>
+        </div>
+        <label class="campo-apagar">
+          <span>Para confirmar, digite <strong>APAGAR</strong></span>
+          <input type="text" name="confirmacao" autocomplete="off" autocapitalize="characters" spellcheck="false" data-apagar-campo />
+        </label>
+        <p class="modal-erro" role="alert" data-apagar-erro hidden></p>
+        <div class="modal-acoes">
+          <button class="btn btn-ghost" type="submit" value="cancelar">Cancelar</button>
+          <button class="btn remover-confirmar" type="button" data-apagar-confirmar disabled>Apagar minha conta</button>
         </div>
       </form>
     </dialog>
@@ -672,6 +705,68 @@ const PROXIMA_RODADA = 'A próxima rodada abre na sexta, 04/12, às 20h, ao vivo
     opacity: 0.6;
     cursor: wait;
   }
+  [data-apagar-confirmar]:disabled {
+    cursor: not-allowed;
+  }
+
+  /* Conta (Sair e Apagar minha conta) */
+  .conta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 0 1.75rem;
+  }
+  .conta[hidden],
+  .modal-erro[hidden] {
+    display: none;
+  }
+  .link-apagar {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.9rem;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .link-apagar:hover {
+    color: #ff7b72;
+  }
+  .modal-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    color: var(--text-2);
+    line-height: 1.55;
+  }
+  .modal-texto ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .campo-apagar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-2);
+  }
+  .campo-apagar input {
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line-2);
+    background: var(--bg, transparent);
+    color: var(--text);
+    font: inherit;
+    font-family: var(--f-mono);
+  }
+  .campo-apagar input:focus-visible {
+    border-color: var(--o1);
+  }
+  .modal-corpo .modal-erro {
+    color: #ff7b72;
+  }
 </style>
 
 <script>
@@ -701,6 +796,7 @@ const PROXIMA_RODADA = 'A próxima rodada abre na sexta, 04/12, às 20h, ao vivo
   const modelo = document.querySelector<HTMLTemplateElement>('[data-modelo]')!;
   const nota = document.querySelector<HTMLElement>('[data-nota]')!;
   const proxima = document.querySelector<HTMLElement>('[data-proxima]')!;
+  const conta = document.querySelector<HTMLElement>('[data-conta]')!;
 
   let conectado = false;
 
@@ -799,6 +895,7 @@ const PROXIMA_RODADA = 'A próxima rodada abre na sexta, 04/12, às 20h, ao vivo
   }
 
   function mostrarSessao() {
+    conta.hidden = !conectado;
     if (conectado) {
       sessao.textContent = 'Você está conectado. Clique em Votar nos repositórios que quer ver no vídeo.';
       return;
@@ -1092,6 +1189,84 @@ const PROXIMA_RODADA = 'A próxima rodada abre na sexta, 04/12, às 20h, ao vivo
   campoMotivo.addEventListener('input', atualizarContador);
   form.addEventListener('submit', sugerir);
 
+  // ---- Conta: sair e apagar ----
+
+  const sair = conta.querySelector<HTMLButtonElement>('[data-sair]')!;
+  const abrirApagar = conta.querySelector<HTMLButtonElement>('[data-apagar]')!;
+  const modalApagar = document.querySelector<HTMLDialogElement>('[data-modal-apagar]')!;
+  const campoApagar = modalApagar.querySelector<HTMLInputElement>('[data-apagar-campo]')!;
+  const confirmarApagar = modalApagar.querySelector<HTMLButtonElement>('[data-apagar-confirmar]')!;
+  const erroApagar = modalApagar.querySelector<HTMLElement>('[data-apagar-erro]')!;
+  const PALAVRA = 'APAGAR';
+  let apagando = false;
+
+  sair.addEventListener('click', async () => {
+    sair.disabled = true;
+    try {
+      const resposta = await fetch('/api/sair', { method: 'POST' });
+      if (resposta.ok) {
+        location.assign(ENTRAR);
+        return;
+      }
+      avisar('Não foi possível sair agora. Tente de novo em instantes.', 'erro');
+    } catch {
+      avisar(FALHA_DE_REDE, 'erro');
+    }
+    sair.disabled = false;
+  });
+
+  const confirmado = () => campoApagar.value.trim().toUpperCase() === PALAVRA;
+
+  abrirApagar.addEventListener('click', () => {
+    campoApagar.value = '';
+    erroApagar.hidden = true;
+    confirmarApagar.disabled = true;
+    confirmarApagar.textContent = 'Apagar minha conta';
+    modalApagar.showModal();
+    campoApagar.focus();
+  });
+
+  campoApagar.addEventListener('input', () => {
+    confirmarApagar.disabled = !confirmado();
+  });
+  // Enter no campo não fecha o modal (o form é method="dialog"): só apaga se a palavra estiver certa
+  campoApagar.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Enter') {
+      evento.preventDefault();
+      if (confirmado()) confirmarApagar.click();
+    }
+  });
+  modalApagar.addEventListener('click', (evento) => {
+    if (evento.target === modalApagar && !apagando) modalApagar.close();
+  });
+  modalApagar.addEventListener('cancel', (evento) => {
+    if (apagando) evento.preventDefault();
+  });
+
+  confirmarApagar.addEventListener('click', async () => {
+    if (!confirmado() || apagando) return;
+    apagando = true;
+    confirmarApagar.disabled = true;
+    confirmarApagar.textContent = 'Apagando…';
+    erroApagar.hidden = true;
+    try {
+      const resposta = await fetch('/api/eu', { method: 'DELETE' });
+      if (resposta.ok || resposta.status === 401) {
+        // 401: a sessão já tinha acabado; de qualquer jeito, não há mais conta conectada aqui
+        location.assign(resposta.ok ? '/entrar?conta=apagada' : ENTRAR);
+        return;
+      }
+      const dados = (await resposta.json().catch(() => ({}))) as { erro?: string };
+      erroApagar.textContent = frase(dados.erro ?? 'Não foi possível apagar agora. Tente de novo em instantes');
+    } catch {
+      erroApagar.textContent = FALHA_DE_REDE;
+    }
+    erroApagar.hidden = false;
+    apagando = false;
+    confirmarApagar.disabled = !confirmado();
+    confirmarApagar.textContent = 'Apagar minha conta';
+  });
+
   async function iniciar() {
     // Os dois pedidos saem juntos; a falha do /api/votos não impede de mostrar o placar
     const [placarRes, votosRes] = await Promise.allSettled([
@@ -1104,6 +1279,7 @@ const PROXIMA_RODADA = 'A próxima rodada abre na sexta, 04/12, às 20h, ao vivo
 
     // Sugestões não dependem da rodada: a seção aparece mesmo sem votação aberta
     if (votosRes.status === 'fulfilled') conectado = votosRes.value.conectado;
+    conta.hidden = !conectado;
     mostrarSecaoSugerir();
     carregarMinhas();
 

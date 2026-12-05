@@ -235,3 +235,20 @@ test('aprovar sem rodada aberta aprova e fica aguardando', async () => {
   const candidato = await env.DB.prepare("SELECT COUNT(*) AS n FROM repositorios WHERE repo = 'dono/outro'").first<{ n: number }>();
   assert.equal(candidato?.n, 0);
 });
+
+// Migração 0008: a Rodada 2 nasce preparada (fechada, sem fechada_em), com os 12 candidatos em minúsculas.
+test('a migração 0008 deixa a Rodada 2 preparada, com 12 candidatos', async () => {
+  const rodada = await env.DB.prepare("SELECT id, aberta, fechada_em FROM rodadas WHERE titulo = 'Rodada 2: o próximo vídeo'")
+    .first<{ id: number; aberta: number; fechada_em: number | null }>();
+  assert.ok(rodada);
+  assert.equal(rodada.aberta, 0);
+  assert.equal(rodada.fechada_em, null);
+  const { results } = await env.DB.prepare('SELECT repo, url FROM repositorios WHERE rodada_id = ?').bind(rodada.id).all<{ repo: string; url: string }>();
+  assert.equal(results.length, 12);
+  for (const c of results) {
+    assert.equal(c.repo, c.repo.toLowerCase());
+    assert.equal(c.url.toLowerCase(), `https://github.com/${c.repo}`);
+  }
+  const esquema = await env.DB.prepare("SELECT valor FROM meta WHERE chave = 'esquema'").first<{ valor: string }>();
+  assert.equal(esquema?.valor, '7');
+});

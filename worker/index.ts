@@ -3,14 +3,16 @@
 // Tipos (Env, ExportedHandler): npm run cf:types gera worker/worker-configuration.d.ts.
 // env.DB é o banco D1 eddwan-votos (migrações em migrations/).
 // env.TURNSTILE_SECRET: no ar via wrangler secret put; no local, em .dev.vars (modelo em .dev.vars.example).
-// env.EMAIL_PEPPER, env.EMAIL_MODO, env.RESEND_API_KEY e env.GITHUB_TOKEN: idem. env.LIMITE_IP: Rate Limiting dos Workers (wrangler.jsonc).
+// env.EMAIL_PEPPER, env.EMAIL_MODO, env.RESEND_API_KEY, env.BREVO_API_KEY e env.GITHUB_TOKEN: idem. env.LIMITE_IP: Rate Limiting dos Workers (wrangler.jsonc).
 // env.ACCESS_AUD e env.ACCESS_EQUIPE: segredos (lista em secrets.required do wrangler.jsonc; Cloudflare Access, rotas /api/admin/*).
 
 import { verificarAccess } from './access.ts';
-import { gerarCodigo, gerarToken, hmac, normalizarEmail, sha256 } from './cripto.ts';
+import { chaveDaConta, gerarCodigo, gerarToken, hmac, normalizarEmail, sha256 } from './cripto.ts';
 import { enviarCodigo } from './email.ts';
+import { eDescartavel } from './descartaveis.ts';
 import { conferirRepo, lerRepo } from './github.ts';
 import { verificarTurnstile } from './turnstile.ts';
+import { lerUso, registrarUso } from './uso.ts';
 
 const VALIDADE_CODIGO = 600; // 10 minutos, em segundos
 const JANELA_LIMITE_EMAIL = 3600; // 1 hora: no máximo 3 códigos por e-mail nesse período
@@ -78,7 +80,7 @@ async function limitarIp(request: Request, env: Env, rota: string): Promise<Resp
 // POST /api/entrar { email, turnstile }: manda um código de 6 dígitos para o e-mail.
 // Checagens das mais baratas para as mais caras. Deu certo: sempre 200 { ok: true }, sem dizer se o
 // e-mail já tem conta (o usuário só é criado no /api/verificar).
-async function entrar(request: Request, env: Env): Promise<Response> {
+async function entrar(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   // 1. Limite por IP
   const bloqueio = await limitarIp(request, env, '/api/entrar');
   if (bloqueio) return bloqueio;
@@ -102,7 +104,13 @@ async function entrar(request: Request, env: Env): Promise<Response> {
     return json({ ok: false, erro: 'E-mail inválido' }, 400);
   }
 
-  // 4. Turnstile
+  // 4. E-mail descartável (também antes do Turnstile). O log não leva o e-mail nem o domínio.
+  if (eDescartavel(email)) {
+    console.log('/api/entrar: e-mail descartável recusado');
+    return json({ ok: false, erro: 'Use um e-mail permanente. E-mails temporários não podem votar.' }, 400);
+  }
+
+  // 5. Turnstile
   if (!(await verificarTurnstile(turnstile, ip, env.TURNSTILE_SECRET))) {
     return json({ ok: false, erro: 'Verificação falhou' }, 403);
   }
@@ -113,10 +121,11 @@ async function entrar(request: Request, env: Env): Promise<Response> {
   }
 
   try {
-    // 5. Grava o código, respeitando o limite por e-mail. Contagem e INSERT no mesmo comando:
+    // 6. Grava o código, respeitando o limite por e-mail. Contagem e INSERT no mesmo comando:
     // dois pedidos ao mesmo tempo não conseguem passar juntos do terceiro código.
     const agora = Math.floor(Date.now() / 1000);
-    const emailHmac = await hmac(env.EMAIL_PEPPER, email);
+    // A conta é a da caixa de e-mail (sem +alias nem os pontos do Gmail); o código vai para o endereço digitado
+    const emailHmac = await hmac(env.EMAIL_PEPPER, chaveDaConta(email));
     const codigo = gerarCodigo();
     const codigoHash = await hmac(env.EMAIL_PEPPER, `${emailHmac}:${codigo}`);
     const gravado = await env.DB.prepare(
@@ -131,9 +140,11 @@ async function entrar(request: Request, env: Env): Promise<Response> {
       return json({ ok: false, erro: 'Muitos pedidos. Tente de novo mais tarde.' }, 429, { 'Retry-After': '3600' });
     }
 
-    // 6. Envio. Falhou: apaga o código, para um erro nosso não gastar um dos 3 da pessoa.
+    // 7. Envio. Falhou: apaga o código, para um erro nosso não gastar um dos 3 da pessoa.
     try {
-      await enviarCodigo(email, codigo, emailHmac.slice(0, 12), env);
+      const envio = await enviarCodigo(email, codigo, emailHmac.slice(0, 12), env);
+      // Uso dos planos grátis (worker/uso.ts): grava depois da resposta, sem atrasar quem pediu o código
+      ctx.waitUntil(registrarUso(env.DB, envio, agora));
     } catch (erro) {
       // Só a mensagem: enviarCodigo já tira o e-mail dela
       console.error(`/api/entrar: falha ao enviar o código (email_hmac ${emailHmac.slice(0, 12)}…): ${erro instanceof Error ? erro.message : 'erro desconhecido'}`);
@@ -179,7 +190,8 @@ async function verificar(request: Request, env: Env): Promise<Response> {
 
   try {
     const agora = Math.floor(Date.now() / 1000);
-    const emailHmac = await hmac(env.EMAIL_PEPPER, email);
+    // A conta é a da caixa de e-mail (sem +alias nem os pontos do Gmail); o código vai para o endereço digitado
+    const emailHmac = await hmac(env.EMAIL_PEPPER, chaveDaConta(email));
 
     const registro = await env.DB.prepare(
       `SELECT id, codigo_hash, tentativas FROM codigos
@@ -648,6 +660,29 @@ async function sair(request: Request, env: Env): Promise<Response> {
   return json({ ok: true }, 200, { 'Set-Cookie': cookieSessao('', 0) });
 }
 
+// DELETE /api/eu: apaga a conta de quem está conectado. Sem sessão, 401.
+// Num batch (uma transação): os códigos do email_hmac (não têm chave estrangeira) e depois o usuário.
+// Sessões, votos, sugestões e envios_sugestao saem pelo ON DELETE CASCADE (o D1 aplica as chaves
+// estrangeiras sempre; worker/conta.test.ts prova). Candidatos que vieram de sugestão aprovada ficam:
+// estão em repositorios, que não aponta para o usuário. Os votos somem, então o placar muda: limpa o cache.
+// Log sem e-mail nem id.
+async function apagarConta(request: Request, env: Env): Promise<Response> {
+  try {
+    const sessao = await usuarioDaSessao(request, env);
+    if (!sessao) return json({ ok: false, erro: 'Entre para apagar a sua conta' }, 401);
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM codigos WHERE email_hmac = (SELECT email_hmac FROM usuarios WHERE id = ?)').bind(sessao.usuarioId),
+      env.DB.prepare('DELETE FROM usuarios WHERE id = ?').bind(sessao.usuarioId),
+    ]);
+  } catch (erro) {
+    console.error('DELETE /api/eu: falha no banco', erro);
+    return json({ ok: false, erro: 'Erro interno' }, 500);
+  }
+  await limparCachePlacar(request);
+  console.log('DELETE /api/eu: conta apagada');
+  return json({ ok: true }, 200, { 'Set-Cookie': cookieSessao('', 0) });
+}
+
 // CSRF: qualquer método que muda algo (fora GET, HEAD e OPTIONS) vindo de outro site (Origin
 // presente e diferente do nosso) é recusado. Sem Origin (curl, alguns clientes antigos) passa:
 // o cookie SameSite=Lax cobre o resto (e, no admin, o Access).
@@ -958,8 +993,25 @@ async function fecharRodada(request: Request, env: Env, id: number): Promise<Res
   }
 }
 
+// GET /api/admin/uso: uso dos planos grátis de envio (Resend e Brevo, da tabela meta), com os limites,
+// e o total de contas, os votos da rodada aberta e as sugestões pendentes (worker/uso.ts).
+async function usoDosLimites(env: Env): Promise<Response> {
+  try {
+    return json(await lerUso(env.DB, Math.floor(Date.now() / 1000)));
+  } catch (erro) {
+    console.error('GET /api/admin/uso: falha no banco', erro);
+    return json({ ok: false, erro: 'Erro interno' }, 500);
+  }
+}
+
 // Roteador do /api/admin/*. Caminho conhecido com método errado: 405; caminho desconhecido: 404.
 async function rotasAdmin(request: Request, env: Env, pathname: string): Promise<Response> {
+  if (pathname === '/api/admin/uso') {
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return json({ erro: 'Método não permitido' }, 405, { Allow: 'GET, HEAD' });
+    }
+    return usoDosLimites(env);
+  }
   if (pathname === '/api/admin/rodadas') {
     if (request.method === 'GET' || request.method === 'HEAD') return listarRodadas(env);
     if (request.method === 'POST') return criarRodada(request, env);
@@ -1050,7 +1102,7 @@ export default {
         if (request.method !== 'POST') {
           return json({ erro: 'Método não permitido' }, 405, { Allow: 'POST' });
         }
-        return entrar(request, env);
+        return entrar(request, env, ctx);
       }
       if (pathname === '/api/verificar') {
         if (request.method !== 'POST') {
@@ -1059,8 +1111,9 @@ export default {
         return verificar(request, env);
       }
       if (pathname === '/api/eu') {
+        if (request.method === 'DELETE') return apagarConta(request, env);
         if (request.method !== 'GET' && request.method !== 'HEAD') {
-          return json({ erro: 'Método não permitido' }, 405, { Allow: 'GET, HEAD' });
+          return json({ erro: 'Método não permitido' }, 405, { Allow: 'GET, HEAD, DELETE' });
         }
         return eu(request, env);
       }

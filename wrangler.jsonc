@@ -66,8 +66,11 @@
 	//   .cloudflareaccess.com no "Team domain" (Zero Trust → Settings → Custom Pages), sem https:// nem o domínio.
 	//   Os dois não são sigilosos; viraram segredo para o valor do painel sobreviver aos deploys.
 	//   Vazios, /api/admin/* responde 503.
-	// - TURNSTILE_SECRET, EMAIL_PEPPER, RESEND_API_KEY e GITHUB_TOKEN: login, envio do código e sugestões.
-	// EMAIL_MODO fica de fora: só existe no local (EMAIL_MODO=console no .dev.vars).
+	// - TURNSTILE_SECRET, EMAIL_PEPPER, RESEND_API_KEY, BREVO_API_KEY e GITHUB_TOKEN: login, envio do código
+	//   (Brevo é a reserva do Resend quando a cota acaba) e sugestões.
+	// EMAIL_MODO não é segredo nem existe no ar, então fica de fora da lista (o deploy falharia). Ele vai em
+	// "vars", logo abaixo: com secrets declarado, o wrangler dev só lê do .dev.vars os nomes declarados aqui
+	// ou em vars, e um EMAIL_MODO=console só no .dev.vars era ignorado (o código ia pelo Resend).
 	"secrets": {
 		"required": [
 			"ACCESS_AUD",
@@ -75,8 +78,14 @@
 			"TURNSTILE_SECRET",
 			"EMAIL_PEPPER",
 			"RESEND_API_KEY",
+			"BREVO_API_KEY",
 			"GITHUB_TOKEN"
 		]
+	},
+	// Variáveis comuns (não secretas). EMAIL_MODO: "resend" no ar (manda o código pelo Resend, com a Brevo de
+	// reserva); no local, EMAIL_MODO=console no .dev.vars sobrescreve e o código só aparece no terminal.
+	"vars": {
+		"EMAIL_MODO": "resend"
 	},
 	// Cron Trigger: todo dia às 06:00 UTC o handler scheduled do Worker apaga códigos e sessões vencidos.
 	// Teste local: npm run cf:dev -- --test-scheduled e

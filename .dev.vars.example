@@ -7,7 +7,12 @@ TURNSTILE_SECRET=1x0000000000000000000000000000000AA
 # Login por código (issue #19)
 # console: o código aparece no terminal do wrangler dev em vez de ir por e-mail.
 # Qualquer outro valor (ex.: resend) manda pelo Resend com RESEND_API_KEY (no ar: npx wrangler secret put RESEND_API_KEY).
+# No wrangler.jsonc ele está em "vars" com "resend" (o valor do ar); este aqui sobrescreve no local. Precisa estar
+# declarado lá: com "secrets" no wrangler.jsonc, o wrangler dev ignora no .dev.vars o que não estiver declarado.
 EMAIL_MODO=console
+# Reserva do Resend: só é usada quando o Resend responde que a cota do dia ou do mês acabou.
+# Chave de API criada no painel da Brevo. No ar: npx wrangler secret put BREVO_API_KEY
+BREVO_API_KEY=
 # Pepper de TESTE, só para rodar local: NÃO é o do ar. No ar: npx wrangler secret put EMAIL_PEPPER
 EMAIL_PEPPER=0000000000000000000000000000000000000000000000000000000000000000
 
