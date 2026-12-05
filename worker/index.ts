@@ -45,6 +45,7 @@ function json(dados: unknown, status = 200, cabecalhos: Record<string, string> =
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
+      'X-Content-Type-Options': 'nosniff',
       'Cache-Control': 'no-store',
       ...cabecalhos,
     },

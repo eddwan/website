@@ -129,6 +129,7 @@ test('DELETE /api/eu com sessão: apaga a conta e tudo dela, e o placar muda', a
   const { status, cabecalhos, corpo } = await pedir('/api/eu', { metodo: 'DELETE', token: tokenApaga });
   assert.equal(status, 200);
   assert.deepEqual(corpo, { ok: true });
+  assert.equal(cabecalhos.get('X-Content-Type-Options'), 'nosniff');
   // Cookie de sessão apagado
   assert.match(cabecalhos.get('Set-Cookie') ?? '', new RegExp(`^${COOKIE}=;.*Max-Age=0`));
 
