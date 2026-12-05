@@ -6,7 +6,7 @@ import CabecalhoPagina from '../../components/CabecalhoPagina.astro';
 // (semIndice). No ar, o Cloudflare Access protege /admin e /api/admin: só o Eddwan chega aqui, e o Worker
 // confere o token do Access de novo em cada pedido a /api/admin/*. No local não há Access: a API responde
 // 403 e a página mostra "Acesso negado".
-// Prévia: em localhost, /admin?previa mostra cartões, rodadas e uso de exemplo e simula aprovar, recusar e fechar,
+// Prévia: em localhost, /admin?previa mostra cartões, rodadas e uso de exemplo e simula aprovar, recusar, abrir e fechar,
 // sem chamar a API.
 // Uso hoje (Live 10, issue #24): GET /api/admin/uso, com barras do Resend (dia e mês) e da Brevo (dia):
 // amarelo a partir de 80% do limite, vermelho a partir de 95%.
@@ -102,6 +102,19 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
         <div class="modal-acoes">
           <button class="btn btn-ghost" type="button" data-cancelar>Cancelar</button>
           <button class="btn recusar-confirmar" type="submit" data-confirmar>Recusar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Confirmação de abrir uma rodada preparada -->
+    <dialog class="modal" aria-labelledby="tit-abrir" aria-describedby="desc-abrir" data-modal-abrir>
+      <form method="dialog" class="modal-corpo">
+        <h2 class="modal-tit" id="tit-abrir">Abrir <span data-abrir-titulo></span>?</h2>
+        <p id="desc-abrir" data-abrir-desc></p>
+        <p class="aviso erro" role="alert" data-abrir-erro hidden></p>
+        <div class="modal-acoes">
+          <button class="btn btn-ghost" type="submit" value="cancelar" autofocus>Cancelar</button>
+          <button class="btn" type="button" data-abrir-confirmar>Abrir rodada</button>
         </div>
       </form>
     </dialog>
@@ -475,6 +488,27 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
   .lista-rodadas :global(.fechar:hover) {
     border-color: #ff7b72;
     color: #ff7b72;
+  }
+  .lista-rodadas :global(.abrir) {
+    padding: 0.35rem 0.9rem;
+    min-height: 2.2rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .lista-rodadas :global(.abrir:disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .lista-rodadas :global(.acao.com-motivo) {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.3rem;
+  }
+  .lista-rodadas :global(.motivo-desabilitado) {
+    max-width: 12rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-align: right;
   }
   @media (max-width: 30rem) {
     .lista-rodadas :global(li) {
@@ -869,6 +903,8 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
   const fecharConfirmar = modalFechar.querySelector<HTMLButtonElement>('[data-fechar-confirmar]')!;
   let aFechar: Rodada | null = null;
   let rodadasPrevia: Rodada[] = [];
+  let aguardandoPrevia = 1; // sugestões aprovadas esperando a próxima rodada, na prévia
+  let aguardandoAgora = 0; // o mesmo número, da última lista carregada (para o texto do modal de abrir)
 
   const plural = (n: number, um: string, varios: string) => `${numero.format(n)} ${n === 1 ? um : varios}`;
 
@@ -884,7 +920,8 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
     return r.fechada_em ? ['encerrada', 'Encerrada'] : ['preparada', 'Preparada'];
   }
 
-  function montarRodada(r: Rodada): HTMLLIElement {
+  // aberta: a rodada aberta agora (se houver), para desabilitar o "Abrir" das preparadas com o motivo
+  function montarRodada(r: Rodada, aberta: Rodada | undefined): HTMLLIElement {
     const item = document.createElement('li');
     const info = document.createElement('div');
     info.className = 'rodada-info';
@@ -910,13 +947,34 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
       botaoComNome(botao, 'Fechar rodada', r.titulo);
       botao.addEventListener('click', () => pedirFechamento(r));
       acao.append(botao);
+    } else if (classe === 'preparada') {
+      const botao = document.createElement('button');
+      botao.type = 'button';
+      botao.className = 'btn abrir';
+      botaoComNome(botao, 'Abrir', r.titulo);
+      if (aberta) {
+        // Só uma rodada aberta por vez (a API também recusa com 409)
+        botao.disabled = true;
+        const motivo = document.createElement('span');
+        motivo.className = 'motivo-desabilitado';
+        motivo.id = `motivo-abrir-${r.id}`;
+        motivo.textContent = `Feche a #${aberta.id} antes de abrir esta.`;
+        botao.setAttribute('aria-describedby', motivo.id);
+        acao.classList.add('com-motivo');
+        acao.append(botao, motivo);
+      } else {
+        botao.addEventListener('click', () => pedirAbertura(r));
+        acao.append(botao);
+      }
     }
     item.append(info, estado, acao);
     return item;
   }
 
   function mostrarRodadas(rodadas: Rodada[], quantosAguardando: number) {
-    listaRodadas.replaceChildren(...rodadas.map(montarRodada));
+    const aberta = rodadas.find((r) => r.aberta);
+    aguardandoAgora = quantosAguardando;
+    listaRodadas.replaceChildren(...rodadas.map((r) => montarRodada(r, aberta)));
     aguardando.textContent = `${plural(quantosAguardando, 'aprovada', 'aprovadas')} aguardando a próxima rodada`;
     aguardando.hidden = quantosAguardando === 0;
     secaoRodadas.hidden = false;
@@ -924,7 +982,7 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
 
   async function carregarRodadas() {
     if (previa) {
-      mostrarRodadas(rodadasPrevia, 1);
+      mostrarRodadas(rodadasPrevia, aguardandoPrevia);
       return;
     }
     try {
@@ -1002,6 +1060,82 @@ const MAX_MOTIVO = 280; // igual ao do worker e ao CHECK da tabela sugestoes
       fecharConfirmar.disabled = false;
       fecharConfirmar.textContent = 'Fechar rodada';
       if (!modalFechar.open) aFechar = null;
+    }
+  });
+
+  // ---- Abrir rodada preparada ----
+
+  const modalAbrir = document.querySelector<HTMLDialogElement>('[data-modal-abrir]')!;
+  const abrirTitulo = modalAbrir.querySelector<HTMLElement>('[data-abrir-titulo]')!;
+  const abrirDesc = modalAbrir.querySelector<HTMLElement>('[data-abrir-desc]')!;
+  const abrirErro = modalAbrir.querySelector<HTMLElement>('[data-abrir-erro]')!;
+  const abrirConfirmar = modalAbrir.querySelector<HTMLButtonElement>('[data-abrir-confirmar]')!;
+  let aAbrir: Rodada | null = null;
+
+  function pedirAbertura(r: Rodada) {
+    aAbrir = r;
+    abrirTitulo.textContent = r.titulo;
+    const esperando =
+      aguardandoAgora > 0
+        ? ` ${aguardandoAgora === 1 ? 'A sugestão aprovada que aguardava entra' : `As ${aguardandoAgora} sugestões aprovadas que aguardavam entram`} junto.`
+        : '';
+    abrirDesc.textContent = `A votação começa na hora: a /votacao passa a mostrar ${r.candidatos === 1 ? 'o único candidato' : `os ${numero.format(r.candidatos)} candidatos`} desta rodada e todo mundo já pode votar.${esperando}`;
+    abrirErro.hidden = true;
+    abrirConfirmar.disabled = false;
+    abrirConfirmar.textContent = 'Abrir rodada';
+    modalAbrir.showModal();
+  }
+
+  modalAbrir.addEventListener('click', (evento) => {
+    if (evento.target === modalAbrir && !abrirConfirmar.disabled) modalAbrir.close();
+  });
+  modalAbrir.addEventListener('cancel', (evento) => {
+    if (abrirConfirmar.disabled) evento.preventDefault();
+  });
+
+  abrirConfirmar.addEventListener('click', async () => {
+    const r = aAbrir;
+    if (!r) return;
+    abrirConfirmar.disabled = true;
+    abrirConfirmar.textContent = 'Abrindo…';
+    try {
+      let status: number;
+      let dados: { rodada?: { candidatos: number }; entraram?: number; erro?: string };
+      if (previa) {
+        await new Promise((resolver) => setTimeout(resolver, 400));
+        status = 200;
+        dados = { rodada: { candidatos: r.candidatos + aguardandoPrevia }, entraram: aguardandoPrevia };
+        rodadasPrevia = rodadasPrevia.map((x) =>
+          x.id === r.id ? { ...x, aberta: true, fechada_em: null, candidatos: x.candidatos + aguardandoPrevia } : x,
+        );
+        aguardandoPrevia = 0;
+      } else {
+        const resposta = await fetch(`/api/admin/rodadas/${r.id}/abrir`, { method: 'POST' });
+        status = resposta.status;
+        dados = (await resposta.json().catch(() => ({}))) as typeof dados;
+      }
+      if (status === 200) {
+        modalAbrir.close();
+        const total = dados.rodada?.candidatos ?? r.candidatos;
+        const entraram = dados.entraram ?? 0;
+        const deSugestoes =
+          entraram > 0
+            ? `, ${entraram === 1 ? '1 deles veio de uma sugestão aprovada que esperava' : `${entraram} deles vieram de sugestões aprovadas que esperavam`}`
+            : '';
+        avisarRodadas(`${r.titulo} foi aberta com ${plural(total, 'candidato', 'candidatos')}${deSugestoes}.`, 'ok');
+        await carregarRodadas();
+        rodadasTit.focus(); // o botão que abriu o modal sumiu com a lista nova
+      } else {
+        abrirErro.textContent = frase(dados.erro ?? 'Não foi possível abrir a rodada. Tente de novo em instantes');
+        abrirErro.hidden = false;
+      }
+    } catch {
+      abrirErro.textContent = FALHA_DE_REDE;
+      abrirErro.hidden = false;
+    } finally {
+      abrirConfirmar.disabled = false;
+      abrirConfirmar.textContent = 'Abrir rodada';
+      if (!modalAbrir.open) aAbrir = null;
     }
   });
 
