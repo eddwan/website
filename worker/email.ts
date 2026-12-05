@@ -62,14 +62,13 @@ function html(codigo: string): string {
 </html>`;
 }
 
-// EMAIL_MODO não está no Env: só existe no .dev.vars (fora da lista de segredos do wrangler.jsonc, que
-// gera os tipos); no ar vem undefined e o envio vai pelo Resend (ou pela Brevo, se a cota acabou).
-// enviar só é passado nos testes.
+// EMAIL_MODO vem das vars do wrangler.jsonc ("resend" no ar: Resend, com a Brevo se a cota acabou); no local,
+// EMAIL_MODO=console no .dev.vars sobrescreve. enviar só é passado nos testes.
 export async function enviarCodigo(
   email: string,
   codigo: string,
   refLog: string,
-  env: Env & { EMAIL_MODO?: string },
+  env: Env,
   enviar: Enviar = fetch,
 ): Promise<Envio> {
   if (env.EMAIL_MODO === 'console') {
