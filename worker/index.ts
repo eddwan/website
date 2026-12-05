@@ -7,7 +7,7 @@
 // env.ACCESS_AUD e env.ACCESS_EQUIPE: segredos (lista em secrets.required do wrangler.jsonc; Cloudflare Access, rotas /api/admin/*).
 
 import { verificarAccess } from './access.ts';
-import { gerarCodigo, gerarToken, hmac, normalizarEmail, sha256 } from './cripto.ts';
+import { chaveDaConta, gerarCodigo, gerarToken, hmac, normalizarEmail, sha256 } from './cripto.ts';
 import { enviarCodigo } from './email.ts';
 import { eDescartavel } from './descartaveis.ts';
 import { conferirRepo, lerRepo } from './github.ts';
@@ -124,7 +124,8 @@ async function entrar(request: Request, env: Env, ctx: ExecutionContext): Promis
     // 6. Grava o código, respeitando o limite por e-mail. Contagem e INSERT no mesmo comando:
     // dois pedidos ao mesmo tempo não conseguem passar juntos do terceiro código.
     const agora = Math.floor(Date.now() / 1000);
-    const emailHmac = await hmac(env.EMAIL_PEPPER, email);
+    // A conta é a da caixa de e-mail (sem +alias nem os pontos do Gmail); o código vai para o endereço digitado
+    const emailHmac = await hmac(env.EMAIL_PEPPER, chaveDaConta(email));
     const codigo = gerarCodigo();
     const codigoHash = await hmac(env.EMAIL_PEPPER, `${emailHmac}:${codigo}`);
     const gravado = await env.DB.prepare(
@@ -189,7 +190,8 @@ async function verificar(request: Request, env: Env): Promise<Response> {
 
   try {
     const agora = Math.floor(Date.now() / 1000);
-    const emailHmac = await hmac(env.EMAIL_PEPPER, email);
+    // A conta é a da caixa de e-mail (sem +alias nem os pontos do Gmail); o código vai para o endereço digitado
+    const emailHmac = await hmac(env.EMAIL_PEPPER, chaveDaConta(email));
 
     const registro = await env.DB.prepare(
       `SELECT id, codigo_hash, tentativas FROM codigos

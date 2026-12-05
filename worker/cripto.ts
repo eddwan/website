@@ -6,9 +6,46 @@ function paraHex(bytes: ArrayBuffer): string {
   return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-// Mesmo e-mail escrito de jeitos diferentes ("  Fulano@X.com ") vira a mesma chave
+// Mesmo e-mail escrito de jeitos diferentes ("  Fulano@X.com ") vira o mesmo texto. É o endereço para
+// onde o código vai; a chave da conta sai de chaveDaConta, abaixo.
 export function normalizarEmail(email: string): string {
   return email.trim().toLowerCase();
+}
+
+// Provedores em que "nome+qualquercoisa@" cai na mesma caixa de "nome@". Só estes: num domínio qualquer,
+// a+b@empresa.com pode ser outra pessoa, e juntar os dois daria a a@ acesso à conta de a+b@.
+const COM_ALIAS_MAIS = new Set([
+  'gmail.com',
+  'outlook.com',
+  'hotmail.com',
+  'live.com',
+  'msn.com',
+  'icloud.com',
+  'me.com',
+  'mac.com',
+  'proton.me',
+  'protonmail.com',
+  'pm.me',
+  'fastmail.com',
+]);
+
+// Chave da conta (o que vai para o HMAC): a mesma caixa de e-mail vira uma conta só, para um voto por
+// pessoa não virar um voto por alias. Recebe o e-mail já normalizado (normalizarEmail).
+// - googlemail.com é o gmail.com, e no Gmail os pontos do nome não contam (f.ulano = fulano);
+// - nos provedores de COM_ALIAS_MAIS, tudo do primeiro "+" em diante sai (fulano+1 = fulano).
+// Domínio próprio com "pega-tudo" continua dando contas diferentes: isso não dá para descobrir daqui.
+export function chaveDaConta(email: string): string {
+  const arroba = email.lastIndexOf('@');
+  if (arroba < 1) return email;
+  let nome = email.slice(0, arroba);
+  let dominio = email.slice(arroba + 1);
+  if (dominio === 'googlemail.com') dominio = 'gmail.com';
+  if (COM_ALIAS_MAIS.has(dominio)) {
+    const mais = nome.indexOf('+');
+    if (mais > 0) nome = nome.slice(0, mais);
+  }
+  if (dominio === 'gmail.com') nome = nome.replaceAll('.', '');
+  return nome ? `${nome}@${dominio}` : email;
 }
 
 // HMAC-SHA256 em hex
