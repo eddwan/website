@@ -655,6 +655,29 @@ async function sair(request: Request, env: Env): Promise<Response> {
   return json({ ok: true }, 200, { 'Set-Cookie': cookieSessao('', 0) });
 }
 
+// DELETE /api/eu: apaga a conta de quem está conectado. Sem sessão, 401.
+// Num batch (uma transação): os códigos do email_hmac (não têm chave estrangeira) e depois o usuário.
+// Sessões, votos, sugestões e envios_sugestao saem pelo ON DELETE CASCADE (o D1 aplica as chaves
+// estrangeiras sempre; worker/conta.test.ts prova). Candidatos que vieram de sugestão aprovada ficam:
+// estão em repositorios, que não aponta para o usuário. Os votos somem, então o placar muda: limpa o cache.
+// Log sem e-mail nem id.
+async function apagarConta(request: Request, env: Env): Promise<Response> {
+  try {
+    const sessao = await usuarioDaSessao(request, env);
+    if (!sessao) return json({ ok: false, erro: 'Entre para apagar a sua conta' }, 401);
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM codigos WHERE email_hmac = (SELECT email_hmac FROM usuarios WHERE id = ?)').bind(sessao.usuarioId),
+      env.DB.prepare('DELETE FROM usuarios WHERE id = ?').bind(sessao.usuarioId),
+    ]);
+  } catch (erro) {
+    console.error('DELETE /api/eu: falha no banco', erro);
+    return json({ ok: false, erro: 'Erro interno' }, 500);
+  }
+  await limparCachePlacar(request);
+  console.log('DELETE /api/eu: conta apagada');
+  return json({ ok: true }, 200, { 'Set-Cookie': cookieSessao('', 0) });
+}
+
 // CSRF: qualquer método que muda algo (fora GET, HEAD e OPTIONS) vindo de outro site (Origin
 // presente e diferente do nosso) é recusado. Sem Origin (curl, alguns clientes antigos) passa:
 // o cookie SameSite=Lax cobre o resto (e, no admin, o Access).
@@ -1066,8 +1089,9 @@ export default {
         return verificar(request, env);
       }
       if (pathname === '/api/eu') {
+        if (request.method === 'DELETE') return apagarConta(request, env);
         if (request.method !== 'GET' && request.method !== 'HEAD') {
-          return json({ erro: 'Método não permitido' }, 405, { Allow: 'GET, HEAD' });
+          return json({ erro: 'Método não permitido' }, 405, { Allow: 'GET, HEAD, DELETE' });
         }
         return eu(request, env);
       }

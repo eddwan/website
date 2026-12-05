@@ -7,6 +7,7 @@ import CabecalhoPagina from '../components/CabecalhoPagina.astro';
 // GET /api/eu (estado), POST /api/entrar (manda o código), POST /api/verificar (cria a sessão), POST /api/sair.
 // O script do Turnstile só é carregado quando o passo do e-mail aparece.
 // ?volta=/caminho (ex.: /entrar?volta=/votacao): depois de conectar, volta para esse caminho do próprio site.
+// ?conta=apagada: vem da /votacao depois do DELETE /api/eu; mostra "Sua conta foi apagada." e some da URL.
 ---
 
 <Base titulo="Entrar" descricao="Entre com o seu e-mail e um código de 6 dígitos." semIndice>
@@ -389,4 +390,13 @@ import CabecalhoPagina from '../components/CabecalhoPagina.astro';
 
   // Ao abrir a página: já mostra o estado certo (sem mover o foco, que ainda está no topo)
   atualizarEstado(false);
+
+  // Conta apagada na /votacao: avisa uma vez e tira o parâmetro da URL (recarregar não repete o aviso)
+  const parametros = new URLSearchParams(location.search);
+  if (parametros.get('conta') === 'apagada') {
+    avisar('Sua conta foi apagada.', 'ok');
+    parametros.delete('conta');
+    const resto = parametros.toString();
+    history.replaceState(null, '', location.pathname + (resto ? `?${resto}` : '') + location.hash);
+  }
 </script>
