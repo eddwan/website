@@ -25,8 +25,18 @@ interface Mensagem {
   html: string;
 }
 
-// Falha de um serviço, com o motivo já sem o endereço. cotaEsgotada: só o Resend usa.
-type Resultado = { ok: true } | { ok: false; motivo: string; cotaEsgotada?: boolean };
+// Falha de um serviço, com o motivo já sem o endereço. cotaEsgotada e cota: só o Resend usa.
+type Resultado = { ok: true; cota?: CotaResend } | { ok: false; motivo: string; cotaEsgotada?: boolean };
+
+// Cota já usada, lida dos cabeçalhos x-resend-daily-quota (só vem no plano grátis) e
+// x-resend-monthly-quota da resposta do envio. null: o cabeçalho não veio (ou veio ilegível).
+export interface CotaResend {
+  dia: number | null;
+  mes: number | null;
+}
+
+// Por onde o código saiu: o /api/entrar grava o uso na tabela meta (worker/uso.ts)
+export type Envio = { servico: 'console' } | { servico: 'resend'; cota: CotaResend } | { servico: 'brevo' };
 
 function texto(codigo: string): string {
   return [
@@ -61,10 +71,10 @@ export async function enviarCodigo(
   refLog: string,
   env: Env & { EMAIL_MODO?: string },
   enviar: Enviar = fetch,
-): Promise<void> {
+): Promise<Envio> {
   if (env.EMAIL_MODO === 'console') {
     console.log(`[EMAIL_MODO=console] Código ${codigo} (email_hmac ${refLog}…)`);
-    return;
+    return { servico: 'console' };
   }
 
   const mensagem: Mensagem = {
@@ -77,14 +87,14 @@ export async function enviarCodigo(
   const resend = await pedirResend(mensagem, env.RESEND_API_KEY, enviar);
   if (resend.ok) {
     console.log(`/api/entrar: código enviado (resend) (email_hmac ${refLog}…)`);
-    return;
+    return { servico: 'resend', cota: resend.cota ?? { dia: null, mes: null } };
   }
   if (!resend.cotaEsgotada) throw new Error(resend.motivo);
 
   const brevo = await pedirBrevo(mensagem, env.BREVO_API_KEY, enviar);
   if (brevo.ok) {
     console.log(`/api/entrar: código enviado (brevo, cota do Resend acabou) (email_hmac ${refLog}…)`);
-    return;
+    return { servico: 'brevo' };
   }
   throw new Error(`${resend.motivo}; ${brevo.motivo}`);
 }
@@ -99,7 +109,12 @@ async function pedirResend(m: Mensagem, chave: string | undefined, enviar: Envia
     html: m.html,
   });
   if ('motivo' in resposta) return { ok: false, motivo: resposta.motivo };
-  if (resposta.ok) return { ok: true };
+  if (resposta.ok) {
+    return {
+      ok: true,
+      cota: { dia: lerCota(resposta, 'x-resend-daily-quota'), mes: lerCota(resposta, 'x-resend-monthly-quota') },
+    };
+  }
   // Erro do Resend: { name, message }
   const dados = await lerErro(resposta);
   const name = typeof dados?.name === 'string' ? dados.name : '';
@@ -145,6 +160,12 @@ async function postar(
   } catch (erro) {
     return { motivo: `${servico}: falha de rede (${erro instanceof Error ? erro.name : 'desconhecida'})` };
   }
+}
+
+// Cabeçalho de cota do Resend: inteiro não negativo, ou null
+function lerCota(resposta: Response, nome: string): number | null {
+  const valor = resposta.headers.get(nome)?.trim();
+  return valor && /^\d{1,9}$/.test(valor) ? Number(valor) : null;
 }
 
 async function lerErro(resposta: Response): Promise<Record<string, unknown> | null> {

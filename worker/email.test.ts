@@ -45,7 +45,8 @@ beforeEach(() => {
 afterEach(() => mock.restoreAll());
 
 test('Resend ok: envia só pelo Resend e o log diz o serviço', async () => {
-  await enviarCodigo(EMAIL, CODIGO, REF, ENV, fetchFalso(jsonResp(200, { id: 'x' })));
+  const envio = await enviarCodigo(EMAIL, CODIGO, REF, ENV, fetchFalso(jsonResp(200, { id: 'x' })));
+  assert.deepEqual(envio, { servico: 'resend', cota: { dia: null, mes: null } });
 
   assert.equal(pedidos.length, 1);
   assert.equal(pedidos[0].url, RESEND);
@@ -57,7 +58,7 @@ test('Resend ok: envia só pelo Resend e o log diz o serviço', async () => {
 });
 
 test('Resend 429 daily_quota_exceeded: o mesmo e-mail vai pela Brevo', async () => {
-  await enviarCodigo(
+  const envio = await enviarCodigo(
     EMAIL,
     CODIGO,
     REF,
@@ -68,6 +69,7 @@ test('Resend 429 daily_quota_exceeded: o mesmo e-mail vai pela Brevo', async () 
     ),
   );
 
+  assert.deepEqual(envio, { servico: 'brevo' });
   assert.equal(pedidos.length, 2);
   const [resend, brevo] = pedidos;
   assert.equal(brevo.url, BREVO);
@@ -84,6 +86,23 @@ test('Resend 429 daily_quota_exceeded: o mesmo e-mail vai pela Brevo', async () 
   assert.ok(String(brevo.corpo.textContent).includes(CODIGO));
   assert.ok(logs.some((l) => l.includes('código enviado (brevo, cota do Resend acabou)')));
   assert.ok(logs.every((l) => !l.includes(EMAIL)));
+});
+
+test('Resend ok devolve a cota usada dos cabeçalhos x-resend-daily-quota e x-resend-monthly-quota', async () => {
+  const resposta = new Response('{"id":"x"}', {
+    status: 200,
+    headers: { 'x-resend-daily-quota': '42', 'x-resend-monthly-quota': '1234' },
+  });
+  assert.deepEqual(await enviarCodigo(EMAIL, CODIGO, REF, ENV, fetchFalso(resposta)), {
+    servico: 'resend',
+    cota: { dia: 42, mes: 1234 },
+  });
+  // Ilegível ou ausente vira null
+  const estranha = new Response('{}', { status: 200, headers: { 'x-resend-daily-quota': 'abc' } });
+  assert.deepEqual(await enviarCodigo(EMAIL, CODIGO, REF, ENV, fetchFalso(estranha)), {
+    servico: 'resend',
+    cota: { dia: null, mes: null },
+  });
 });
 
 test('Resend 429 monthly_quota_exceeded também troca para a Brevo', async () => {
