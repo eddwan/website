@@ -99,7 +99,7 @@
 	},
 	// Staging: outro Worker (eddwan-website-staging) em https://staging.eddwan.com, publicado a cada push na
 	// develop (.github/workflows/deploy-staging.yml). Publicar à mão: npm run cf:deploy-staging.
-	// Herda daqui main, compatibility_date, assets, observability e triggers; rotas, banco, limites, vars e
+	// Herda daqui main, compatibility_date, assets e observability (o cron, não: ver triggers abaixo); rotas, banco, limites, vars e
 	// segredos não são herdados pelo wrangler e ficam repetidos abaixo.
 	// - Banco próprio (eddwan-votos-staging): teste em staging nunca toca nos votos e contas do ar.
 	// - Segredos próprios: npx wrangler secret put <NOME> --env staging. TURNSTILE_SECRET com a chave de
@@ -149,6 +149,11 @@
 			},
 			"vars": {
 				"EMAIL_MODO": "resend"
+			},
+			// Sem cron em staging: o plano grátis tem no máximo 5 cron triggers por conta, e a conta já está no
+			// limite. A limpeza diária de códigos e sessões vencidos não faz falta num banco de teste.
+			"triggers": {
+				"crons": []
 			}
 		}
 	}
