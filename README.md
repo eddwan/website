@@ -187,6 +187,16 @@ gh pr merge --merge --admin                        # merge pelo dono (dispara o 
 gh run watch                                       # acompanha o deploy
 ```
 
+### Staging (staging.eddwan.com)
+
+Todo push na `develop` (merge de PR, push direto ou posts automáticos) publica a `develop` em **https://staging.eddwan.com** pelo workflow **Deploy staging** (`.github/workflows/deploy-staging.yml`). Ele aplica as migrações novas no banco de staging, faz o build com `SITE_URL=https://staging.eddwan.com` e publica. À mão: Actions → Deploy staging → *Run workflow*, ou `npm run cf:deploy-staging` na sua máquina.
+
+- **Worker próprio:** `eddwan-website-staging` (ambiente `staging` do `wrangler.jsonc`), com o mesmo código e os mesmos arquivos do site.
+- **Banco próprio:** D1 `eddwan-votos-staging`. Contas, votos e sugestões de staging não se misturam com os do ar, e uma migração nova roda primeiro em staging.
+- **Segredos próprios:** os mesmos nomes da produção, cadastrados com `--env staging` (por exemplo, `npx wrangler secret put EMAIL_PEPPER --env staging`). O `TURNSTILE_SECRET` de staging é a chave secreta de teste da Cloudflare (`1x0000000000000000000000000000000AA`), porque o build de staging sai sem `PUBLIC_TURNSTILE_SITEKEY` e usa a sitekey de teste. O `EMAIL_PEPPER` de staging é diferente do de produção: `openssl rand -hex 32 | npx wrangler secret put EMAIL_PEPPER --env staging`.
+- **Fechado ao público:** o hostname inteiro fica atrás do Cloudflare Access (aplicativo próprio para `staging.eddwan.com`). O `ACCESS_AUD` de staging é o AUD desse aplicativo.
+- **GitHub:** o workflow usa o ambiente `staging`, liberado só para a `develop`, com o secret `CLOUDFLARE_API_TOKEN` (`gh secret set CLOUDFLARE_API_TOKEN -e staging -R eddwan/website`, que pede o valor sem mostrar).
+
 **Proteções** (aplicadas por `scripts/proteger-repositorio.sh`, rodado uma vez pelo dono depois de o repositório ficar público):
 
 - `main`: só por pull request, com o CI (`build`) verde e a aprovação do dono (`.github/CODEOWNERS`); sem force push. O dono passa por cima da regra (por isso o `--admin` no merge dos próprios PRs) e a chave de deploy `DEPLOY_KEY_POSTS` também, para o deploy agendado enviar os posts automáticos.

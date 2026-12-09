@@ -96,5 +96,60 @@
 		"crons": [
 			"0 6 * * *"
 		]
+	},
+	// Staging: outro Worker (eddwan-website-staging) em https://staging.eddwan.com, publicado a cada push na
+	// develop (.github/workflows/deploy-staging.yml). Publicar à mão: npm run cf:deploy-staging.
+	// Herda daqui main, compatibility_date, assets, observability e triggers; rotas, banco, limites, vars e
+	// segredos não são herdados pelo wrangler e ficam repetidos abaixo.
+	// - Banco próprio (eddwan-votos-staging): teste em staging nunca toca nos votos e contas do ar.
+	// - Segredos próprios: npx wrangler secret put <NOME> --env staging. TURNSTILE_SECRET com a chave de
+	//   teste da Cloudflare (o build de staging sai sem PUBLIC_TURNSTILE_SITEKEY, então usa a sitekey de teste)
+	//   e EMAIL_PEPPER diferente do de produção.
+	// - O hostname inteiro fica atrás do Cloudflare Access (só o Eddwan entra; robôs de busca também não).
+	"env": {
+		"staging": {
+			"name": "eddwan-website-staging",
+			"routes": [
+				{
+					"pattern": "staging.eddwan.com",
+					"custom_domain": true
+				}
+			],
+			"workers_dev": false,
+			"preview_urls": false,
+			"d1_databases": [
+				{
+					"binding": "DB",
+					"database_name": "eddwan-votos-staging",
+					"database_id": "b46f5bcb-e453-48d8-86f6-79845e532fc5",
+					"migrations_dir": "migrations"
+				}
+			],
+			// namespace_id diferente do de produção (1001): os contadores não se misturam
+			"ratelimits": [
+				{
+					"name": "LIMITE_IP",
+					"namespace_id": "1002",
+					"simple": {
+						"limit": 5,
+						"period": 60
+					}
+				}
+			],
+			"secrets": {
+				"required": [
+					"ACCESS_AUD",
+					"ACCESS_EQUIPE",
+					"TURNSTILE_SECRET",
+					"EMAIL_PEPPER",
+					"RESEND_API_KEY",
+					"BREVO_API_KEY",
+					"GITHUB_TOKEN"
+				]
+			},
+			"vars": {
+				"EMAIL_MODO": "resend"
+			}
+		}
 	}
 }

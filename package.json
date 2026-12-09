@@ -17,6 +17,7 @@
     "cf:check": "astro build && wrangler deploy --dry-run",
     "cf:types": "wrangler types worker/worker-configuration.d.ts --strict-vars=false",
     "cf:deploy-www": "wrangler deploy -c cloudflare/www-redirect/wrangler.jsonc",
+    "cf:deploy-staging": "SITE_URL=https://staging.eddwan.com astro build && wrangler deploy --env staging",
     "post-do-video": "node scripts/post-do-video.mjs",
     "exportar-catalogo": "node scripts/exportar-catalogo.mjs",
     "exportar-votos": "node scripts/exportar-votos.mjs",

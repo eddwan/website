@@ -1,5 +1,1185 @@
 [
   {
+    "id": "robbietilton/Editroom",
+    "nome": "Editroom",
+    "url": "https://github.com/robbietilton/Editroom",
+    "resumo": "Editor de vídeo para Mac de 7,5 MB que roda 4K em tempo real, com cor, rampas de velocidade e edição pedida à IA.",
+    "categoria": "Mídia/Vídeo/Áudio",
+    "subcategoria": "Edição de vídeo",
+    "tags": [
+      "app desktop",
+      "macOS",
+      "roda local",
+      "ChatGPT/OpenAI",
+      "vídeo"
+    ],
+    "alternativaA": [
+      "Final Cut Pro",
+      "Adobe Premiere"
+    ],
+    "linguagem": "Swift",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "PprOCqNHBKo",
+        "volume": "Vol. 33",
+        "data": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "wrong-nebula/sculta",
+    "nome": "sculta",
+    "url": "https://github.com/wrong-nebula/sculta",
+    "resumo": "Motor de modelagem 3D em Rust de ~1,7 MB para agentes de IA, no lugar do Blender headless: CLI, WASM e servidor MCP.",
+    "categoria": "Design/UI",
+    "subcategoria": "3D",
+    "tags": [
+      "CLI",
+      "servidor MCP",
+      "roda local",
+      "navegador",
+      "3D",
+      "agentes"
+    ],
+    "alternativaA": [
+      "Blender"
+    ],
+    "linguagem": "Rust",
+    "licenca": "GPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "PprOCqNHBKo",
+        "volume": "Vol. 33",
+        "data": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "seeARMS/keystone",
+    "nome": "keystone",
+    "url": "https://github.com/seeARMS/keystone",
+    "resumo": "Troca o AI Key (US$ 799) do UniFi Protect por modelos locais num PC seu: busca por texto, rostos e placas.",
+    "categoria": "Self-hosted",
+    "subcategoria": "Casa e automação",
+    "tags": [
+      "API/servidor",
+      "self-host",
+      "Docker",
+      "GPU",
+      "Home Assistant",
+      "LLM local",
+      "segurança",
+      "casa inteligente"
+    ],
+    "alternativaA": [
+      "Ubiquiti AI Key",
+      "AI Port"
+    ],
+    "linguagem": "Python",
+    "licenca": "Apache-2.0",
+    "aparicoes": [
+      {
+        "videoId": "PprOCqNHBKo",
+        "volume": "Vol. 33",
+        "data": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "iamajmeena/neonclipping",
+    "nome": "neonclipping",
+    "url": "https://github.com/iamajmeena/neonclipping",
+    "resumo": "Cola um link do YouTube, Twitch ou Kick e recebe cortes 9:16 legendados em uns 2 minutos, tudo local e sem conta.",
+    "categoria": "Mídia/Vídeo/Áudio",
+    "subcategoria": "Edição de vídeo",
+    "tags": [
+      "web app",
+      "roda local",
+      "Windows",
+      "macOS",
+      "Linux",
+      "vídeo",
+      "LLM local",
+      "marketing/redes sociais"
+    ],
+    "alternativaA": [
+      "OpusClip"
+    ],
+    "linguagem": "Python",
+    "licenca": "AGPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "PprOCqNHBKo",
+        "volume": "Vol. 33",
+        "data": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "Forward-Future/scarlet",
+    "nome": "scarlet",
+    "url": "https://github.com/Forward-Future/scarlet",
+    "resumo": "Editor de vídeo em que agentes de IA cortam \"ãã\", pausas e repetições, enquadram e legendam, sem tocar no original.",
+    "categoria": "Mídia/Vídeo/Áudio",
+    "subcategoria": "Edição de vídeo",
+    "tags": [
+      "app desktop",
+      "macOS",
+      "Windows",
+      "Linux",
+      "Claude Code",
+      "Codex",
+      "vídeo",
+      "agentes"
+    ],
+    "alternativaA": [
+      "Descript",
+      "CapCut"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "PprOCqNHBKo",
+        "volume": "Vol. 33",
+        "data": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "rokartur/vsrustium",
+    "nome": "vsrustium",
+    "url": "https://github.com/rokartur/vsrustium",
+    "resumo": "O VS Code refeito como app nativo em Rust: mesma cara e extensões, abre mais rápido e usa metade da memória.",
+    "categoria": "Dev Tools",
+    "subcategoria": "Editor e IDE",
+    "tags": [
+      "app desktop",
+      "macOS",
+      "Linux",
+      "VS Code",
+      "desenvolvimento web",
+      "produtividade"
+    ],
+    "alternativaA": [
+      "VS Code"
+    ],
+    "linguagem": "Rust",
+    "licenca": "Apache-2.0",
+    "aparicoes": [
+      {
+        "videoId": "PprOCqNHBKo",
+        "volume": "Vol. 33",
+        "data": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "Koimsurai/Arke",
+    "nome": "Arke",
+    "url": "https://github.com/Koimsurai/Arke",
+    "resumo": "Explorador de arquivos para Windows em Rust desenhado na GPU, com busca instantânea pela tabela do NTFS, abas e cópias que não travam a tela.",
+    "categoria": "Produtividade",
+    "subcategoria": "Arquivos",
+    "tags": [
+      "app desktop",
+      "Windows",
+      "GPU",
+      "arquivos",
+      "produtividade"
+    ],
+    "alternativaA": [],
+    "linguagem": "Rust",
+    "licenca": "AGPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "PprOCqNHBKo",
+        "volume": "Vol. 33",
+        "data": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "DIYgod/pinky",
+    "nome": "pinky",
+    "url": "https://github.com/DIYgod/pinky",
+    "resumo": "Deixa agentes de IA usarem o iPhone ou Android, com você aprovando os passos de risco",
+    "categoria": "Agentes de IA",
+    "subcategoria": "Automação e navegador",
+    "tags": [
+      "app desktop",
+      "app mobile",
+      "servidor MCP",
+      "agentes",
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "iOS",
+      "Android"
+    ],
+    "alternativaA": [],
+    "linguagem": "Go",
+    "licenca": "Apache-2.0",
+    "aparicoes": [
+      {
+        "videoId": "PprOCqNHBKo",
+        "volume": "Vol. 33",
+        "data": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "apekshik/anymachine",
+    "nome": "anymachine",
+    "url": "https://github.com/apekshik/anymachine",
+    "resumo": "Um agente no Claude Code modela no Blender máquinas que se mexem, com hidráulica, rig e animação, por script Python.",
+    "categoria": "Design/UI",
+    "subcategoria": "3D",
+    "tags": [
+      "coleção/guia",
+      "Blender",
+      "Claude Code",
+      "3D",
+      "animação/motion",
+      "agentes"
+    ],
+    "alternativaA": [],
+    "linguagem": "Python",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "PprOCqNHBKo",
+        "volume": "Vol. 33",
+        "data": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "bilalgursen/liquid-glass",
+    "nome": "liquid-glass",
+    "url": "https://github.com/bilalgursen/liquid-glass",
+    "resumo": "Componentes React com o efeito Liquid Glass desenhados em WebGL2: botões, abas e sliders que refratam como vidro.",
+    "categoria": "Design/UI",
+    "subcategoria": "Componentes e UI kit",
+    "tags": [
+      "biblioteca",
+      "navegador",
+      "frontend",
+      "design",
+      "animação/motion"
+    ],
+    "alternativaA": [],
+    "linguagem": "TypeScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "PprOCqNHBKo",
+        "volume": "Vol. 33",
+        "data": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "MyOwnDataCenter/Server",
+    "nome": "Server",
+    "url": "https://github.com/MyOwnDataCenter/Server",
+    "resumo": "Transforma uma máquina com Omarchy num servidor doméstico controlado pelo navegador: loja com 580 apps, arquivos, máquinas virtuais e o próprio desktop.",
+    "categoria": "Self-hosted",
+    "subcategoria": "Painel e gestão do servidor",
+    "tags": [
+      "web app",
+      "self-host",
+      "Linux",
+      "navegador",
+      "arquivos",
+      "DevOps"
+    ],
+    "alternativaA": [
+      "Unraid",
+      "TrueNAS"
+    ],
+    "linguagem": "JavaScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "PprOCqNHBKo",
+        "volume": "Vol. 33",
+        "data": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "xikhar/papercraft",
+    "nome": "papercraft",
+    "url": "https://github.com/xikhar/papercraft",
+    "resumo": "Skill para agentes criarem jogos, páginas e animações no estilo pop-up de papel recortado, com three.js.",
+    "categoria": "Skills/Claude Code",
+    "subcategoria": "Design e frontend",
+    "tags": [
+      "plugin/skill",
+      "navegador",
+      "design",
+      "3D",
+      "animação/motion",
+      "jogos"
+    ],
+    "alternativaA": [],
+    "linguagem": "JavaScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "PprOCqNHBKo",
+        "volume": "Vol. 33",
+        "data": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "Spilveru/mergeon",
+    "nome": "mergeon",
+    "url": "https://github.com/Spilveru/mergeon",
+    "resumo": "Cliente Git desktop em Rust desenhado na GPU, inspirado no Fork, com grafo de commits, stage por linha, paleta de comandos e temas.",
+    "categoria": "Dev Tools",
+    "subcategoria": "Git e versionamento",
+    "tags": [
+      "app desktop",
+      "Linux",
+      "Windows",
+      "macOS",
+      "GPU",
+      "git"
+    ],
+    "alternativaA": [
+      "Fork",
+      "GitKraken"
+    ],
+    "linguagem": "Rust",
+    "licenca": "GPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "PprOCqNHBKo",
+        "volume": "Vol. 33",
+        "data": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "stepn1k/CapyBar",
+    "nome": "CapyBar",
+    "url": "https://github.com/stepn1k/CapyBar",
+    "resumo": "Organiza a barra de menus do macOS 27: esconde os ícones escolhidos sob uma capivara, inclusive os presos atrás do notch, sem gastar CPU.",
+    "categoria": "Produtividade",
+    "subcategoria": "Utilitário de sistema",
+    "tags": [
+      "app desktop",
+      "macOS",
+      "produtividade"
+    ],
+    "alternativaA": [
+      "Bartender"
+    ],
+    "linguagem": "Swift",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "PprOCqNHBKo",
+        "volume": "Vol. 33",
+        "data": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "liketrek/TREK",
+    "nome": "TREK",
+    "url": "https://github.com/liketrek/TREK",
+    "resumo": "Planejador de viagens no seu servidor: roteiro em tempo real no mapa, reservas, gastos divididos, lista de mala, diário e servidor MCP.",
+    "categoria": "Self-hosted",
+    "subcategoria": "Colaboração e produtividade",
+    "tags": [
+      "web app",
+      "self-host",
+      "Docker",
+      "servidor MCP",
+      "produtividade"
+    ],
+    "alternativaA": [
+      "Wanderlog",
+      "TripIt"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "AGPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "hqxF0h54qAc",
+        "volume": "Vol. 32",
+        "data": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "we-promise/sure",
+    "nome": "sure",
+    "url": "https://github.com/we-promise/sure",
+    "resumo": "App de finanças pessoais para hospedar você mesmo, continuação comunitária do Maybe: contas, investimentos, orçamento e patrimônio num painel bonito.",
+    "categoria": "Negócios/Finanças",
+    "subcategoria": "Finanças pessoais",
+    "tags": [
+      "web app",
+      "self-host",
+      "Docker",
+      "finanças"
+    ],
+    "alternativaA": [
+      "Mint",
+      "YNAB",
+      "Monarch"
+    ],
+    "linguagem": "Ruby",
+    "licenca": "AGPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "hqxF0h54qAc",
+        "volume": "Vol. 32",
+        "data": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "photoprism/photoprism",
+    "nome": "photoprism",
+    "url": "https://github.com/photoprism/photoprism",
+    "resumo": "Suas fotos e vídeos no seu servidor, com reconhecimento de rostos e objetos, mapas, busca e app instalável no celular.",
+    "categoria": "Self-hosted",
+    "subcategoria": "Mídia doméstica",
+    "tags": [
+      "web app",
+      "self-host",
+      "Docker",
+      "Raspberry Pi",
+      "imagem",
+      "mídia doméstica",
+      "backup"
+    ],
+    "alternativaA": [
+      "Google Fotos",
+      "iCloud Fotos"
+    ],
+    "linguagem": "Go",
+    "licenca": "AGPL-3.0 (com termos extras)",
+    "aparicoes": [
+      {
+        "videoId": "hqxF0h54qAc",
+        "volume": "Vol. 32",
+        "data": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "JerryZLiu/Dayflow",
+    "nome": "Dayflow",
+    "url": "https://github.com/JerryZLiu/Dayflow",
+    "resumo": "Diário de trabalho automático para Mac: entende o que você fez na tela e monta a linha do tempo do dia, o resumo para a daily e a revisão da semana, com IA local.",
+    "categoria": "Produtividade",
+    "subcategoria": "Tarefas e agenda",
+    "tags": [
+      "app desktop",
+      "macOS",
+      "roda local",
+      "privacidade",
+      "produtividade",
+      "LLM local"
+    ],
+    "alternativaA": [
+      "RescueTime",
+      "Rewind"
+    ],
+    "linguagem": "Swift",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "hqxF0h54qAc",
+        "volume": "Vol. 32",
+        "data": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "linkwarden/linkwarden",
+    "nome": "linkwarden",
+    "url": "https://github.com/linkwarden/linkwarden",
+    "resumo": "Gerenciador de favoritos no seu servidor que guarda cópia de cada página (captura, PDF e leitura), com anotações, coleções compartilhadas e extensão de navegador.",
+    "categoria": "Self-hosted",
+    "subcategoria": "Colaboração e produtividade",
+    "tags": [
+      "web app",
+      "self-host",
+      "Docker",
+      "extensão de navegador",
+      "produtividade",
+      "backup"
+    ],
+    "alternativaA": [
+      "Pocket",
+      "Raindrop"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "AGPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "hqxF0h54qAc",
+        "volume": "Vol. 32",
+        "data": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "murtaza-nasir/speakr",
+    "nome": "speakr",
+    "url": "https://github.com/murtaza-nasir/speakr",
+    "resumo": "Transcreve gravações e reuniões no seu servidor, separa quem falou, resume e deixa conversar com o áudio, com modelos locais ou na nuvem.",
+    "categoria": "Mídia/Vídeo/Áudio",
+    "subcategoria": "Voz e ditado",
+    "tags": [
+      "web app",
+      "self-host",
+      "Docker",
+      "voz/áudio",
+      "LLM local",
+      "produtividade"
+    ],
+    "alternativaA": [
+      "Otter",
+      "Fireflies"
+    ],
+    "linguagem": "Python",
+    "licenca": "AGPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "hqxF0h54qAc",
+        "volume": "Vol. 32",
+        "data": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "vas3k/TaxHacker",
+    "nome": "TaxHacker",
+    "url": "https://github.com/vas3k/TaxHacker",
+    "resumo": "Contabilidade com IA no seu servidor: fotografa recibo ou nota, e ele extrai valores, itens e impostos, converte moedas e organiza por projeto.",
+    "categoria": "Negócios/Finanças",
+    "subcategoria": "Finanças pessoais",
+    "tags": [
+      "web app",
+      "self-host",
+      "Docker",
+      "finanças",
+      "OCR",
+      "documentos/PDF"
+    ],
+    "alternativaA": [
+      "Expensify",
+      "QuickBooks"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "hqxF0h54qAc",
+        "volume": "Vol. 32",
+        "data": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "agentes-chat/agentes-chat",
+    "nome": "agentes-chat",
+    "url": "https://github.com/agentes-chat/agentes-chat",
+    "resumo": "Alternativa self-hosted ao Slack em que a equipe e agentes de IA trabalham juntos nos mesmos canais, com aprovação humana.",
+    "categoria": "Agentes de IA",
+    "subcategoria": "App e interface",
+    "tags": [
+      "web app",
+      "self-host",
+      "Docker",
+      "Linux",
+      "agentes",
+      "mensagens/chat",
+      "automação",
+      "produtividade"
+    ],
+    "alternativaA": [
+      "Slack",
+      "Microsoft Teams"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "AGPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "hqxF0h54qAc",
+        "volume": "Vol. 32",
+        "data": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "blinkospace/blinko",
+    "nome": "blinko",
+    "url": "https://github.com/blinkospace/blinko",
+    "resumo": "Notas rápidas com IA no seu servidor: anota em segundos e depois pergunta às notas, com busca por significado e privacidade.",
+    "categoria": "Produtividade",
+    "subcategoria": "Notas e conhecimento",
+    "tags": [
+      "web app",
+      "self-host",
+      "Docker",
+      "notas/conhecimento",
+      "RAG/busca",
+      "privacidade"
+    ],
+    "alternativaA": [
+      "Flomo",
+      "Notion"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "GPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "hqxF0h54qAc",
+        "volume": "Vol. 32",
+        "data": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "diggerhq/opencomputer",
+    "nome": "opencomputer",
+    "url": "https://github.com/diggerhq/opencomputer",
+    "resumo": "Alternativa open source ao Devin: você chama o agente numa conversa do Slack, ele trabalha num computador isolado e entrega um pull request.",
+    "categoria": "Agentes de IA",
+    "subcategoria": "Agente de código",
+    "tags": [
+      "web app",
+      "self-host",
+      "nuvem",
+      "Claude Code",
+      "Codex",
+      "agentes",
+      "git",
+      "DevOps"
+    ],
+    "alternativaA": [
+      "Devin"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "Apache-2.0",
+    "aparicoes": [
+      {
+        "videoId": "hqxF0h54qAc",
+        "volume": "Vol. 32",
+        "data": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "jammaru/sakutto",
+    "nome": "sakutto",
+    "url": "https://github.com/jammaru/sakutto",
+    "resumo": "Extensão que traduz páginas da web no próprio dispositivo com um modelo local",
+    "categoria": "IA/Modelos",
+    "subcategoria": "Inferência local",
+    "tags": [
+      "extensão de navegador",
+      "roda local",
+      "offline",
+      "privacidade",
+      "tradução",
+      "LLM local",
+      "navegador"
+    ],
+    "alternativaA": [
+      "Google Tradutor"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "hqxF0h54qAc",
+        "volume": "Vol. 32",
+        "data": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pierridotite/mobile-agent-testers",
+    "nome": "mobile-agent-testers",
+    "url": "https://github.com/pierridotite/mobile-agent-testers",
+    "resumo": "20 testadores de IA (Claude Code) em 20 celulares simulados no GitHub Actions grátis, que usam seu app e relatam bugs de fluxo, tradução e layout com prints.",
+    "categoria": "Dev Tools",
+    "subcategoria": "Testes e qualidade",
+    "tags": [
+      "CLI",
+      "GitHub",
+      "Claude Code",
+      "iOS",
+      "Android",
+      "testes",
+      "desenvolvimento mobile",
+      "agentes"
+    ],
+    "alternativaA": [
+      "BrowserStack",
+      "Sauce Labs"
+    ],
+    "linguagem": "Python",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "hqxF0h54qAc",
+        "volume": "Vol. 32",
+        "data": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "NicolasDrum/splat-repair",
+    "nome": "splat-repair",
+    "url": "https://github.com/NicolasDrum/splat-repair",
+    "resumo": "Editor de Gaussian splats com pincel de reparo: pinte o que deve sumir e a superfície é reconstruída, com carimbo, laço e limpeza de flutuantes.",
+    "categoria": "Design/UI",
+    "subcategoria": "3D",
+    "tags": [
+      "app desktop",
+      "roda local",
+      "3D",
+      "imagem",
+      "design"
+    ],
+    "alternativaA": [
+      "Photoshop"
+    ],
+    "linguagem": "Python",
+    "licenca": "Apache-2.0",
+    "aparicoes": [
+      {
+        "videoId": "hqxF0h54qAc",
+        "volume": "Vol. 32",
+        "data": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "doop-design/doop",
+    "nome": "doop",
+    "url": "https://github.com/doop-design/doop",
+    "resumo": "Tela de design multiplayer em que pessoas e agentes de IA desenham juntos, com telas em HTML de verdade, protótipos clicáveis e servidor MCP.",
+    "categoria": "Design/UI",
+    "subcategoria": "Design e frontend",
+    "tags": [
+      "web app",
+      "self-host",
+      "navegador",
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Figma",
+      "design",
+      "agentes"
+    ],
+    "alternativaA": [
+      "Figma",
+      "Paper.design"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "AGPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "7foRrCoUTuE",
+        "volume": "Vol. 31",
+        "data": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "GabrieleLozupone/kokon",
+    "nome": "kokon",
+    "url": "https://github.com/GabrieleLozupone/kokon",
+    "resumo": "Edita fotos descrevendo a mudança na sua GPU: pinta a área, escreve o pedido; separa camadas e exporta PSD, sem nuvem.",
+    "categoria": "IA/Modelos",
+    "subcategoria": "Imagem e vídeo",
+    "tags": [
+      "app desktop",
+      "roda local",
+      "GPU",
+      "Windows",
+      "macOS",
+      "Linux",
+      "imagem",
+      "privacidade"
+    ],
+    "alternativaA": [
+      "Photoshop (preenchimento generativo)",
+      "Nano Banana"
+    ],
+    "linguagem": "Python",
+    "licenca": "AGPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "7foRrCoUTuE",
+        "volume": "Vol. 31",
+        "data": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "mir-ashiq/canvix",
+    "nome": "canvix",
+    "url": "https://github.com/mir-ashiq/canvix",
+    "resumo": "Editor de design no navegador para posts, apresentações e logos, com 366 modelos liberados e exportação sem marca d'água; self-host.",
+    "categoria": "Design/UI",
+    "subcategoria": "Design e frontend",
+    "tags": [
+      "web app",
+      "self-host",
+      "navegador",
+      "Docker",
+      "design",
+      "imagem",
+      "marketing/redes sociais"
+    ],
+    "alternativaA": [
+      "Canva"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "7foRrCoUTuE",
+        "volume": "Vol. 31",
+        "data": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "DayuanJiang/PecoFence",
+    "nome": "PecoFence",
+    "url": "https://github.com/DayuanJiang/PecoFence",
+    "resumo": "Organiza a área de trabalho do Windows em painéis de vidro com abas e regras automáticas, configurável pelo agente por CLI.",
+    "categoria": "Produtividade",
+    "subcategoria": "Produtividade",
+    "tags": [
+      "app desktop",
+      "Windows",
+      "produtividade",
+      "arquivos",
+      "design"
+    ],
+    "alternativaA": [
+      "Stardock Fences"
+    ],
+    "linguagem": "C#",
+    "licenca": "Apache-2.0",
+    "aparicoes": [
+      {
+        "videoId": "7foRrCoUTuE",
+        "volume": "Vol. 31",
+        "data": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "D3voz/openjutsu",
+    "nome": "openjutsu",
+    "url": "https://github.com/D3voz/openjutsu",
+    "resumo": "Troca personagem ou objeto em um vídeo com modelos abertos na sua GPU, no estilo Genjutsu.",
+    "categoria": "Mídia/Vídeo/Áudio",
+    "subcategoria": "Edição de vídeo",
+    "tags": [
+      "web app",
+      "vídeo",
+      "imagem",
+      "GPU",
+      "roda local"
+    ],
+    "alternativaA": [
+      "Higgsfield Genjutsu"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "7foRrCoUTuE",
+        "volume": "Vol. 31",
+        "data": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "dmitrykurash/holospot",
+    "nome": "holospot",
+    "url": "https://github.com/dmitrykurash/holospot",
+    "resumo": "Materiais holográficos realistas (foil de arco-íris, glitter, adesivos) para cenas three.js, feitos para entregar a um agente de IA.",
+    "categoria": "Design/UI",
+    "subcategoria": "3D",
+    "tags": [
+      "biblioteca",
+      "navegador",
+      "3D",
+      "design",
+      "frontend",
+      "desenvolvimento web"
+    ],
+    "alternativaA": [],
+    "linguagem": "TypeScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "7foRrCoUTuE",
+        "volume": "Vol. 31",
+        "data": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "crafter-station/Muelle",
+    "nome": "Muelle",
+    "url": "https://github.com/crafter-station/Muelle",
+    "resumo": "Dock no estilo do macOS para o Windows 10 e 11, com vidro, ampliação dos ícones, efeito Genie e prévia das janelas, no lugar da barra de tarefas.",
+    "categoria": "Produtividade",
+    "subcategoria": "Utilitário de sistema",
+    "tags": [
+      "app desktop",
+      "Windows",
+      "design",
+      "produtividade"
+    ],
+    "alternativaA": [
+      "StartAllBack",
+      "ObjectDock"
+    ],
+    "linguagem": "Rust",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "7foRrCoUTuE",
+        "volume": "Vol. 31",
+        "data": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "krezio/roomy",
+    "nome": "roomy",
+    "url": "https://github.com/krezio/roomy",
+    "resumo": "Limpa o disco C: do Windows explicando em português simples o que ocupa espaço, por que está lá e se é seguro apagar, em um clique.",
+    "categoria": "Produtividade",
+    "subcategoria": "Utilitário de sistema",
+    "tags": [
+      "app desktop",
+      "Windows",
+      "offline",
+      "arquivos",
+      "produtividade"
+    ],
+    "alternativaA": [
+      "CCleaner",
+      "WinDirStat"
+    ],
+    "linguagem": "C#",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "7foRrCoUTuE",
+        "volume": "Vol. 31",
+        "data": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "inworld-ai/voice-isolator",
+    "nome": "voice-isolator",
+    "url": "https://github.com/inworld-ai/voice-isolator",
+    "resumo": "Modelos abertos de 48 kHz que separam a voz do ruído de fundo em gravações e em áudio ao vivo, com versão de baixa latência para chamadas.",
+    "categoria": "IA/Modelos",
+    "subcategoria": "Voz e áudio",
+    "tags": [
+      "modelo de IA",
+      "biblioteca",
+      "roda local",
+      "GPU",
+      "voz/áudio"
+    ],
+    "alternativaA": [
+      "Adobe Podcast Enhance",
+      "Krisp"
+    ],
+    "linguagem": "Python",
+    "licenca": "Apache-2.0",
+    "aparicoes": [
+      {
+        "videoId": "7foRrCoUTuE",
+        "volume": "Vol. 31",
+        "data": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "hikaku-io/hikaku-extension",
+    "nome": "hikaku-extension",
+    "url": "https://github.com/hikaku-io/hikaku-extension",
+    "resumo": "Extensão de navegador que marca imagens e vídeos gerados por IA enquanto você navega, explicando o motivo, com o modelo rodando no seu aparelho.",
+    "categoria": "Segurança/Redes",
+    "subcategoria": "Privacidade",
+    "tags": [
+      "extensão de navegador",
+      "navegador",
+      "roda local",
+      "imagem",
+      "vídeo",
+      "segurança"
+    ],
+    "alternativaA": [],
+    "linguagem": "JavaScript",
+    "licenca": "Apache-2.0",
+    "aparicoes": [
+      {
+        "videoId": "7foRrCoUTuE",
+        "volume": "Vol. 31",
+        "data": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "pithings/unkernel",
+    "nome": "unkernel",
+    "url": "https://github.com/pithings/unkernel",
+    "resumo": "Kernel Linux de verdade compilado para WebAssembly: abre um shell em menos de um segundo no navegador, com pacotes, disco e internet.",
+    "categoria": "Outros",
+    "subcategoria": "Web e navegador",
+    "tags": [
+      "SDK",
+      "CLI",
+      "navegador",
+      "Linux",
+      "emulação",
+      "terminal"
+    ],
+    "alternativaA": [],
+    "linguagem": "TypeScript",
+    "licenca": "GPL-2.0",
+    "aparicoes": [
+      {
+        "videoId": "7foRrCoUTuE",
+        "volume": "Vol. 31",
+        "data": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "lucas-martinic/polyfork-catalog",
+    "nome": "polyfork-catalog",
+    "url": "https://github.com/lucas-martinic/polyfork-catalog",
+    "resumo": "Mais de 3.600 modelos 3D low-poly grátis em 39 kits temáticos para three.js, jogos e web, em GLB ou como código ajustável.",
+    "categoria": "Design/UI",
+    "subcategoria": "Design e frontend",
+    "tags": [
+      "coleção/guia",
+      "biblioteca",
+      "navegador",
+      "3D",
+      "jogos",
+      "desenvolvimento web"
+    ],
+    "alternativaA": [
+      "lojas de modelos 3D"
+    ],
+    "linguagem": "JavaScript",
+    "licenca": "CC-BY-4.0",
+    "aparicoes": [
+      {
+        "videoId": "7foRrCoUTuE",
+        "volume": "Vol. 31",
+        "data": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "vulnix0x4/a-better-antivirus",
+    "nome": "a-better-antivirus",
+    "url": "https://github.com/vulnix0x4/a-better-antivirus",
+    "resumo": "Armadilha contra ladrões de senha no Windows: espalha senhas e carteiras falsas e congela na hora o programa que tentar lê-las.",
+    "categoria": "Segurança/Redes",
+    "subcategoria": "Privacidade",
+    "tags": [
+      "app desktop",
+      "Windows",
+      "macOS",
+      "Linux",
+      "segurança",
+      "privacidade"
+    ],
+    "alternativaA": [],
+    "linguagem": "Go",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "7foRrCoUTuE",
+        "volume": "Vol. 31",
+        "data": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "joshpuckett/allo",
+    "nome": "allo",
+    "url": "https://github.com/joshpuckett/allo",
+    "resumo": "Fonte grátis e variável em peso e arredondamento, pensada para telas e interfaces, com tamanho óptico automático e muitas alternativas.",
+    "categoria": "Design/UI",
+    "subcategoria": "Ícones e fontes",
+    "tags": [
+      "biblioteca",
+      "design",
+      "frontend"
+    ],
+    "alternativaA": [],
+    "linguagem": "Python",
+    "licenca": "OFL-1.1",
+    "aparicoes": [
+      {
+        "videoId": "7foRrCoUTuE",
+        "volume": "Vol. 31",
+        "data": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "erkamyaman/rust-anything",
+    "nome": "rust-anything",
+    "url": "https://github.com/erkamyaman/rust-anything",
+    "resumo": "Reescreve um app inteiro em Rust, peça por peça, com o agente de código, conferindo cada parte contra o comportamento gravado do original.",
+    "categoria": "Dev Tools",
+    "subcategoria": "Build e utilitários",
+    "tags": [
+      "CLI",
+      "plugin/skill",
+      "servidor MCP",
+      "Claude Code",
+      "agentes",
+      "backend",
+      "testes"
+    ],
+    "alternativaA": [],
+    "linguagem": "Rust",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "7foRrCoUTuE",
+        "volume": "Vol. 31",
+        "data": "2026-11-30"
+      }
+    ]
+  },
+  {
     "id": "simpsoka/zigzag",
     "nome": "zigzag",
     "url": "https://github.com/simpsoka/zigzag",
