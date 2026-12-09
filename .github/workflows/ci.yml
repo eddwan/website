@@ -1,6 +1,6 @@
 # Confere o build em todo push na develop e em todo pull request para a develop ou a main.
 # Não publica nada nem usa segredos (PRs de fork rodam com permissão só de leitura):
-# o deploy só acontece no merge na main (deploy.yml). As migrações do D1 rodam num banco local
+# o deploy do ar só acontece no merge na main (deploy.yml) e o do staging no push na develop (deploy-staging.yml). As migrações do D1 rodam num banco local
 # descartável, sem conta da Cloudflare: um PR com SQL quebrado falha aqui.
 name: CI
 
@@ -25,7 +25,8 @@ jobs:
       - run: npm ci
       - name: Migrações do banco D1 (banco local, sem conta)
         run: npx wrangler d1 migrations apply eddwan-votos --local
-      - name: Build e simulação do deploy (site e redirecionamento do www)
+      - name: Build e simulação do deploy (site, staging e redirecionamento do www)
         run: |
           npm run cf:check
+          npx wrangler deploy --env staging --dry-run
           npx wrangler deploy -c cloudflare/www-redirect/wrangler.jsonc --dry-run
