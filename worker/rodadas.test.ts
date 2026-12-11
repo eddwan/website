@@ -59,12 +59,12 @@ before(async () => {
 
   // Duas pessoas (para os votos) e duas sugestões pendentes: uma nova e uma de um repo que já foi
   // candidato da rodada 1. A rodada 1 "foi criada" ontem: no ar ela é de dias antes de qualquer aprovação.
-  // A carga da Rodada 2 (migração 0008, só dados) sai: estes testes contam a partir de um banco só com a
+  // As cargas das Rodadas 2 e 3 (migrações 0008 e 0009, só dados) saem: estes testes contam a partir de um banco só com a
   // rodada 1, e a rodada que eles criam volta a ter o id 2 (sem AUTOINCREMENT, o SQLite usa o maior id + 1).
   const agora = Math.floor(Date.now() / 1000);
   await env.DB.batch([
-    env.DB.prepare("DELETE FROM repositorios WHERE rodada_id IN (SELECT id FROM rodadas WHERE titulo = 'Rodada 2: o próximo vídeo')"),
-    env.DB.prepare("DELETE FROM rodadas WHERE titulo = 'Rodada 2: o próximo vídeo'"),
+    env.DB.prepare("DELETE FROM repositorios WHERE rodada_id IN (SELECT id FROM rodadas WHERE titulo IN ('Rodada 2: o próximo vídeo', 'Rodada 3: o próximo vídeo'))"),
+    env.DB.prepare("DELETE FROM rodadas WHERE titulo IN ('Rodada 2: o próximo vídeo', 'Rodada 3: o próximo vídeo')"),
   ]);
   await env.DB.batch([
     env.DB.prepare("INSERT INTO usuarios (id, email_hmac, criado_em) VALUES (901, 'hmac-a', ?), (902, 'hmac-b', ?)").bind(agora, agora),
