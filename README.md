@@ -47,7 +47,7 @@ npm ci
 cp .dev.vars.example .dev.vars                           # segredos locais do Worker (chave de teste do Turnstile)
 npx wrangler d1 migrations apply eddwan-votos --local   # cria o banco local e roda migrations/
 npm run cf:dev                                           # build + site e API em http://localhost:8787
-curl http://localhost:8787/api/saude                     # {"ok":true,"banco":"ok","esquema":"2"}
+curl http://localhost:8787/api/saude                     # {"ok":true,"banco":"ok","esquema":"8"}
 ```
 
 O `npm run dev` do Astro (porta 4321) só serve as páginas: ele não roda o Worker, então lá `/api/*` não existe.
