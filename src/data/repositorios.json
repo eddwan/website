@@ -1,5 +1,2820 @@
 [
   {
+    "id": "azakhary/humanoit",
+    "nome": "humanoit",
+    "url": "https://github.com/azakhary/humanoit",
+    "resumo": "Humanoit: editor de personagens 3D no navegador: esculpe corpo e rosto, cabelo fio a fio, molde e costura de roupa com simulação de tecido; exporta GLB e OBJ.",
+    "categoria": "Design/UI",
+    "subcategoria": "3D",
+    "tags": [
+      "web app",
+      "navegador",
+      "3D",
+      "animação/motion",
+      "design"
+    ],
+    "alternativaA": [
+      "MetaHuman",
+      "Marvelous Designer"
+    ],
+    "linguagem": "JavaScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "HC6l1plpayw",
+        "volume": "Vol. 40",
+        "data": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "ACE-Music/ACE-Music-V1-Flash",
+    "nome": "ACE-Music-V1-Flash",
+    "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+    "resumo": "Gera músicas inteiras com voz em 30 idiomas a partir de uma descrição, no seu computador e mais rápido que o tempo da música, com app desktop, página web e API.",
+    "categoria": "Mídia/Vídeo/Áudio",
+    "subcategoria": "Música",
+    "tags": [
+      "modelo de IA",
+      "app desktop",
+      "roda local",
+      "GPU",
+      "macOS",
+      "música",
+      "voz/áudio"
+    ],
+    "alternativaA": [
+      "Suno",
+      "Udio"
+    ],
+    "linguagem": "Python",
+    "licenca": "Apache-2.0",
+    "aparicoes": [
+      {
+        "videoId": "HC6l1plpayw",
+        "volume": "Vol. 40",
+        "data": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "LewisOrton/tailremote",
+    "nome": "tailremote",
+    "url": "https://github.com/LewisOrton/tailremote",
+    "resumo": "Área de trabalho remota nativa de 0,5 MB para Mac, Windows e Linux, a até 120 fps ponto a ponto pelo Tailscale; acessa pelo navegador, iPad ou celular.",
+    "categoria": "Segurança/Redes",
+    "subcategoria": "Redes e VPN",
+    "tags": [
+      "app desktop",
+      "macOS",
+      "Windows",
+      "Linux",
+      "navegador",
+      "redes",
+      "produtividade"
+    ],
+    "alternativaA": [
+      "AnyDesk",
+      "TeamViewer",
+      "Parsec"
+    ],
+    "linguagem": "C",
+    "licenca": "AGPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "HC6l1plpayw",
+        "volume": "Vol. 40",
+        "data": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "matheusmongarde/pulse",
+    "nome": "pulse",
+    "url": "https://github.com/matheusmongarde/pulse",
+    "resumo": "Pulso: sistema grátis e brasileiro para clínicas, com agenda e sinal no Pix, caixa, prontuário com corpo em 3D, BPA do SUS, WhatsApp, financeiro, CRM e site (beta).",
+    "categoria": "Negócios/Finanças",
+    "subcategoria": "Saúde",
+    "tags": [
+      "web app",
+      "self-host",
+      "saúde",
+      "finanças"
+    ],
+    "alternativaA": [
+      "iClinic",
+      "Feegow"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "HC6l1plpayw",
+        "volume": "Vol. 40",
+        "data": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "StarKnightt/golden-line",
+    "nome": "golden-line",
+    "url": "https://github.com/StarKnightt/golden-line",
+    "resumo": "Viagem infinita de trem a vapor pelo campo europeu, do fim de tarde ao anoitecer, no navegador, com tudo feito em código no three.js e WebGPU.",
+    "categoria": "Outros",
+    "subcategoria": "Curiosidades",
+    "tags": [
+      "web app",
+      "navegador",
+      "GPU",
+      "3D",
+      "animação/motion"
+    ],
+    "alternativaA": [],
+    "linguagem": "HTML",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "HC6l1plpayw",
+        "volume": "Vol. 40",
+        "data": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "adamosmanski/Vision",
+    "nome": "Vision",
+    "url": "https://github.com/adamosmanski/Vision",
+    "resumo": "Transforma o celular Android ou qualquer webcam numa câmera virtual para o PC, com fundo trocado, vídeo criptografado e 13 efeitos de teletransporte.",
+    "categoria": "Mídia/Vídeo/Áudio",
+    "subcategoria": "Vídeo",
+    "tags": [
+      "app desktop",
+      "app mobile",
+      "Windows",
+      "Linux",
+      "Android",
+      "vídeo"
+    ],
+    "alternativaA": [
+      "Camo",
+      "NVIDIA Broadcast"
+    ],
+    "linguagem": "C#",
+    "licenca": "GPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "HC6l1plpayw",
+        "volume": "Vol. 40",
+        "data": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "Aaryan1524/Visualize",
+    "nome": "Visualize",
+    "url": "https://github.com/Aaryan1524/Visualize",
+    "resumo": "Skill que transforma um pedido numa aula visual interativa: máquina em 3D ou instrumento 2D num HTML offline, com narração, variações e exercícios.",
+    "categoria": "Skills/Claude Code",
+    "subcategoria": "Design e frontend",
+    "tags": [
+      "plugin/skill",
+      "offline",
+      "navegador",
+      "Claude Code",
+      "Codex",
+      "3D",
+      "educação",
+      "voz/áudio"
+    ],
+    "alternativaA": [],
+    "linguagem": "HTML",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "HC6l1plpayw",
+        "volume": "Vol. 40",
+        "data": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "elripalda/RecompLauncher",
+    "nome": "RecompLauncher",
+    "url": "https://github.com/elripalda/RecompLauncher",
+    "resumo": "Launcher que acha, instala, atualiza e abre os recomps de PC (versões nativas de jogos de console), com saves na nuvem e modo TV.",
+    "categoria": "Outros",
+    "subcategoria": "Jogos",
+    "tags": [
+      "app desktop",
+      "Windows",
+      "macOS",
+      "jogos",
+      "emulação"
+    ],
+    "alternativaA": [],
+    "linguagem": "Rust",
+    "licenca": "GPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "HC6l1plpayw",
+        "volume": "Vol. 40",
+        "data": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "ds-kimi/keytremor",
+    "nome": "keytremor",
+    "url": "https://github.com/ds-kimi/keytremor",
+    "resumo": "Prova de conceito que lê o que você digita num MacBook com chip da Apple pelo sensor de movimento (acelerômetro), sem permissão; 93% das letras no teste do autor.",
+    "categoria": "Segurança/Redes",
+    "subcategoria": "Segurança",
+    "tags": [
+      "CLI",
+      "macOS",
+      "segurança",
+      "privacidade",
+      "hardware"
+    ],
+    "alternativaA": [],
+    "linguagem": "Python",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "HC6l1plpayw",
+        "volume": "Vol. 40",
+        "data": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "michaelheina/threejs-cinematic-skill-for-agents",
+    "nome": "threejs-cinematic-skill-for-agents",
+    "url": "https://github.com/michaelheina/threejs-cinematic-skill-for-agents",
+    "resumo": "Skill que transforma uma imagem de referência numa cena cinematográfica em three.js em tempo real, com lente de cinema, nuvens, cortes na música e render em 4K.",
+    "categoria": "Skills/Claude Code",
+    "subcategoria": "Animação e motion",
+    "tags": [
+      "plugin/skill",
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "3D",
+      "animação/motion",
+      "vídeo"
+    ],
+    "alternativaA": [],
+    "linguagem": "JavaScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "HC6l1plpayw",
+        "volume": "Vol. 40",
+        "data": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "Lunarion31/Sweep",
+    "nome": "Sweep",
+    "url": "https://github.com/Lunarion31/Sweep",
+    "resumo": "Limpador de disco e monitor de armazenamento grátis e nativo para Mac (com versão Windows e Linux): tudo vai para a lixeira e a remoção exige segurar o botão.",
+    "categoria": "Produtividade",
+    "subcategoria": "Utilitários",
+    "tags": [
+      "app desktop",
+      "macOS",
+      "Windows",
+      "Linux",
+      "arquivos"
+    ],
+    "alternativaA": [
+      "CleanMyMac"
+    ],
+    "linguagem": "Swift",
+    "licenca": "GPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "HC6l1plpayw",
+        "volume": "Vol. 40",
+        "data": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "Sujar-Henry/pitch-replay",
+    "nome": "pitch-replay",
+    "url": "https://github.com/Sujar-Henry/pitch-replay",
+    "resumo": "Replay interativo de futebol a partir de dados de rastreamento: posse, passes, rastros, mapa de calor e velocidade, com exportação em MP4 1080p.",
+    "categoria": "Mídia/Vídeo/Áudio",
+    "subcategoria": "Dados",
+    "tags": [
+      "CLI",
+      "roda local",
+      "dados/BI",
+      "vídeo"
+    ],
+    "alternativaA": [],
+    "linguagem": "Python",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "HC6l1plpayw",
+        "volume": "Vol. 40",
+        "data": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "cr545l/offidia",
+    "nome": "offidia",
+    "url": "https://github.com/cr545l/offidia",
+    "resumo": "App de notas completo num único arquivo HTML: editor, visualizador e notas juntos, sem servidor, instalação, conta nem assinatura.",
+    "categoria": "Produtividade",
+    "subcategoria": "Notas",
+    "tags": [
+      "web app",
+      "navegador",
+      "offline",
+      "notas/conhecimento"
+    ],
+    "alternativaA": [
+      "Notion",
+      "Evernote"
+    ],
+    "linguagem": "JavaScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "HC6l1plpayw",
+        "volume": "Vol. 40",
+        "data": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "michaelrubloff/splat-walkthrough",
+    "nome": "splat-walkthrough",
+    "url": "https://github.com/michaelrubloff/splat-walkthrough",
+    "resumo": "Skill que transforma o scan em Gaussian splat de um lugar real num vídeo como se alguém andasse com o celular na mão, com efeitos de noite e dissolução.",
+    "categoria": "Mídia/Vídeo/Áudio",
+    "subcategoria": "Vídeo e animação",
+    "tags": [
+      "plugin/skill",
+      "Claude Code",
+      "3D",
+      "vídeo",
+      "animação/motion"
+    ],
+    "alternativaA": [],
+    "linguagem": "TypeScript",
+    "licenca": "Apache-2.0",
+    "aparicoes": [
+      {
+        "videoId": "HC6l1plpayw",
+        "volume": "Vol. 40",
+        "data": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "Jaciezyt/bot-avatar",
+    "nome": "bot-avatar",
+    "url": "https://github.com/Jaciezyt/bot-avatar",
+    "resumo": "Componente web que transforma um desenho de frente num avatar que vira a cabeça e os olhos para o cursor, como se fosse 3D, com criador de avatares no navegador.",
+    "categoria": "Design/UI",
+    "subcategoria": "Frontend",
+    "tags": [
+      "biblioteca",
+      "navegador",
+      "animação/motion",
+      "frontend"
+    ],
+    "alternativaA": [],
+    "linguagem": "TypeScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "HC6l1plpayw",
+        "volume": "Vol. 40",
+        "data": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "SamG-Coder/ProcThreeTree",
+    "nome": "ProcThreeTree",
+    "url": "https://github.com/SamG-Coder/ProcThreeTree",
+    "resumo": "TreeGen Studio: mais de 1.500 modelos procedurais de árvores, flores e pedras no navegador, florestas com terreno e luz, exporta para Unity, Unreal, Godot e Blender.",
+    "categoria": "Design/UI",
+    "subcategoria": "3D",
+    "tags": [
+      "web app",
+      "navegador",
+      "3D",
+      "jogos",
+      "Blender"
+    ],
+    "alternativaA": [
+      "SpeedTree"
+    ],
+    "linguagem": "JavaScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "-9WFheIX3oE",
+        "volume": "Vol. 39",
+        "data": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "felixpy/tailfin",
+    "nome": "tailfin",
+    "url": "https://github.com/felixpy/tailfin",
+    "resumo": "Simulador de voo grátis do planeta inteiro no navegador: 322 destinos, clima, 7 câmeras para fotos, pintura do avião e voo compartilhado.",
+    "categoria": "Outros",
+    "subcategoria": "Jogos",
+    "tags": [
+      "web app",
+      "navegador",
+      "3D",
+      "jogos"
+    ],
+    "alternativaA": [
+      "Microsoft Flight Simulator"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "-9WFheIX3oE",
+        "volume": "Vol. 39",
+        "data": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "rokartur/rscode",
+    "nome": "rscode",
+    "url": "https://github.com/rokartur/rscode",
+    "resumo": "O VS Code refeito em Rust como app nativo, com configurações, atalhos e extensões, no Windows, Mac e Linux; escrito com agentes de IA.",
+    "categoria": "Dev Tools",
+    "subcategoria": "Editor e IDE",
+    "tags": [
+      "app desktop",
+      "Windows",
+      "macOS",
+      "Linux",
+      "VS Code",
+      "agentes"
+    ],
+    "alternativaA": [
+      "VS Code"
+    ],
+    "linguagem": "Rust",
+    "licenca": "Apache-2.0",
+    "aparicoes": [
+      {
+        "videoId": "-9WFheIX3oE",
+        "volume": "Vol. 39",
+        "data": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "lovisdotio/cloud-lab",
+    "nome": "cloud-lab",
+    "url": "https://github.com/lovisdotio/cloud-lab",
+    "resumo": "Nuvens volumétricas em tempo real no navegador, com 8 tipos de nuvem e 7 de luz, que se mexem com o vento; dá para usar como céu em site ou jogo.",
+    "categoria": "Design/UI",
+    "subcategoria": "3D",
+    "tags": [
+      "web app",
+      "biblioteca",
+      "navegador",
+      "3D",
+      "desenvolvimento web",
+      "jogos"
+    ],
+    "alternativaA": [],
+    "linguagem": "JavaScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "-9WFheIX3oE",
+        "volume": "Vol. 39",
+        "data": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "earthtojake/swingverse",
+    "nome": "swingverse",
+    "url": "https://github.com/earthtojake/swingverse",
+    "resumo": "Jogo grátis no navegador: balance de corda entre os prédios do Brooklyn ao pôr do sol, suba paredes, pegue trem e balsa e crie pistas.",
+    "categoria": "Outros",
+    "subcategoria": "Jogos",
+    "tags": [
+      "web app",
+      "navegador",
+      "3D",
+      "jogos"
+    ],
+    "alternativaA": [],
+    "linguagem": "JavaScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "-9WFheIX3oE",
+        "volume": "Vol. 39",
+        "data": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "danielwh2/sprite-stacking",
+    "nome": "sprite-stacking",
+    "url": "https://github.com/danielwh2/sprite-stacking",
+    "resumo": "Skill que transforma quatro vistas em pixel art num sprite falso-3D que gira, para jogos; funciona com Claude Code, Codex, Cursor e outros.",
+    "categoria": "Skills/Claude Code",
+    "subcategoria": "Design e frontend",
+    "tags": [
+      "plugin/skill",
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "imagem",
+      "jogos",
+      "3D"
+    ],
+    "alternativaA": [],
+    "linguagem": "HTML",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "-9WFheIX3oE",
+        "volume": "Vol. 39",
+        "data": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "ardov/lumos-ar",
+    "nome": "lumos-ar",
+    "url": "https://github.com/ardov/lumos-ar",
+    "resumo": "No Meta Quest 3, puxe a luz de uma lâmpada com a mão e jogue para outra; demo com luzes simuladas e integração com lâmpadas reais.",
+    "categoria": "Design/UI",
+    "subcategoria": "3D",
+    "tags": [
+      "app mobile",
+      "roda local",
+      "3D",
+      "casa inteligente",
+      "jogos"
+    ],
+    "alternativaA": [],
+    "linguagem": "C++",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "-9WFheIX3oE",
+        "volume": "Vol. 39",
+        "data": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "doorlessai/explainer-video",
+    "nome": "explainer-video",
+    "url": "https://github.com/doorlessai/explainer-video",
+    "resumo": "Skill que faz o agente montar vídeos explicativos em código no estilo dos canais de animação: 132 modelos em 3D e 2D, com narração, legenda e som.",
+    "categoria": "Skills/Claude Code",
+    "subcategoria": "Animação e motion",
+    "tags": [
+      "plugin/skill",
+      "roda local",
+      "Claude Code",
+      "Codex",
+      "vídeo",
+      "animação/motion",
+      "agentes"
+    ],
+    "alternativaA": [],
+    "linguagem": "HTML",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "-9WFheIX3oE",
+        "volume": "Vol. 39",
+        "data": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "dofastted/rtm",
+    "nome": "rtm",
+    "url": "https://github.com/dofastted/rtm",
+    "resumo": "Gerenciador de Tarefas do Windows refeito em Rust: abre na hora, explica cada processo e mostra CPU, memória, GPU e disco ao lado do relógio.",
+    "categoria": "Produtividade",
+    "subcategoria": "Utilitário de sistema",
+    "tags": [
+      "app desktop",
+      "Windows",
+      "produtividade"
+    ],
+    "alternativaA": [
+      "Gerenciador de Tarefas do Windows",
+      "Process Explorer"
+    ],
+    "linguagem": "Rust",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "-9WFheIX3oE",
+        "volume": "Vol. 39",
+        "data": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "gokayfem/glsl-studies",
+    "nome": "glsl-studies",
+    "url": "https://github.com/gokayfem/glsl-studies",
+    "resumo": "Coleção de 454 shaders GLSL para WebGL2, cada um com prévia renderizada: tecido, pelo, terreno, água, gelo, cristais, plantas e muito mais.",
+    "categoria": "Design/UI",
+    "subcategoria": "Animação e motion",
+    "tags": [
+      "coleção/guia",
+      "navegador",
+      "GPU",
+      "3D",
+      "imagem",
+      "design"
+    ],
+    "alternativaA": [],
+    "linguagem": "GLSL",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "-9WFheIX3oE",
+        "volume": "Vol. 39",
+        "data": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "finktheartist/sakuga-vfx",
+    "nome": "sakuga-vfx",
+    "url": "https://github.com/finktheartist/sakuga-vfx",
+    "resumo": "Doze controles de interface (botão, toggle, slider) que reagem como anime, com explosões, fumaça e letras de mangá, um arquivo cada, sem dependências.",
+    "categoria": "Design/UI",
+    "subcategoria": "Componentes e UI kit",
+    "tags": [
+      "biblioteca",
+      "navegador",
+      "frontend",
+      "design",
+      "animação/motion"
+    ],
+    "alternativaA": [],
+    "linguagem": "HTML",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "-9WFheIX3oE",
+        "volume": "Vol. 39",
+        "data": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "HamRadioDude/NanoVNA-DipStick",
+    "nome": "NanoVNA-DipStick",
+    "url": "https://github.com/HamRadioDude/NanoVNA-DipStick",
+    "resumo": "Firmware que simplifica o analisador de antena NanoVNA: escolhe a faixa, lê um número grande, calibração passo a passo com setas e backup antes de instalar.",
+    "categoria": "Hardware/Maker",
+    "subcategoria": "Rádio e SDR",
+    "tags": [
+      "firmware",
+      "ESP32/microcontrolador",
+      "hardware",
+      "redes"
+    ],
+    "alternativaA": [],
+    "linguagem": "C",
+    "licenca": "GPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "-9WFheIX3oE",
+        "volume": "Vol. 39",
+        "data": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "os6/nocamera",
+    "nome": "nocamera",
+    "url": "https://github.com/os6/nocamera",
+    "resumo": "Encoste um objeto na tela do MacBook, logo abaixo da câmera, e ele diz a cor: a tela vira lâmpada e o sensor de luz ambiente lê o que volta, com a câmera desligada.",
+    "categoria": "Outros",
+    "subcategoria": "Curiosidades",
+    "tags": [
+      "app desktop",
+      "macOS",
+      "roda local",
+      "hardware",
+      "design"
+    ],
+    "alternativaA": [],
+    "linguagem": "Swift",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "-9WFheIX3oE",
+        "volume": "Vol. 39",
+        "data": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "Jaksenc/icon-design",
+    "nome": "icon-design",
+    "url": "https://github.com/Jaksenc/icon-design",
+    "resumo": "Skill para Claude Code, Codex e Cursor que desenha conjuntos de ícones no estilo do seu app e confere cada um ao lado do texto, no claro e no escuro.",
+    "categoria": "Skills/Claude Code",
+    "subcategoria": "Ícones e fontes",
+    "tags": [
+      "plugin/skill",
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "design",
+      "frontend"
+    ],
+    "alternativaA": [],
+    "linguagem": "Python",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "-9WFheIX3oE",
+        "volume": "Vol. 39",
+        "data": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "erkamyaman/sleepytoken",
+    "nome": "sleepytoken",
+    "url": "https://github.com/erkamyaman/sleepytoken",
+    "resumo": "Usa a cota de IA que sobraria na madrugada: lê suas notas e sessões, escolhe ideias esquecidas e põe os agentes para construí-las enquanto você dorme.",
+    "categoria": "Agentes de IA",
+    "subcategoria": "Orquestração e multiagente",
+    "tags": [
+      "CLI",
+      "roda local",
+      "Claude Code",
+      "Codex",
+      "Gemini",
+      "agentes",
+      "automação",
+      "custo de tokens"
+    ],
+    "alternativaA": [],
+    "linguagem": "Rust",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "-9WFheIX3oE",
+        "volume": "Vol. 39",
+        "data": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "theNetworkChuck/the-burrow",
+    "nome": "the-burrow",
+    "url": "https://github.com/theNetworkChuck/the-burrow",
+    "resumo": "Central da família no seu servidor: agenda, quadro de tarefas com moedas de recompensa, fotos e um painel para tablet na cozinha, sem assinatura.",
+    "categoria": "Self-hosted",
+    "subcategoria": "Painel e gestão do servidor",
+    "tags": [
+      "web app",
+      "self-host",
+      "Docker",
+      "Raspberry Pi",
+      "Home Assistant",
+      "produtividade",
+      "casa inteligente"
+    ],
+    "alternativaA": [
+      "Skylight Calendar"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "nuYqNtE9FIc",
+        "volume": "Vol. 38",
+        "data": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "egeozin/open-scenes",
+    "nome": "open-scenes",
+    "url": "https://github.com/egeozin/open-scenes",
+    "resumo": "Transforma uma única imagem num mundo 3D vivo a 60 fps no navegador, com luzes, chuva, drones e veículos que você controla clicando na cena.",
+    "categoria": "Design/UI",
+    "subcategoria": "3D",
+    "tags": [
+      "web app",
+      "navegador",
+      "GPU",
+      "3D",
+      "imagem",
+      "animação/motion",
+      "jogos"
+    ],
+    "alternativaA": [],
+    "linguagem": "Python",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "nuYqNtE9FIc",
+        "volume": "Vol. 38",
+        "data": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "ThinkOffApp/tensorfold-iphone",
+    "nome": "tensorfold-iphone",
+    "url": "https://github.com/ThinkOffApp/tensorfold-iphone",
+    "resumo": "Conversa por voz e texto com um modelo de 35B rodando inteiro no iPhone de 8 GB, em modo avião, sem internet nem nuvem.",
+    "categoria": "IA/Modelos",
+    "subcategoria": "Inferência local",
+    "tags": [
+      "app mobile",
+      "iOS",
+      "offline",
+      "LLM local",
+      "voz/áudio",
+      "privacidade"
+    ],
+    "alternativaA": [
+      "ChatGPT"
+    ],
+    "linguagem": "Swift",
+    "licenca": "AGPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "nuYqNtE9FIc",
+        "volume": "Vol. 38",
+        "data": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "oliverbravery/PrintGuard",
+    "nome": "PrintGuard",
+    "url": "https://github.com/oliverbravery/PrintGuard",
+    "resumo": "Vigia a câmera da impressora 3D com visão computacional local, pausa a impressão ao detectar falha (o famoso espaguete) e manda a foto no celular.",
+    "categoria": "Hardware/Maker",
+    "subcategoria": "Impressão 3D",
+    "tags": [
+      "web app",
+      "self-host",
+      "Docker",
+      "Raspberry Pi",
+      "roda local",
+      "impressão 3D",
+      "imagem",
+      "hardware"
+    ],
+    "alternativaA": [
+      "Obico",
+      "OctoEverywhere"
+    ],
+    "linguagem": "Python",
+    "licenca": "GPL-2.0",
+    "aparicoes": [
+      {
+        "videoId": "nuYqNtE9FIc",
+        "volume": "Vol. 38",
+        "data": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "flatwhiteflow/flatwhite-ha",
+    "nome": "flatwhite-ha",
+    "url": "https://github.com/flatwhiteflow/flatwhite-ha",
+    "resumo": "Painel do Home Assistant no estilo Liquid Glass da Apple, com vidro fosco, fotos reais dos aparelhos e cartões para luzes, carro, aspirador e impressora 3D.",
+    "categoria": "Hardware/Maker",
+    "subcategoria": "Casa inteligente",
+    "tags": [
+      "plugin/skill",
+      "web app",
+      "Home Assistant",
+      "casa inteligente",
+      "design"
+    ],
+    "alternativaA": [],
+    "linguagem": "TypeScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "nuYqNtE9FIc",
+        "volume": "Vol. 38",
+        "data": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "alexanderchen/paper-terrain",
+    "nome": "paper-terrain",
+    "url": "https://github.com/alexanderchen/paper-terrain",
+    "resumo": "Mapas históricos de séculos em 3D, como terreno de papel no navegador, com voo guiado, som generativo e exportação em vídeo MP4.",
+    "categoria": "Outros",
+    "subcategoria": "Curiosidades",
+    "tags": [
+      "web app",
+      "navegador",
+      "plugin/skill",
+      "3D",
+      "educação",
+      "vídeo"
+    ],
+    "alternativaA": [],
+    "linguagem": "JavaScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "nuYqNtE9FIc",
+        "volume": "Vol. 38",
+        "data": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "RyoShiori/RecognizeMe",
+    "nome": "RecognizeMe",
+    "url": "https://github.com/RyoShiori/RecognizeMe",
+    "resumo": "Destrava o Mac olhando para a câmera: reconhecimento de rosto local na tela de bloqueio, com um aviso que desce do notch.",
+    "categoria": "Produtividade",
+    "subcategoria": "Utilitário de sistema",
+    "tags": [
+      "app desktop",
+      "macOS",
+      "roda local",
+      "segurança",
+      "privacidade"
+    ],
+    "alternativaA": [
+      "Face ID",
+      "Windows Hello"
+    ],
+    "linguagem": "Swift",
+    "licenca": "GPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "nuYqNtE9FIc",
+        "volume": "Vol. 38",
+        "data": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "zacharyinserra/deskhub",
+    "nome": "deskhub",
+    "url": "https://github.com/zacharyinserra/deskhub",
+    "resumo": "Firmware que transforma a tela Waveshare ESP32-S3 de 4,3\" num painel de mesa: uso do PC e do Claude Code, agenda, música, Steam e impressora 3D.",
+    "categoria": "Hardware/Maker",
+    "subcategoria": "Microcontroladores",
+    "tags": [
+      "firmware",
+      "ESP32/microcontrolador",
+      "Windows",
+      "Claude Code",
+      "Codex",
+      "hardware",
+      "produtividade",
+      "impressão 3D"
+    ],
+    "alternativaA": [],
+    "linguagem": "Python",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "nuYqNtE9FIc",
+        "volume": "Vol. 38",
+        "data": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "Jatin-Roopchandani/LORE",
+    "nome": "LORE",
+    "url": "https://github.com/Jatin-Roopchandani/LORE",
+    "resumo": "Faça perguntas sobre os livros que você tem: transforma e-books num grafo de personagens e eventos, cita cada frase e não dá spoiler além do seu capítulo.",
+    "categoria": "Produtividade",
+    "subcategoria": "Notas e conhecimento",
+    "tags": [
+      "web app",
+      "servidor MCP",
+      "self-host",
+      "Ollama",
+      "notas/conhecimento",
+      "RAG/busca",
+      "educação"
+    ],
+    "alternativaA": [
+      "NotebookLM"
+    ],
+    "linguagem": "Python",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "nuYqNtE9FIc",
+        "volume": "Vol. 38",
+        "data": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "IliasHad/orcah-studio",
+    "nome": "orcah-studio",
+    "url": "https://github.com/IliasHad/orcah-studio",
+    "resumo": "Base de conhecimento local dos seus vídeos: transcreve, reconhece objetos e rostos e deixa buscar cenas por frase em linguagem natural.",
+    "categoria": "Mídia/Vídeo/Áudio",
+    "subcategoria": "Imagem e vídeo",
+    "tags": [
+      "web app",
+      "self-host",
+      "Docker",
+      "roda local",
+      "vídeo",
+      "RAG/busca",
+      "LLM local",
+      "arquivos"
+    ],
+    "alternativaA": [],
+    "linguagem": "TypeScript",
+    "licenca": "AGPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "nuYqNtE9FIc",
+        "volume": "Vol. 38",
+        "data": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "tholtman1-del/deadboard",
+    "nome": "deadboard",
+    "url": "https://github.com/tholtman1-del/deadboard",
+    "resumo": "Simulador no navegador para treinar conserto de placas eletrônicas: multímetro, osciloscópio, ferro de solda e defeitos reais em projetos do KiCad.",
+    "categoria": "Hardware/Maker",
+    "subcategoria": "Microcontroladores",
+    "tags": [
+      "web app",
+      "navegador",
+      "hardware",
+      "educação"
+    ],
+    "alternativaA": [],
+    "linguagem": "TypeScript",
+    "licenca": "Apache-2.0",
+    "aparicoes": [
+      {
+        "videoId": "nuYqNtE9FIc",
+        "volume": "Vol. 38",
+        "data": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "NO6KIKO/gorest-2d-animation-spritesheet-generator",
+    "nome": "gorest-2d-animation-spritesheet-generator",
+    "url": "https://github.com/NO6KIKO/gorest-2d-animation-spritesheet-generator",
+    "resumo": "Plataforma open source que gera spritesheets e animações 2D para jogos a partir de conceitos e referências.",
+    "categoria": "Mídia/Vídeo/Áudio",
+    "subcategoria": "Animação e motion",
+    "tags": [
+      "web app",
+      "roda local",
+      "Codex",
+      "jogos",
+      "animação/motion",
+      "imagem"
+    ],
+    "alternativaA": [],
+    "linguagem": "TypeScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "nuYqNtE9FIc",
+        "volume": "Vol. 38",
+        "data": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "Kyonew/DVinyl",
+    "nome": "DVinyl",
+    "url": "https://github.com/Kyonew/DVinyl",
+    "resumo": "Gerenciador self-hosted de coleção física (vinis, livros, jogos) com metadados e estimativa de valor.",
+    "categoria": "Self-hosted",
+    "subcategoria": "Mídia doméstica",
+    "tags": [
+      "web app",
+      "self-host",
+      "Docker",
+      "mídia doméstica"
+    ],
+    "alternativaA": [],
+    "linguagem": "EJS",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "nuYqNtE9FIc",
+        "volume": "Vol. 38",
+        "data": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "Brandawg93/PeaNUT",
+    "nome": "PeaNUT",
+    "url": "https://github.com/Brandawg93/PeaNUT",
+    "resumo": "Dashboard leve para monitorar nobreaks via Network UPS Tools, com integração Grafana, Prometheus e Homepage.",
+    "categoria": "Self-hosted",
+    "subcategoria": "Monitoramento",
+    "tags": [
+      "web app",
+      "self-host",
+      "Docker",
+      "observabilidade",
+      "hardware"
+    ],
+    "alternativaA": [],
+    "linguagem": "TypeScript",
+    "licenca": "Apache-2.0",
+    "aparicoes": [
+      {
+        "videoId": "nuYqNtE9FIc",
+        "volume": "Vol. 38",
+        "data": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "Duneholy/ctrl_wheel",
+    "nome": "ctrl_wheel",
+    "url": "https://github.com/Duneholy/ctrl_wheel",
+    "resumo": "Segure o Ctrl+V e aparece uma roda de vidro em volta do cursor para colar como tabela, lista, texto puro ou uma das últimas 10 cópias.",
+    "categoria": "Produtividade",
+    "subcategoria": "Utilitário de sistema",
+    "tags": [
+      "app desktop",
+      "Windows",
+      "macOS",
+      "Linux",
+      "produtividade"
+    ],
+    "alternativaA": [
+      "Ditto",
+      "Paste"
+    ],
+    "linguagem": "C#",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "nuYqNtE9FIc",
+        "volume": "Vol. 38",
+        "data": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "OpenTodoApp/OpenTodo",
+    "nome": "OpenTodo",
+    "url": "https://github.com/OpenTodoApp/OpenTodo",
+    "resumo": "Lista de tarefas no seu servidor que funciona offline no celular e no computador, com listas da família ou da equipe e importação do Todoist e do TickTick.",
+    "categoria": "Produtividade",
+    "subcategoria": "Tarefas e agenda",
+    "tags": [
+      "web app",
+      "app mobile",
+      "self-host",
+      "Docker",
+      "iOS",
+      "Android",
+      "offline",
+      "produtividade"
+    ],
+    "alternativaA": [
+      "Todoist",
+      "TickTick",
+      "Things",
+      "Microsoft To Do"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "AGPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "QftBdK0lZaM",
+        "volume": "Vol. 37",
+        "data": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "boraiks/circuitplan.com",
+    "nome": "circuitplan.com",
+    "url": "https://github.com/boraiks/circuitplan.com",
+    "resumo": "Tire foto de um esquema elétrico e ele monta o circuito na protoboard em 3D, peça por peça, com 466 componentes e checklist antes de ligar.",
+    "categoria": "Hardware/Maker",
+    "subcategoria": "Eletrônica",
+    "tags": [
+      "web app",
+      "navegador",
+      "3D",
+      "hardware",
+      "educação"
+    ],
+    "alternativaA": [],
+    "linguagem": "TypeScript",
+    "licenca": "AGPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "QftBdK0lZaM",
+        "volume": "Vol. 37",
+        "data": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "GyulyVGC/sniffnet",
+    "nome": "sniffnet",
+    "url": "https://github.com/GyulyVGC/sniffnet",
+    "resumo": "App bonito e multiplataforma para ver o tráfego de rede do seu computador: conexões, países, serviços, gráficos ao vivo, filtros e notificações.",
+    "categoria": "Segurança/Redes",
+    "subcategoria": "Redes",
+    "tags": [
+      "app desktop",
+      "Windows",
+      "macOS",
+      "Linux",
+      "redes",
+      "segurança",
+      "observabilidade"
+    ],
+    "alternativaA": [
+      "GlassWire",
+      "Little Snitch"
+    ],
+    "linguagem": "Rust",
+    "licenca": "Apache-2.0",
+    "aparicoes": [
+      {
+        "videoId": "QftBdK0lZaM",
+        "volume": "Vol. 37",
+        "data": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "Jstudner/jcorp-nomad",
+    "nome": "jcorp-nomad",
+    "url": "https://github.com/Jstudner/jcorp-nomad",
+    "resumo": "Servidor de filmes, séries, livros e músicas do tamanho de um pen drive: um ESP32 cria um Wi-Fi e vários aparelhos assistem pelo navegador, sem internet.",
+    "categoria": "Hardware/Maker",
+    "subcategoria": "Microcontroladores",
+    "tags": [
+      "firmware",
+      "ESP32/microcontrolador",
+      "offline",
+      "navegador",
+      "mídia doméstica",
+      "hardware",
+      "impressão 3D"
+    ],
+    "alternativaA": [],
+    "linguagem": "JavaScript",
+    "licenca": "GPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "QftBdK0lZaM",
+        "volume": "Vol. 37",
+        "data": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "zoriya/Kyoo",
+    "nome": "Kyoo",
+    "url": "https://github.com/zoriya/Kyoo",
+    "resumo": "Servidor de filmes, séries e animes no seu servidor que reconhece os arquivos sozinho, sem organizar pastas nem editar metadados à mão.",
+    "categoria": "Self-hosted",
+    "subcategoria": "Mídia doméstica",
+    "tags": [
+      "web app",
+      "self-host",
+      "Docker",
+      "mídia doméstica",
+      "vídeo"
+    ],
+    "alternativaA": [
+      "Plex",
+      "Jellyfin"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "GPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "QftBdK0lZaM",
+        "volume": "Vol. 37",
+        "data": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "byrdsandbytes/beatnik-pi",
+    "nome": "beatnik-pi",
+    "url": "https://github.com/byrdsandbytes/beatnik-pi",
+    "resumo": "Transforma um Raspberry Pi em som multiambiente que recebe AirPlay e Spotify Connect e toca em várias salas, com app para celular.",
+    "categoria": "Hardware/Maker",
+    "subcategoria": "Casa e automação",
+    "tags": [
+      "firmware",
+      "app mobile",
+      "Raspberry Pi",
+      "self-host",
+      "música",
+      "mídia doméstica",
+      "hardware",
+      "Spotify"
+    ],
+    "alternativaA": [
+      "Sonos"
+    ],
+    "linguagem": "Shell",
+    "licenca": "AGPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "QftBdK0lZaM",
+        "volume": "Vol. 37",
+        "data": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "lurkar/just-add-z",
+    "nome": "just-add-z",
+    "url": "https://github.com/lurkar/just-add-z",
+    "resumo": "Estúdio 3D local que o Claude Code comanda pelo chat: transforma desenhos em personagens, põe ossos, anima, cria efeitos e exporta para o motor do jogo.",
+    "categoria": "Skills/Claude Code",
+    "subcategoria": "3D",
+    "tags": [
+      "plugin/skill",
+      "roda local",
+      "Claude Code",
+      "GPU",
+      "3D",
+      "jogos",
+      "animação/motion"
+    ],
+    "alternativaA": [
+      "Blender"
+    ],
+    "linguagem": "JavaScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "QftBdK0lZaM",
+        "volume": "Vol. 37",
+        "data": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "tristenlammi/Promptly",
+    "nome": "Promptly",
+    "url": "https://github.com/tristenlammi/Promptly",
+    "resumo": "Arquivos, fotos, e-mail, agenda, notas, senhas, chat da família e assistente de IA num app só, no seu computador, para trocar a suíte do Google.",
+    "categoria": "Self-hosted",
+    "subcategoria": "Colaboração e produtividade",
+    "tags": [
+      "web app",
+      "self-host",
+      "Docker",
+      "Ollama",
+      "produtividade",
+      "privacidade",
+      "mensagens/chat",
+      "arquivos"
+    ],
+    "alternativaA": [
+      "Google Workspace",
+      "Google Fotos",
+      "WhatsApp"
+    ],
+    "linguagem": "Python",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "QftBdK0lZaM",
+        "volume": "Vol. 37",
+        "data": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "Rover1218/PixelPerch",
+    "nome": "PixelPerch",
+    "url": "https://github.com/Rover1218/PixelPerch",
+    "resumo": "Dynamic Island do iPhone e dock de vidro para o Windows 11, no lugar da barra de tarefas: música, agenda, área de transferência e lembretes, num app de 2 MB em Rust.",
+    "categoria": "Design/UI",
+    "subcategoria": "App e interface",
+    "tags": [
+      "app desktop",
+      "Windows",
+      "design",
+      "produtividade"
+    ],
+    "alternativaA": [
+      "Barra de tarefas do Windows"
+    ],
+    "linguagem": "Rust",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "QftBdK0lZaM",
+        "volume": "Vol. 37",
+        "data": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "hurrell87/family-locator",
+    "nome": "family-locator",
+    "url": "https://github.com/hurrell87/family-locator",
+    "resumo": "Localizador de família no seu Home Assistant: mapa ao vivo, viagens, alertas de chegada e checagem após freada brusca, com localização criptografada.",
+    "categoria": "Self-hosted",
+    "subcategoria": "Casa e automação",
+    "tags": [
+      "plugin/skill",
+      "self-host",
+      "iOS",
+      "Android",
+      "Home Assistant",
+      "privacidade",
+      "casa inteligente"
+    ],
+    "alternativaA": [
+      "Life360",
+      "Google Family Link"
+    ],
+    "linguagem": "Python",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "QftBdK0lZaM",
+        "volume": "Vol. 37",
+        "data": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "dmitrykurash/vhs-productions",
+    "nome": "vhs-productions",
+    "url": "https://github.com/dmitrykurash/vhs-productions",
+    "resumo": "69 filtros analógicos no navegador (fita VHS, tubo de TV, sintetizador de vídeo, lente, película) e editor para empilhar e exportar MP4, sem enviar o arquivo.",
+    "categoria": "Mídia/Vídeo/Áudio",
+    "subcategoria": "Edição de vídeo",
+    "tags": [
+      "web app",
+      "biblioteca",
+      "navegador",
+      "vídeo",
+      "animação/motion",
+      "design",
+      "frontend"
+    ],
+    "alternativaA": [
+      "Red Giant Universe",
+      "CapCut"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "QftBdK0lZaM",
+        "volume": "Vol. 37",
+        "data": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "k7airos/PastePlus",
+    "nome": "PastePlus",
+    "url": "https://github.com/k7airos/PastePlus",
+    "resumo": "Histórico da área de transferência, captura de tela com rolagem, gravação com zoom automático e notas fixadas na tela, nativo no Mac e no Windows e 100% local.",
+    "categoria": "Produtividade",
+    "subcategoria": "Utilitário de sistema",
+    "tags": [
+      "app desktop",
+      "macOS",
+      "Windows",
+      "produtividade",
+      "imagem",
+      "vídeo"
+    ],
+    "alternativaA": [
+      "Paste",
+      "CleanShot X",
+      "Screen Studio"
+    ],
+    "linguagem": "Swift",
+    "licenca": "GPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "QftBdK0lZaM",
+        "volume": "Vol. 37",
+        "data": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "nicotsx/zerobyte",
+    "nome": "zerobyte",
+    "url": "https://github.com/nicotsx/zerobyte",
+    "resumo": "Painel web no seu servidor para agendar, monitorar e restaurar backups criptografados de discos, NAS e nuvem, sobre o Restic.",
+    "categoria": "Self-hosted",
+    "subcategoria": "Painel e gestão do servidor",
+    "tags": [
+      "web app",
+      "self-host",
+      "Docker",
+      "backup",
+      "arquivos",
+      "privacidade"
+    ],
+    "alternativaA": [
+      "Veeam",
+      "Acronis"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "AGPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "QftBdK0lZaM",
+        "volume": "Vol. 37",
+        "data": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "parterburn/even-more-gestures",
+    "nome": "even-more-gestures",
+    "url": "https://github.com/parterburn/even-more-gestures",
+    "resumo": "App de barra de menus do Mac que dá novos gestos ao trackpad: girar para trocar de aba, pinçar para fechar e quatro dedos para a barra lateral, em mais de 60 apps.",
+    "categoria": "Produtividade",
+    "subcategoria": "Utilitário de sistema",
+    "tags": [
+      "app desktop",
+      "macOS",
+      "produtividade"
+    ],
+    "alternativaA": [
+      "BetterTouchTool"
+    ],
+    "linguagem": "Swift",
+    "licenca": "AGPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "QftBdK0lZaM",
+        "volume": "Vol. 37",
+        "data": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "floccusaddon/floccus",
+    "nome": "floccus",
+    "url": "https://github.com/floccusaddon/floccus",
+    "resumo": "Sincroniza os favoritos de verdade entre Chrome, Firefox, Edge, Brave e o celular pelo Nextcloud, Google Drive, Dropbox, Git ou WebDAV, sem conta própria.",
+    "categoria": "Produtividade",
+    "subcategoria": "Navegador e leitura",
+    "tags": [
+      "extensão de navegador",
+      "app mobile",
+      "navegador",
+      "Android",
+      "iOS",
+      "privacidade",
+      "produtividade"
+    ],
+    "alternativaA": [],
+    "linguagem": "JavaScript",
+    "licenca": "MPL-2.0",
+    "aparicoes": [
+      {
+        "videoId": "QftBdK0lZaM",
+        "volume": "Vol. 37",
+        "data": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "midudev/midulive",
+    "nome": "midulive",
+    "url": "https://github.com/midudev/midulive",
+    "resumo": "Alternativa nativa ao OBS em Rust para Mac: transmite para várias redes ao mesmo tempo, horizontal e vertical, chats num painel e fundo da câmera removido.",
+    "categoria": "Mídia/Vídeo/Áudio",
+    "subcategoria": "Streaming",
+    "tags": [
+      "app desktop",
+      "macOS",
+      "vídeo",
+      "marketing/redes sociais"
+    ],
+    "alternativaA": [
+      "OBS Studio",
+      "Restream"
+    ],
+    "linguagem": "Rust",
+    "licenca": "GPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "00n75Z8SLs4",
+        "volume": "Vol. 36",
+        "data": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "Niko1221/Strata",
+    "nome": "Strata",
+    "url": "https://github.com/Niko1221/Strata",
+    "resumo": "Roda modelos grandes como Qwen e DeepSeek no PC comum com instalador de um clique e API local compatível com OpenAI.",
+    "categoria": "IA/Modelos",
+    "subcategoria": "Inferência local",
+    "tags": [
+      "API/servidor",
+      "roda local",
+      "Windows",
+      "Linux",
+      "LLM local"
+    ],
+    "alternativaA": [],
+    "linguagem": "C++",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "00n75Z8SLs4",
+        "volume": "Vol. 36",
+        "data": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "Aditya1404Sal/wasmdroid",
+    "nome": "wasmdroid",
+    "url": "https://github.com/Aditya1404Sal/wasmdroid",
+    "resumo": "Android 17 (LineageOS 24) inteiro numa aba do navegador, sobre o núcleo do Linux compilado para WebAssembly; instala APKs e navega na internet.",
+    "categoria": "Outros",
+    "subcategoria": "Sistema",
+    "tags": [
+      "web app",
+      "navegador",
+      "Android",
+      "emulação"
+    ],
+    "alternativaA": [],
+    "linguagem": "JavaScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "00n75Z8SLs4",
+        "volume": "Vol. 36",
+        "data": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "cheipstudio-cmyk/cheip-os",
+    "nome": "cheip-os",
+    "url": "https://github.com/cheipstudio-cmyk/cheip-os",
+    "resumo": "Sistema em Rust sobre o Linux atual e o postmarketOS que devolve a vida a celulares e tablets sem atualização (exige bootloader desbloqueado).",
+    "categoria": "Outros",
+    "subcategoria": "Sistema",
+    "tags": [
+      "firmware",
+      "Android",
+      "Linux",
+      "hardware"
+    ],
+    "alternativaA": [],
+    "linguagem": "Rust",
+    "licenca": "GPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "00n75Z8SLs4",
+        "volume": "Vol. 36",
+        "data": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "anomalyco/openmono",
+    "nome": "openmono",
+    "url": "https://github.com/anomalyco/openmono",
+    "resumo": "Família de fontes monoespaçadas grátis para código e terminal, com 90 estilos e ligaduras que respeitam as colunas (SIL OFL).",
+    "categoria": "Design/UI",
+    "subcategoria": "Fontes",
+    "tags": [
+      "coleção/guia",
+      "design",
+      "terminal"
+    ],
+    "alternativaA": [],
+    "linguagem": "TypeScript",
+    "licenca": "OFL-1.1",
+    "aparicoes": [
+      {
+        "videoId": "00n75Z8SLs4",
+        "volume": "Vol. 36",
+        "data": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "DominikScholz/walzer",
+    "nome": "walzer",
+    "url": "https://github.com/DominikScholz/walzer",
+    "resumo": "O three.js do áudio: músicas em poucas linhas de JavaScript num editor no navegador, tocadas dentro do app ou jogo via WASM ou Rust.",
+    "categoria": "Mídia/Vídeo/Áudio",
+    "subcategoria": "Música",
+    "tags": [
+      "biblioteca",
+      "web app",
+      "navegador",
+      "música",
+      "jogos",
+      "voz/áudio"
+    ],
+    "alternativaA": [],
+    "linguagem": "TypeScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "00n75Z8SLs4",
+        "volume": "Vol. 36",
+        "data": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "DimitriFourny/vibeOS",
+    "nome": "vibeOS",
+    "url": "https://github.com/DimitriFourny/vibeOS",
+    "resumo": "Sistema operacional arm64 com área de trabalho, escrito do zero em Rust por modelos de IA (Claude) em quatro dias, sem código de terceiros; roda no QEMU.",
+    "categoria": "Outros",
+    "subcategoria": "Sistema",
+    "tags": [
+      "linguagem de programação",
+      "Linux",
+      "agentes"
+    ],
+    "alternativaA": [],
+    "linguagem": "Rust",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "00n75Z8SLs4",
+        "volume": "Vol. 36",
+        "data": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "ankurmans/caldrin-search-oss",
+    "nome": "caldrin-search-oss",
+    "url": "https://github.com/ankurmans/caldrin-search-oss",
+    "resumo": "SEO e visibilidade em respostas de IA na sua conta da Cloudflare: posição no Google, auditoria, palavras-chave, backlinks e o que as IAs dizem da sua marca.",
+    "categoria": "Marketing",
+    "subcategoria": "SEO",
+    "tags": [
+      "web app",
+      "self-host",
+      "nuvem",
+      "servidor MCP",
+      "marketing/redes sociais",
+      "dados/BI"
+    ],
+    "alternativaA": [
+      "Semrush",
+      "Ahrefs"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "AGPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "00n75Z8SLs4",
+        "volume": "Vol. 36",
+        "data": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "brianlee0113/hire-your-mck",
+    "nome": "hire-your-mck",
+    "url": "https://github.com/brianlee0113/hire-your-mck",
+    "resumo": "Skill que transforma pesquisa ou decisão numa apresentação no estilo McKinsey, com gráficos editáveis no PowerPoint e uma planilha com a fonte de cada número.",
+    "categoria": "Skills/Claude Code",
+    "subcategoria": "Escritório",
+    "tags": [
+      "plugin/skill",
+      "Claude Code",
+      "documentos/PDF",
+      "produtividade",
+      "agentes"
+    ],
+    "alternativaA": [],
+    "linguagem": "Python",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "00n75Z8SLs4",
+        "volume": "Vol. 36",
+        "data": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "shanselman/gputaskman",
+    "nome": "gputaskman",
+    "url": "https://github.com/shanselman/gputaskman",
+    "resumo": "Um htop da GPU: mostra memória e atividade por processo e quanto de um modelo de IA é peso ou cache, no Windows, no Linux, no WSL e no Mac.",
+    "categoria": "Dev Tools",
+    "subcategoria": "Build e utilitários",
+    "tags": [
+      "TUI",
+      "Windows",
+      "Linux",
+      "macOS",
+      "GPU",
+      "LLM local",
+      "observabilidade",
+      "terminal"
+    ],
+    "alternativaA": [],
+    "linguagem": "Python",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "00n75Z8SLs4",
+        "volume": "Vol. 36",
+        "data": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "krisgfx9/Wireless-Device-Battery-Monitor",
+    "nome": "Wireless-Device-Battery-Monitor",
+    "url": "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor",
+    "resumo": "BatteryHub: bateria do mouse, fone, teclado e controle sem fio na barra de tarefas do Windows, sem o programa da marca; app de 350 KB.",
+    "categoria": "Produtividade",
+    "subcategoria": "Windows",
+    "tags": [
+      "app desktop",
+      "Windows",
+      "roda local",
+      "hardware",
+      "produtividade"
+    ],
+    "alternativaA": [],
+    "linguagem": "C++",
+    "licenca": "GPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "00n75Z8SLs4",
+        "volume": "Vol. 36",
+        "data": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "superultrainc/pods",
+    "nome": "pods",
+    "url": "https://github.com/superultrainc/pods",
+    "resumo": "Faz os AirPods funcionarem no Linux como no Mac: bateria de cada fone, cancelamento de ruído, modo adaptativo, detecção de ouvido e microfone de qualidade.",
+    "categoria": "Hardware/Maker",
+    "subcategoria": "Voz e áudio",
+    "tags": [
+      "app desktop",
+      "Linux",
+      "voz/áudio",
+      "hardware"
+    ],
+    "alternativaA": [],
+    "linguagem": "Rust",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "00n75Z8SLs4",
+        "volume": "Vol. 36",
+        "data": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "opensetlabs/openset-llm",
+    "nome": "openset-llm",
+    "url": "https://github.com/opensetlabs/openset-llm",
+    "resumo": "Roda um modelo de 27B a 17–20 tokens por segundo só na CPU, com 8 GB de RAM, com servidor compatível com a API da OpenAI e página de chat.",
+    "categoria": "IA/Modelos",
+    "subcategoria": "Inferência local",
+    "tags": [
+      "CLI",
+      "API/servidor",
+      "roda local",
+      "offline",
+      "Linux",
+      "Docker",
+      "LLM local"
+    ],
+    "alternativaA": [],
+    "linguagem": "Python",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "00n75Z8SLs4",
+        "volume": "Vol. 36",
+        "data": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "leon-ai/leon",
+    "nome": "leon",
+    "url": "https://github.com/leon-ai/leon",
+    "resumo": "Assistente pessoal open source que roda no seu computador, com voz, habilidades e memória; a versão 2.0 com app de desktop está a caminho.",
+    "categoria": "Agentes de IA",
+    "subcategoria": "App e interface",
+    "tags": [
+      "app desktop",
+      "roda local",
+      "agentes",
+      "voz/áudio",
+      "LLM local"
+    ],
+    "alternativaA": [
+      "Siri",
+      "Alexa"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "00n75Z8SLs4",
+        "volume": "Vol. 36",
+        "data": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "microsoft/TokenEconomizer",
+    "nome": "TokenEconomizer",
+    "url": "https://github.com/microsoft/TokenEconomizer",
+    "resumo": "Da Microsoft e Berkeley: deixa agentes de código 18% a 31% mais baratos aprendendo com as sessões anteriores do repositório.",
+    "categoria": "Pesquisa",
+    "subcategoria": "Implementação de paper",
+    "tags": [
+      "biblioteca",
+      "Claude Code",
+      "Codex",
+      "custo de tokens",
+      "agentes"
+    ],
+    "alternativaA": [],
+    "linguagem": "Python",
+    "licenca": "Apache-2.0",
+    "aparicoes": [
+      {
+        "videoId": "00n75Z8SLs4",
+        "volume": "Vol. 36",
+        "data": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "mrnote-ai/MRNote",
+    "nome": "MRNote",
+    "url": "https://github.com/mrnote-ai/MRNote",
+    "resumo": "Espaço de trabalho com IA que junta notas, quadro, bancos de dados e arquivos reais de Word, Excel, PowerPoint e PDF no mesmo canvas, com edição em grupo.",
+    "categoria": "Produtividade",
+    "subcategoria": "Escritório",
+    "tags": [
+      "web app",
+      "app desktop",
+      "self-host",
+      "produtividade",
+      "notas/conhecimento",
+      "documentos/PDF"
+    ],
+    "alternativaA": [
+      "Notion",
+      "Miro",
+      "Microsoft Office"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "AGPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "mbgmP46pp8s",
+        "volume": "Vol. 35",
+        "data": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "Lemxy/WinRust",
+    "nome": "WinRust",
+    "url": "https://github.com/Lemxy/WinRust",
+    "resumo": "Substitui a barra de tarefas, o Explorador de Arquivos, a busca e o Gerenciador de Tarefas do Windows por versões em Rust, muito mais leves.",
+    "categoria": "Produtividade",
+    "subcategoria": "Utilitário de sistema",
+    "tags": [
+      "app desktop",
+      "Windows",
+      "arquivos",
+      "produtividade"
+    ],
+    "alternativaA": [],
+    "linguagem": "Rust",
+    "licenca": "Apache-2.0",
+    "aparicoes": [
+      {
+        "videoId": "mbgmP46pp8s",
+        "volume": "Vol. 35",
+        "data": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "clipy-recorder/clipy",
+    "nome": "clipy",
+    "url": "https://github.com/clipy-recorder/clipy",
+    "resumo": "Gravador de tela que transforma a gravação num arquivo que agentes como o Claude Code conseguem assistir, com transcrição local; também lê vídeos do YouTube.",
+    "categoria": "Mídia/Vídeo/Áudio",
+    "subcategoria": "Imagem e vídeo",
+    "tags": [
+      "app desktop",
+      "CLI",
+      "extensão de navegador",
+      "roda local",
+      "Claude Code",
+      "vídeo",
+      "agentes"
+    ],
+    "alternativaA": [
+      "Loom"
+    ],
+    "linguagem": "Rust",
+    "licenca": "Apache-2.0",
+    "aparicoes": [
+      {
+        "videoId": "mbgmP46pp8s",
+        "volume": "Vol. 35",
+        "data": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "molly554/whiteboard-ai-tutor",
+    "nome": "whiteboard-ai-tutor",
+    "url": "https://github.com/molly554/whiteboard-ai-tutor",
+    "resumo": "Professor de IA que escreve, desenha e apaga num quadro branco enquanto explica, e um comparativo de qual modelo ensina melhor.",
+    "categoria": "Outros",
+    "subcategoria": "Educação",
+    "tags": [
+      "web app",
+      "navegador",
+      "educação",
+      "agentes",
+      "dataset/benchmark"
+    ],
+    "alternativaA": [],
+    "linguagem": "HTML",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "mbgmP46pp8s",
+        "volume": "Vol. 35",
+        "data": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "HKUDS/Game-Anything",
+    "nome": "Game-Anything",
+    "url": "https://github.com/HKUDS/Game-Anything",
+    "resumo": "Transforma qualquer assunto num jogo interativo para aprender tomando decisões, com retorno na hora; dá para criar o seu jogo com IA e publicar na GameHub.",
+    "categoria": "Educação",
+    "subcategoria": "Aprendizado",
+    "tags": [
+      "web app",
+      "navegador",
+      "educação",
+      "jogos",
+      "agentes"
+    ],
+    "alternativaA": [],
+    "linguagem": "TypeScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "mbgmP46pp8s",
+        "volume": "Vol. 35",
+        "data": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "liebridunin1973/meshmuse",
+    "nome": "meshmuse",
+    "url": "https://github.com/liebridunin1973/meshmuse",
+    "resumo": "Assistente de IA e ponte MCP dentro do Blender: descreva a cena e um modelo local ou na nuvem monta objetos, materiais e luzes, com checkpoint antes de cada mudança.",
+    "categoria": "Design/UI",
+    "subcategoria": "3D",
+    "tags": [
+      "plugin/skill",
+      "servidor MCP",
+      "Blender",
+      "3D",
+      "agentes",
+      "LLM local"
+    ],
+    "alternativaA": [],
+    "linguagem": "Python",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "mbgmP46pp8s",
+        "volume": "Vol. 35",
+        "data": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "lumtekvn/lumreels",
+    "nome": "lumreels",
+    "url": "https://github.com/lumtekvn/lumreels",
+    "resumo": "Transforma um texto em vídeo vertical 9:16 em mais de 100 estilos: o modelo programa cada cena em HTML, SVG ou WebGL e renderiza com música e narração.",
+    "categoria": "Mídia/Vídeo/Áudio",
+    "subcategoria": "Vídeo e animação",
+    "tags": [
+      "CLI",
+      "servidor MCP",
+      "API/servidor",
+      "roda local",
+      "vídeo",
+      "animação/motion",
+      "agentes",
+      "marketing/redes sociais"
+    ],
+    "alternativaA": [],
+    "linguagem": "JavaScript",
+    "licenca": "NOASSERTION",
+    "aparicoes": [
+      {
+        "videoId": "mbgmP46pp8s",
+        "volume": "Vol. 35",
+        "data": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "zainnoori/gitmanual",
+    "nome": "gitmanual",
+    "url": "https://github.com/zainnoori/gitmanual",
+    "resumo": "Troque hub por manual no link do GitHub e receba o passo a passo de instalação",
+    "categoria": "Dev Tools",
+    "subcategoria": "Build e utilitários",
+    "tags": [
+      "web app",
+      "API/servidor",
+      "self-host",
+      "GitHub",
+      "educação",
+      "macOS",
+      "Windows",
+      "Linux"
+    ],
+    "alternativaA": [],
+    "linguagem": "TypeScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "mbgmP46pp8s",
+        "volume": "Vol. 35",
+        "data": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "gelenmedya/rustyfiles",
+    "nome": "rustyfiles",
+    "url": "https://github.com/gelenmedya/rustyfiles",
+    "resumo": "Gerenciador de arquivos em Rust para Windows e macOS que não trava: abas, dois painéis, compactados abertos como pastas e prévia na barra de espaço.",
+    "categoria": "Produtividade",
+    "subcategoria": "Arquivos",
+    "tags": [
+      "app desktop",
+      "Windows",
+      "macOS",
+      "arquivos",
+      "produtividade"
+    ],
+    "alternativaA": [
+      "Directory Opus",
+      "Total Commander"
+    ],
+    "linguagem": "Rust",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "mbgmP46pp8s",
+        "volume": "Vol. 35",
+        "data": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "Arthi-chaud/meelo",
+    "nome": "meelo",
+    "url": "https://github.com/Arthi-chaud/meelo",
+    "resumo": "Servidor de música self-hosted para colecionadores, com clipes, B-sides, scrobbles e apps móveis.",
+    "categoria": "Self-hosted",
+    "subcategoria": "Mídia doméstica",
+    "tags": [
+      "web app",
+      "self-host",
+      "música",
+      "mídia doméstica"
+    ],
+    "alternativaA": [],
+    "linguagem": "TypeScript",
+    "licenca": "GPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "mbgmP46pp8s",
+        "volume": "Vol. 35",
+        "data": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "trycarlos/carlos",
+    "nome": "carlos",
+    "url": "https://github.com/trycarlos/carlos",
+    "resumo": "Sistema para celular sobre Linux que dá vida nova a um Android velho, sem conta Google, com guias para trocar o sistema e demo no navegador.",
+    "categoria": "Outros",
+    "subcategoria": "Mobile",
+    "tags": [
+      "app mobile",
+      "coleção/guia",
+      "Android",
+      "Linux",
+      "navegador",
+      "privacidade"
+    ],
+    "alternativaA": [],
+    "linguagem": "HTML",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "mbgmP46pp8s",
+        "volume": "Vol. 35",
+        "data": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "mhss1/MyBrain",
+    "nome": "MyBrain",
+    "url": "https://github.com/mhss1/MyBrain",
+    "resumo": "App de Android que junta tarefas, notas, agenda, diário e favoritos, com um assistente de IA por cima.",
+    "categoria": "Produtividade",
+    "subcategoria": "Tarefas e agenda",
+    "tags": [
+      "app mobile",
+      "Android",
+      "produtividade",
+      "notas/conhecimento"
+    ],
+    "alternativaA": [
+      "Notion",
+      "Todoist"
+    ],
+    "linguagem": "Kotlin",
+    "licenca": "GPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "mbgmP46pp8s",
+        "volume": "Vol. 35",
+        "data": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "bve/OpenOSC",
+    "nome": "OpenOSC",
+    "url": "https://github.com/bve/OpenOSC",
+    "resumo": "Firmware aberto para os osciloscópios de bolso ZT703S e ZT706S: osciloscópio, multímetro e gerador de sinal, com atualização por pendrive.",
+    "categoria": "Hardware/Maker",
+    "subcategoria": "Eletrônica",
+    "tags": [
+      "firmware",
+      "hardware",
+      "ciência"
+    ],
+    "alternativaA": [
+      "Firmware de fábrica dos osciloscópios de bolso"
+    ],
+    "linguagem": "C",
+    "licenca": "GPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "mbgmP46pp8s",
+        "volume": "Vol. 35",
+        "data": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "txchen/govault",
+    "nome": "govault",
+    "url": "https://github.com/txchen/govault",
+    "resumo": "Cliente desktop nativo e leve em Go para Vaultwarden e Bitwarden, no macOS, Linux e Windows, com tema claro e escuro e instalador assinado.",
+    "categoria": "Segurança/Redes",
+    "subcategoria": "Senhas e identidade",
+    "tags": [
+      "app desktop",
+      "macOS",
+      "Windows",
+      "Linux",
+      "segurança",
+      "privacidade"
+    ],
+    "alternativaA": [
+      "Bitwarden Desktop"
+    ],
+    "linguagem": "Go",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "mbgmP46pp8s",
+        "volume": "Vol. 35",
+        "data": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "EL4CTEO/fast-anything",
+    "nome": "fast-anything",
+    "url": "https://github.com/EL4CTEO/fast-anything",
+    "resumo": "Acha as funções lentas de apps Python, Node ou Ruby, pede ao agente de código que porte só elas para Rust e prova que o resultado é idêntico.",
+    "categoria": "Dev Tools",
+    "subcategoria": "Build e utilitários",
+    "tags": [
+      "CLI",
+      "Claude Code",
+      "Codex",
+      "agentes",
+      "backend",
+      "testes"
+    ],
+    "alternativaA": [],
+    "linguagem": "Rust",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "mbgmP46pp8s",
+        "volume": "Vol. 35",
+        "data": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "matinmonshizadeh/animation-handbook",
+    "nome": "animation-handbook",
+    "url": "https://github.com/matinmonshizadeh/animation-handbook",
+    "resumo": "Catálogo de 176 técnicas de animação web, cada uma rodando ao vivo com ajustes simples e um prompt pronto para o agente de código.",
+    "categoria": "Design/UI",
+    "subcategoria": "Animação e motion",
+    "tags": [
+      "coleção/guia",
+      "navegador",
+      "animação/motion",
+      "frontend",
+      "design",
+      "desenvolvimento web"
+    ],
+    "alternativaA": [],
+    "linguagem": "HTML",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "Lyh2X2YUANc",
+        "volume": "Vol. 34",
+        "data": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "antfu/img-auto-parallax",
+    "nome": "img-auto-parallax",
+    "url": "https://github.com/antfu/img-auto-parallax",
+    "resumo": "Componente web que troca a tag img e dá profundidade e parallax a qualquer foto pelo giroscópio, com modelo de profundidade rodando no aparelho.",
+    "categoria": "Design/UI",
+    "subcategoria": "Componentes e UI kit",
+    "tags": [
+      "biblioteca",
+      "navegador",
+      "roda local",
+      "frontend",
+      "imagem",
+      "animação/motion"
+    ],
+    "alternativaA": [],
+    "linguagem": "TypeScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "Lyh2X2YUANc",
+        "volume": "Vol. 34",
+        "data": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "Moh4696/inkworks-skill",
+    "nome": "inkworks-skill",
+    "url": "https://github.com/Moh4696/inkworks-skill",
+    "resumo": "Skill que faz o agente criar páginas 3D interativas de \"como funciona\" no estilo desenho técnico, com three.js, passo a passo e câmera livre.",
+    "categoria": "Skills/Claude Code",
+    "subcategoria": "Design e frontend",
+    "tags": [
+      "plugin/skill",
+      "navegador",
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "3D",
+      "animação/motion",
+      "educação"
+    ],
+    "alternativaA": [],
+    "linguagem": "JavaScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "Lyh2X2YUANc",
+        "volume": "Vol. 34",
+        "data": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "Moh4696/cinematic-skill",
+    "nome": "cinematic-skill",
+    "url": "https://github.com/Moh4696/cinematic-skill",
+    "resumo": "Skill para o agente criar documentários narrados desenhados em código",
+    "categoria": "Skills/Claude Code",
+    "subcategoria": "Vídeo e animação",
+    "tags": [
+      "plugin/skill",
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Gemini",
+      "vídeo",
+      "animação/motion",
+      "voz/áudio"
+    ],
+    "alternativaA": [
+      "Premiere"
+    ],
+    "linguagem": "Python",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "Lyh2X2YUANc",
+        "volume": "Vol. 34",
+        "data": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "nilbuild/stick-scene",
+    "nome": "stick-scene",
+    "url": "https://github.com/nilbuild/stick-scene",
+    "resumo": "Skill que faz o agente desenhar cenas animadas de bonequinhos de palito para mostrar o que um produto faz na página.",
+    "categoria": "Skills/Claude Code",
+    "subcategoria": "Design e frontend",
+    "tags": [
+      "plugin/skill",
+      "Claude Code",
+      "animação/motion",
+      "design",
+      "desenvolvimento web"
+    ],
+    "alternativaA": [],
+    "linguagem": "JavaScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "Lyh2X2YUANc",
+        "volume": "Vol. 34",
+        "data": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "hyperfield/ai-file-sorter",
+    "nome": "ai-file-sorter",
+    "url": "https://github.com/hyperfield/ai-file-sorter",
+    "resumo": "App de desktop que organiza e renomeia pastas pelo conteúdo dos arquivos, com IA local ou na nuvem e prévia de tudo antes de mexer.",
+    "categoria": "Produtividade",
+    "subcategoria": "Arquivos",
+    "tags": [
+      "app desktop",
+      "roda local",
+      "Windows",
+      "macOS",
+      "Linux",
+      "arquivos",
+      "LLM local",
+      "produtividade"
+    ],
+    "alternativaA": [],
+    "linguagem": "C++",
+    "licenca": "AGPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "Lyh2X2YUANc",
+        "volume": "Vol. 34",
+        "data": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "openartifactsai/open-artifacts",
+    "nome": "open-artifacts",
+    "url": "https://github.com/openartifactsai/open-artifacts",
+    "resumo": "Artefatos no estilo do claude.ai para qualquer agente: slides, telas, planilhas, painéis e documentos salvos localmente, editáveis, comentáveis e exportáveis.",
+    "categoria": "Skills/Claude Code",
+    "subcategoria": "Design e frontend",
+    "tags": [
+      "plugin/skill",
+      "roda local",
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "design",
+      "documentos/PDF",
+      "agentes"
+    ],
+    "alternativaA": [
+      "Claude Artifacts",
+      "Gamma"
+    ],
+    "linguagem": "TypeScript",
+    "licenca": "Apache-2.0",
+    "aparicoes": [
+      {
+        "videoId": "Lyh2X2YUANc",
+        "volume": "Vol. 34",
+        "data": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "xikhar/pixelcore",
+    "nome": "pixelcore",
+    "url": "https://github.com/xikhar/pixelcore",
+    "resumo": "Skill e motor WebGL2 para o agente criar pixel art iluminada e em camadas: jogos, loops, pôsteres e personagens animados, a partir de texto, foto ou rascunho.",
+    "categoria": "Mídia/Vídeo/Áudio",
+    "subcategoria": "Animação e motion",
+    "tags": [
+      "plugin/skill",
+      "navegador",
+      "Claude Code",
+      "Codex",
+      "imagem",
+      "animação/motion",
+      "jogos"
+    ],
+    "alternativaA": [],
+    "linguagem": "JavaScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "Lyh2X2YUANc",
+        "volume": "Vol. 34",
+        "data": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "HacanAle/Kestryl",
+    "nome": "Kestryl",
+    "url": "https://github.com/HacanAle/Kestryl",
+    "resumo": "Mostra no Windows cada programa que manda dados para a internet, para onde e quanto, alerta quando parece roubo de dados e bloqueia com um clique.",
+    "categoria": "Segurança/Redes",
+    "subcategoria": "Privacidade",
+    "tags": [
+      "app desktop",
+      "Windows",
+      "roda local",
+      "segurança",
+      "privacidade",
+      "redes"
+    ],
+    "alternativaA": [],
+    "linguagem": "Rust",
+    "licenca": "GPL-3.0",
+    "aparicoes": [
+      {
+        "videoId": "Lyh2X2YUANc",
+        "volume": "Vol. 34",
+        "data": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "CopilotKit/OpenDots",
+    "nome": "OpenDots",
+    "url": "https://github.com/CopilotKit/OpenDots",
+    "resumo": "Colegas de trabalho de IA sempre ligados que circulam entre texto, chamadas e Slack.",
+    "categoria": "Agentes de IA",
+    "subcategoria": "Framework e SDK",
+    "tags": [
+      "template/starter",
+      "agentes",
+      "mensagens/chat",
+      "automação"
+    ],
+    "alternativaA": [],
+    "linguagem": "TypeScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "Lyh2X2YUANc",
+        "volume": "Vol. 34",
+        "data": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "click6067-ship-it/token-tv",
+    "nome": "token-tv",
+    "url": "https://github.com/click6067-ship-it/token-tv",
+    "resumo": "Transforma um relógio GeekMagic de uns US$ 5 em bichinhos de pixel que reagem ao Claude Code e ao Codex e mostram seus limites de uso, sem trocar o firmware.",
+    "categoria": "Hardware/Maker",
+    "subcategoria": "Microcontroladores",
+    "tags": [
+      "CLI",
+      "ESP32/microcontrolador",
+      "Claude Code",
+      "Codex",
+      "hardware",
+      "custo de tokens"
+    ],
+    "alternativaA": [],
+    "linguagem": "Python",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "Lyh2X2YUANc",
+        "volume": "Vol. 34",
+        "data": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "danielmiessler/Fabric",
+    "nome": "Fabric",
+    "url": "https://github.com/danielmiessler/Fabric",
+    "resumo": "Biblioteca de centenas de prompts prontos (resumir, extrair ideias, revisar texto) que você usa no terminal com qualquer modelo, inclusive local.",
+    "categoria": "Agentes de IA",
+    "subcategoria": "Framework e SDK",
+    "tags": [
+      "CLI",
+      "roda local",
+      "Ollama",
+      "ChatGPT/OpenAI",
+      "LLM local",
+      "produtividade"
+    ],
+    "alternativaA": [],
+    "linguagem": "Go",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "Lyh2X2YUANc",
+        "volume": "Vol. 34",
+        "data": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "clusterzx/paperless-ai",
+    "nome": "paperless-ai",
+    "url": "https://github.com/clusterzx/paperless-ai",
+    "resumo": "Dá título, etiquetas e pasta aos documentos do Paperless-ngx com IA, lê digitalização ruim com OCR local e responde perguntas sobre o arquivo citando a fonte.",
+    "categoria": "Self-hosted",
+    "subcategoria": "Arquivos e nuvem",
+    "tags": [
+      "web app",
+      "self-host",
+      "Docker",
+      "documentos/PDF",
+      "OCR",
+      "RAG/busca",
+      "Ollama"
+    ],
+    "alternativaA": [],
+    "linguagem": "TypeScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "Lyh2X2YUANc",
+        "volume": "Vol. 34",
+        "data": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "baidu/Unlimited-SVG",
+    "nome": "Unlimited-SVG",
+    "url": "https://github.com/baidu/Unlimited-SVG",
+    "resumo": "Modelo aberto da Baidu que redesenha qualquer imagem como um SVG estruturado e editável, com só 0,5B de parâmetros ativos; demo no Hugging Face.",
+    "categoria": "IA/Modelos",
+    "subcategoria": "Imagem",
+    "tags": [
+      "modelo de IA",
+      "Linux",
+      "GPU",
+      "imagem",
+      "design"
+    ],
+    "alternativaA": [
+      "Vectorizer.ai",
+      "Image Trace do Illustrator"
+    ],
+    "linguagem": "Python",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "Lyh2X2YUANc",
+        "volume": "Vol. 34",
+        "data": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "TensaikunYT/Videohub",
+    "nome": "Videohub",
+    "url": "https://github.com/TensaikunYT/Videohub",
+    "resumo": "Estúdio local de revisão e fila de render para vídeos que o Claude Code ou o OpenCode escrevem em código: notas no quadro, re-render parcial e thumbnails.",
+    "categoria": "Mídia/Vídeo/Áudio",
+    "subcategoria": "Edição de vídeo",
+    "tags": [
+      "app desktop",
+      "servidor MCP",
+      "Windows",
+      "Claude Code",
+      "vídeo",
+      "agentes"
+    ],
+    "alternativaA": [],
+    "linguagem": "JavaScript",
+    "licenca": "MIT",
+    "aparicoes": [
+      {
+        "videoId": "Lyh2X2YUANc",
+        "volume": "Vol. 34",
+        "data": "2026-12-09"
+      }
+    ]
+  },
+  {
     "id": "robbietilton/Editroom",
     "nome": "Editroom",
     "url": "https://github.com/robbietilton/Editroom",
