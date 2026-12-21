@@ -264,6 +264,29 @@ test('a migração 0009 deixa a Rodada 3 preparada, com 14 candidatos', async ()
     assert.equal(c.repo, c.repo.toLowerCase());
     assert.equal(c.url.toLowerCase(), `https://github.com/${c.repo}`);
   }
+});
+
+// Migração 0010: a Rodada 4 nasce preparada (fechada, sem fechada_em), com os 14 candidatos em minúsculas,
+// nenhum repetido, sem o vencedor da Rodada 3 e sem quem já foi candidato antes.
+test('a migração 0010 deixa a Rodada 4 preparada, com 14 candidatos', async () => {
+  const rodada = await env.DB.prepare("SELECT id, aberta, fechada_em FROM rodadas WHERE titulo = 'Rodada 4: o próximo vídeo'")
+    .first<{ id: number; aberta: number; fechada_em: number | null }>();
+  assert.ok(rodada);
+  assert.equal(rodada.aberta, 0);
+  assert.equal(rodada.fechada_em, null);
+  const { results } = await env.DB.prepare('SELECT repo, url, resumo FROM repositorios WHERE rodada_id = ?').bind(rodada.id).all<{ repo: string; url: string; resumo: string }>();
+  assert.equal(results.length, 14);
+  assert.equal(new Set(results.map((c) => c.repo)).size, 14);
+  assert.ok(!results.some((c) => c.repo === 'artemnovitckii/claude-animation-skills'));
+  // Ninguém que já foi candidato nas Rodadas 1, 2 e 3.
+  const antigos = await env.DB.prepare('SELECT DISTINCT repo FROM repositorios WHERE rodada_id <> ?').bind(rodada.id).all<{ repo: string }>();
+  const jaCandidatos = new Set(antigos.results.map((c) => c.repo.toLowerCase()));
+  assert.ok(!results.some((c) => jaCandidatos.has(c.repo)));
+  for (const c of results) {
+    assert.equal(c.repo, c.repo.toLowerCase());
+    assert.equal(c.url.toLowerCase(), `https://github.com/${c.repo}`);
+    assert.ok(c.resumo.length <= 200);
+  }
   const esquema = await env.DB.prepare("SELECT valor FROM meta WHERE chave = 'esquema'").first<{ valor: string }>();
-  assert.equal(esquema?.valor, '8');
+  assert.equal(esquema?.valor, '9');
 });
